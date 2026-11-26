@@ -10,9 +10,9 @@
 
 | 檔案名稱 | 職責說明 | 關鍵內容與技術 |
 | :--- | :--- | :--- |
-| **`index.html`** | 頁面骨架、版面配置、深淺色樣式掛鉤與 UI 元件容器 | 載入 Tailwind CSS CDN（啟用 `darkMode: 'class'`）、定義 Sticky 頁首、四大導覽分頁（`vocab`、`sentences`、`dialogues`、`slang`）、五聲調參考區塊（`#toneDrawer`）、搜尋與收藏／隱藏中文控制列、分頁內容容器、Toast 提示元件（`#toast`），並依序引入 `thai-data.js` 與 `app.js`。 |
+| **`index.html`** | 頁面骨架、版面配置、深淺色樣式掛鉤與 UI 元件容器 | 載入 Tailwind CSS CDN（啟用 `darkMode: 'class'`）、在 `<head>` 早期同步深淺色主題避免閃爍與位移、定義 Sticky 頁首、四大導覽分頁（`vocab`、`sentences`、`dialogues`、`slang`）、五聲調參考區塊（`#toneDrawer`）、搜尋與收藏／隱藏中文控制列、預留高度的分類列（`min-h-[42px]`）與主內容區（`min-h-screen`）、Toast 提示元件（`#toast`），並依序引入 `thai-data.js` 與 `app.js`。 |
 | **`thai-data.js`** | 學習資料庫、分類映射與泰語詞典模組 | 採用嚴格模式（`'use strict'`）與 IIFE 封裝，將資料掛載至 `window.THAI_WORKSHOP_DATA`。包含 `CHANGELOG_ENTRIES`、**20 個主分類（含「全部」）**、`REFINED_CATEGORY_BY_TH`、`SUBCATEGORY_BY_TH`、`TONE_GUIDE`、`MASSAGE_VOCAB`、`BODY_PARTS_VOCAB`、`CONNECTOR_VOCAB`、`BASE_VOCAB_BY_CATEGORY`、`EXTRA_VOCAB_BY_CATEGORY`、`EXTRA_PRACTICAL_SENTENCES`、`PRACTICAL_SENTENCES`、`SITUATIONAL_DIALOGUES`、`SLANG_ENTRIES` 與 `THAI_DICTIONARY`。 |
-| **`app.js`** | 核心業務邏輯、排序與分詞引擎、語音引擎與動態渲染引擎 | 採用嚴格模式（`'use strict'`）與 IIFE 封裝，讀取 `window.THAI_WORKSHOP_DATA`。實作單字整合去重與多維度排序、最長優先匹配逐詞拆解（`segmentThaiText`）、雙層備援語音系統（`audioController`）、`localStorage` 狀態管理、四大分頁渲染，以及待補詞段偵測器與深色報告視窗。 |
+| **`app.js`** | 核心業務邏輯、排序與分詞引擎、快取與索引層、語音引擎與動態渲染引擎 | 採用嚴格模式（`'use strict'`）與 IIFE 封裝，讀取 `window.THAI_WORKSHOP_DATA`。實作單字整合去重與多維度排序、分類計數與分組預先索引、帶記憶體快取的最長優先匹配逐詞拆解（`segmentThaiText`）、雙層備援語音系統（`audioController`）、`localStorage` 狀態管理、四大分頁渲染，以及延後排程的待補詞段偵測器與深色報告視窗。 |
 
 ---
 
@@ -37,20 +37,20 @@
   * 每則除拼音與中文外，額外提供「字面／由來」與「使用提醒」，幫助學習者聽懂本地口語並避開社交風險。
 
 ### 2. 全域學習輔助工具列
-* **即時跨欄位關鍵字搜尋（`#searchInput`）**：同時比對分類、細分面向、泰文、羅馬拼音、中文釋義與例句／對話／俚語內容，輸入時即時重算分頁結果並重置分批計數。
+* **即時跨欄位關鍵字搜尋（`#searchInput`）**：同時比對分類、細分面向、泰文、羅馬拼音、中文釋義與例句／對話／俚語內容；輸入時搭配 90ms 防抖（Debounce）機制重算分頁結果並重置分批計數，避免連續打字造成主執行緒阻塞。
 * **只看收藏模式（`#favoritesOnlyBtn`）**：徽章（`#favoritesCountBadge` / `#favoritesCount`）即時顯示已收藏總數，開啟後僅篩選已加入星號的單字、句型、對話句子與俚語。
 * **隱藏中文練習模式（`#hideChineseBtn`）**：切換 `body.hide-chinese`，將所有 `.cn-text` 元素的 `opacity` 設為 `0`；**滑鼠游標懸停（`:hover`）於該行中文時會暫時浮現（`opacity: 1`）**，適合自我測驗聽力與泰文閱讀能力。
 * **雙段語速切換（`#rateToggle`）**：可一鍵在「正常語速（`0.92x`）」與「慢速朗讀（`0.68x`）」之間切換。
 * **泰語五聲調速查抽屜（`#toneGuideBtn` / `#toneDrawer`）**：可隨時展開／收合，列出泰語五聲調（中平調、低音調、降音調、高音調、揚音調）的符號規則、音高描述與可點擊試聽的代表單字（`มา`、`ใหม่`、`ม้า`、`โต๊ะ`、`หมา`）。
 * **深色／淺色主題切換（`#themeToggle`）**：預設為深色模式（`dark`），可隨時切換並保存偏好。
-* **待補詞段自動偵測與深色報告視窗（`#openMissingReportBtn`）**：在 `app.js` 初始化與每次渲染分頁時自動呼叫 `ensureMissingDetectorButton()` / `syncMissingDetectorButtonVisibility()`，將按鈕掛載至頁首工具列（若曾誤置於 `#categoryBar` 內會自動移出）。當 `collectMissingSegments().length > 0` 時顯示 `待補詞段 (N)` 按鈕（為 `0` 時自動隱藏）；點擊後會透過 `window.open` 開啟深色模式獨立視窗，提供「一、待補詞段清單」與「二、詞典補字模板（`MISSING_DICTIONARY_ENTRIES`）」及雙一鍵複製按鈕。
+* **待補詞段自動偵測與深色報告視窗（`#openMissingReportBtn`）**：在 `app.js` 初始化與每次渲染分頁時透過 `requestAnimationFrame` 排程呼叫 `syncMissingDetectorButtonVisibility()`（避免阻塞分頁切換當下的繪製），將按鈕掛載至頁首工具列（若曾誤置於 `#categoryBar` 內會自動移出）。當 `collectMissingSegments().length > 0` 時顯示 `待補詞段 (N)` 按鈕（為 `0` 時自動隱藏）；點擊後會透過 `window.open` 開啟深色模式獨立視窗，提供「一、待補詞段清單」與「二、詞典補字模板（`MISSING_DICTIONARY_ENTRIES`）」及雙一鍵複製按鈕。
 
 ---
 
 ## 三、 關鍵技術與底層演算法實作原理
 
 ### 1. 資料整合、自動歸類與去重管線（`buildAllVocabCards`）
-在 `thai-data.js` 中，會先將 `EXTRA_VOCAB_BY_CATEGORY` 合併進 `BASE_VOCAB_BY_CATEGORY`；隨後 `app.js` 啟動時會讀取 `window.THAI_WORKSHOP_DATA` 與可選掛載的 `window.EXTENDED_VOCAB_SEEDS` 建立 `VOCAB_CARDS`：
+在 `thai-data.js` 中，會先將 `EXTRA_VOCAB_BY_CATEGORY` 合併進 `BASE_VOCAB_BY_CATEGORY`；隨後 `app.js` 啟動時會讀取 `window.THAI_WORKSHOP_DATA` 與可選掛載的 `window.EXTENDED_VOCAB_SEEDS` 建立 `VOCAB_CARDS`，並同步建立分類計數索引（`CATEGORY_COUNTS`）與分類卡片分組索引（`VOCAB_BY_CATEGORY`）：
 1. **雙重去重機制**：
    * 使用 `seenTh`（`Set`）確保相同的泰文單字（`cleanTh`）不會重複建立卡片。
    * 使用 `seenRomCn`（`Set`）比對 `羅馬拼音||正規化中文`（經 `normalizeMeaningKey` 去除 `（日常延伸）`、前後空白與轉小寫）組合鍵，防止同義同音詞重複出現。
@@ -64,11 +64,11 @@
 * **數字專屬排序（`getNumberSortRank`）**：確保 `หนึ่ง`（1）到 `สิบ`（10）、`ยี่สิบ`（20）、`ร้อย`（百）、`พัน`（千）、`หมื่น`（萬）、`แสน`（十萬）、`ล้าน`（百萬）、`ศูนย์`（零）依數值大小排列，其餘數字與時間單位則排在其後。
 * **語意屬性群組（`getAttributeSortKey`）**：涵蓋辣度（`groupRank: 10`）、甜度（`groupRank: 20`）、鹹淡（`groupRank: 30`）、忌口不加料（`groupRank: 40`）、蛋類料理（`groupRank: 50`）、肉類與海鮮（`groupRank: 60`）、麵條種類（`groupRank: 70`）、單點飯麵與湯品（`groupRank: 80`）、街頭小吃與烤串（`groupRank: 90`）、水果（`groupRank: 100`）、水溫與冰塊（`groupRank: 110`）、茶類／咖啡／氣泡酒精／果汁冰沙／奶類飲品（`groupRank: 120～160`）、餐具（`groupRank: 170`）、方向與站點搭車（`groupRank: 180～190`）、價格議價／付款裝袋／看款試穿（`groupRank: 200～220`）、快慢多寡對比（`groupRank: 230`）、按摩力道與按摩類型（`groupRank: 240～250`）、身體部位（`groupRank: 260`）、連接詞（`groupRank: 270`）、常用否定（`groupRank: 280`），以及字面屬性兜底（`groupRank: 300`）與其餘詞彙（`groupRank: 900`）。
 
-### 3. 最長優先匹配逐詞拆解演算法（`segmentThaiText`）
-泰文書寫時詞與詞之間通常不留空格，本專案透過以下流程將整句拆解為可點擊的詞段小卡：
+### 3. 最長優先匹配逐詞拆解演算法與快取層（`segmentThaiText`）
+泰文書寫時詞與詞之間通常不留空格，本專案透過以下流程與記憶體快取（`segmentCache`、`breakdownHtmlCache`）將整句拆解為可點擊的詞段小卡：
 1. **標點與空白預切分**：利用正則表達式 `/(\s+|[·、，。！？：；「」『』（）()\[\]"'.,!?:/\\-]+)/` 先將句子切分，保留含泰文字元（`[\u0E00-\u0E7F]`）的區塊，並將非泰文詞彙標記為 `cn: '外來詞／標記'`。
-2. **詞典長度降序排列（Greedy Longest-Match）**：透過 `getSortedDictKeys()` 將 `THAI_DICTIONARY` 的鍵值依字串長度由長到短排序（`b.length - a.length`）。
-3. **滑動游標與前導母音防斷裂處理**：從索引 `idx = 0` 開始掃描泰文字串，優先比對最長的已知詞組；若匹配後緊接著單獨的前導母音（`เ`、`แ`、`โ`、`ใ`、`ไ`）且 `THAI_DICTIONARY[key + nextChar]` 存在，則優先合併匹配；若當前位置無任何詞典鍵值符合，則將字元累積至 `unknownBuffer`，並在 `flushUnknown()` 時若尾端帶有前導母音則回退索引留給下一詞節，若查無詞典則標記為 `cn: '待補詞義'`，供 `collectMissingSegments()` 彙整。
+2. **詞典長度降序快取（Greedy Longest-Match）**：透過 `getSortedDictKeys()` 將 `THAI_DICTIONARY` 的鍵值依字串長度由長到短排序並快取於 `cachedSortedDictKeys`，避免每次拆詞重複排序整份詞典。
+3. **滑動游標與前導母音防斷裂處理**：從索引 `idx = 0` 開始掃描泰文字串，優先比對最長的已知詞組；若匹配後緊接著單獨的前導母音（`เ`、`แ`、`โ`、`ใ`、`ไ`）且 `THAI_DICTIONARY[key + nextChar]` 存在，則優先合併匹配；若當前位置無任何詞典鍵值符合，則將字元累積至 `unknownBuffer`，並在 `flushUnknown()` 時若尾端帶有前導母音則回退索引留給下一詞節，若查無詞典則標記為 `cn: '待補詞義'`，供 `collectMissingSegments()` 彙整；拆解與渲染結果皆寫入 `Map` 快取以加速二次切換。
 
 ### 4. 雙層備援泰語語音引擎（`audioController`）
 `audioController.speak()` 設計了兩層發音機制與逾時保護：
@@ -202,3 +202,4 @@
 * **2026-11-26**：
   * 新增「常用否定（ไม่...）」主分類、3 大細分面向（拒絕與有無、理解與狀態、購物餐飲感受）、28 組常用ไม่詞語與例句，並補齊對應詞典詞段。
   * 拆分資料層（`thai-data.js`）與應用邏輯層（`app.js`），透過 `window.THAI_WORKSHOP_DATA` 整合資料與動態排序、分詞與詞典查詢。
+  * **前端渲染與載入效能最佳化（INP / CLS）**：快取詞典長度排序與逐詞拆解結果、預先建立分類計數索引、以 `requestAnimationFrame` 延後執行待補詞段偵測並加入搜尋 90ms 防抖；同時在 `<head>` 提前同步深淺色主題並為分類列與主區塊預留最小高度，大幅降低版面位移（CLS）。

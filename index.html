@@ -4,6 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>泰語單字與會話學習工坊</title>
+    <script>
+    // 在首次繪製前同步套用儲存的主題與隱藏中文狀態，避免首屏閃爍與版面位移（CLS）
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem("thai_workshop_theme_v1") || "dark";
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -152,7 +165,7 @@
   </section>
 
   <!-- 主內容區 -->
-  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6 min-h-screen">
     <!-- 搜尋、收藏與隱藏中文控制列 -->
     <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-4">
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
@@ -201,7 +214,7 @@
     <!-- 分頁 1：單字卡 -->
     <section id="panel-vocab" aria-label="單字卡分頁" class="space-y-4">
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3">
-        <div id="categoryBar" class="flex flex-wrap items-center gap-2"></div>
+        <div id="categoryBar" class="flex flex-wrap items-center gap-2 min-h-[42px]"></div>
 
         <div id="subCategoryRow" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
           <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">細分面向：</span>

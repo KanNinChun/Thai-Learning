@@ -28,6 +28,21 @@
   const SLANG_ENTRIES = Array.isArray(THAI_DATA.SLANG_ENTRIES) ? THAI_DATA.SLANG_ENTRIES : [];
   const THAI_DICTIONARY = THAI_DATA.THAI_DICTIONARY || {};
 
+  // 效能最佳化：快取最長詞典鍵值與逐詞拆解結果，並預先建立分類計數索引，避免每次渲染或切換分頁重複掃描
+  let cachedSortedDictKeys = null;
+  function getSortedDictKeys() {
+    if (!cachedSortedDictKeys) {
+      cachedSortedDictKeys = Object.keys(THAI_DICTIONARY).sort(
+        (a, b) => b.length - a.length,
+      );
+    }
+    return cachedSortedDictKeys;
+  }
+  window.getSortedDictKeys = getSortedDictKeys;
+
+  const segmentCache = new Map();
+  const breakdownHtmlCache = new Map();
+
   const MISSING_REPORT_STYLES = `
     <style>
       body {
@@ -994,6 +1009,19 @@
 
   const VOCAB_CARDS = buildAllVocabCards();
 
+  // 預先計算各主分類單字數量與各分類底下的子分類分佈，避免每次 renderCategoryBar / renderSubCategoryBar 重複全量 filter
+  const CATEGORY_COUNTS = new Map();
+  const VOCAB_BY_CATEGORY = new Map();
+  for (const card of VOCAB_CARDS) {
+    CATEGORY_COUNTS.set(card.category, (CATEGORY_COUNTS.get(card.category) || 0) + 1);
+    let list = VOCAB_BY_CATEGORY.get(card.category);
+    if (!list) {
+      list = [];
+      VOCAB_BY_CATEGORY.set(card.category, list);
+    }
+    list.push(card);
+  }
+
   /**
    * 真正新增且不與既有句子重複的日常實用句型（聚焦聽懂與實際溝通）。
    */
@@ -1332,6 +1360,9 @@
   function segmentThaiText(text) {
     const raw = String(text || "").trim();
     if (!raw) return [];
+    if (segmentCache.has(raw)) {
+      return segmentCache.get(raw);
+    }
 
     const chunks = raw.split(
       /(\s+|[·、，。！？：；「」『』（）()\[\]"'.,!?:/\\-]+)/,
@@ -1391,10 +1422,10 @@
         unknownBuffer = "";
       };
 
+      const sortedKeys = getSortedDictKeys();
       while (idx < chunk.length) {
         let matchedKey = null;
-        // original code : for (const key of SORTED_DICT_KEYS)
-        for (const key of getSortedDictKeys()) {
+        for (const key of sortedKeys) {
           if (chunk.startsWith(key, idx)) {
             const nextChar = chunk[idx + key.length] || "";
             // 若匹配後緊接著單獨的前導母音字元且該字元無法獨立成詞，將前導母音併入目前詞段避免斷裂
@@ -1428,12 +1459,22 @@
       flushUnknown();
     }
 
+    segmentCache.set(raw, result);
     return result;
   }
 
-  function renderWordBreakdownHtml(thaiText) {
-    const segments = segmentThaiText(thaiText);
-    if (!segments.length) return "";
+ function renderWordBreakdownHtml(thaiText) {
+    const cacheKey = String(thaiText || "").trim();
+    if (!cacheKey) return "";
+    if (breakdownHtmlCache.has(cacheKey)) {
+      return breakdownHtmlCache.get(cacheKey);
+    }
+
+    const segments = segmentThaiText(cacheKey);
+    if (!segments.length) {
+      breakdownHtmlCache.set(cacheKey, "");
+      return "";
+    }
 
     const chipsHtml = segments
       .map((seg) => {
@@ -1455,12 +1496,14 @@
       })
       .join("");
 
-    return `
+    const html = `
       <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-700/60">
         <div class="text-[11px] font-medium text-slate-400 dark:text-slate-500 mb-1.5">逐詞拆解（點擊詞段可單獨聽發音）</div>
         <div class="flex flex-wrap gap-1.5">${chipsHtml}</div>
       </div>
     `;
+    breakdownHtmlCache.set(cacheKey, html);
+    return html;
   }
 
   function applyTheme() {
@@ -1582,15 +1625,16 @@
 
   /**
    * 渲染單字主分類篩選列（#categoryBar），並顯示各分類的單字卡數量。
+   * 改用預先統計的計數與分組
    */
-  function renderCategoryBar() {
+ function renderCategoryBar() {
     if (!els.categoryBar) return;
     els.categoryBar.innerHTML = CATEGORIES.map((cat) => {
       const active = state.category === cat;
       const count =
         cat === "全部"
           ? VOCAB_CARDS.length
-          : VOCAB_CARDS.filter((c) => c.category === cat).length;
+          : CATEGORY_COUNTS.get(cat) || 0;
       return `
         <button
           type="button"
@@ -1614,20 +1658,24 @@
     if (!els.sentenceTopicBar) return;
     const topics = ["全部"];
     const seen = new Set(topics);
+    const topicCounts = new Map();
     for (const sen of PRACTICAL_SENTENCES) {
-      if (sen.topic && !seen.has(sen.topic)) {
-        seen.add(sen.topic);
-        topics.push(sen.topic);
+      if (sen.topic) {
+        topicCounts.set(sen.topic, (topicCounts.get(sen.topic) || 0) + 1);
+        if (!seen.has(sen.topic)) {
+          seen.add(sen.topic);
+          topics.push(sen.topic);
+        }
       }
     }
 
-    els.sentenceTopicBar.innerHTML = topics
+   els.sentenceTopicBar.innerHTML = topics
       .map((topic) => {
         const active = state.sentenceTopic === topic;
         const count =
           topic === "全部"
             ? PRACTICAL_SENTENCES.length
-            : PRACTICAL_SENTENCES.filter((s) => s.topic === topic).length;
+            : topicCounts.get(topic) || 0;
         return `
           <button
             type="button"
@@ -1700,7 +1748,7 @@
     if (state.activeTab !== "vocab" || state.category === "全部") {
       return [];
     }
-    const cardsInCat = VOCAB_CARDS.filter((c) => c.category === state.category);
+    const cardsInCat = VOCAB_BY_CATEGORY.get(state.category) || [];
     const counts = new Map();
     for (const c of cardsInCat) {
       const sub = getCardSubCategory(c);
@@ -2316,7 +2364,7 @@
     };
   }
 
-  function renderCurrentTab() {
+function renderCurrentTab() {
     if (state.activeTab === "sentences") {
       renderSentencesSection();
     } else if (state.activeTab === "dialogues") {
@@ -2327,10 +2375,16 @@
       state.activeTab = "vocab";
       renderVocabSection();
     }
-    syncMissingDetectorButtonVisibility();
+    const scheduleMissingCheck =
+      typeof window.requestAnimationFrame === "function"
+        ? window.requestAnimationFrame.bind(window)
+        : (cb) => setTimeout(cb, 0);
+    scheduleMissingCheck(() => {
+      syncMissingDetectorButtonVisibility();
+    });
   }
 
-  function applyActiveTab() {
+    function applyActiveTab() {
     safeStorage.set(STORAGE_KEYS.tab, state.activeTab);
     audioController.stop();
 
@@ -2515,14 +2569,26 @@
       });
     }
 
-    if (els.searchInput) {
-      els.searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value || "";
+   if (els.searchInput) {
+      let searchDebounceTimer = null;
+      const handleSearchUpdate = (rawVal) => {
+        state.searchQuery = rawVal || "";
         if (els.clearSearchBtn) {
           els.clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
         }
         resetPaginationCounts();
         renderCurrentTab();
+      };
+      els.searchInput.addEventListener("input", (e) => {
+        const val = e.target.value || "";
+        clearTimeout(searchDebounceTimer);
+        if (!val) {
+          handleSearchUpdate("");
+          return;
+        }
+        searchDebounceTimer = setTimeout(() => {
+          handleSearchUpdate(val);
+        }, 90);
       });
     }
 
