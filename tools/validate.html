@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thai Workshop 資料驗證</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 12px; overflow: auto; }
+    .pass { color: #059669; font-weight: 700; }
+    .fail { color: #dc2626; font-weight: 700; }
+    code { background: #f1f5f9; padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Thai Workshop 資料驗證</h1>
+  <p>這頁只供開發／AI agent 使用，不會出現在主程式導覽。請透過 Live Server 開啟：<code>http://127.0.0.1:5500/tools/validate.html</code></p>
+  <pre id="out">執行中…</pre>
+  <script src="../thai-data.js"></script>
+  <script>
+    const d = window.THAI_WORKSHOP_DATA;
+    const dict = d.THAI_DICTIONARY;
+    const keys = Object.keys(dict).sort((a, b) => b.length - a.length);
+    const isThai = (ch) => /[\u0E00-\u0E7F]/.test(ch);
+    const hasKeyAt = (text, i) => keys.some((k) => text.startsWith(k, i));
+
+    function segments(text) {
+      const out = [];
+      let i = 0;
+      while (i < text.length) {
+        if (!isThai(text[i])) { i += 1; continue; }
+        const key = keys.find((k) => text.startsWith(k, i));
+        if (key) { i += key.length; continue; }
+        let j = i + 1;
+        while (j < text.length && isThai(text[j]) && !hasKeyAt(text, j)) j += 1;
+        out.push(text.slice(i, j));
+        i = j;
+      }
+      return out;
+    }
+
+    const raw = Object.values(d.BASE_VOCAB_BY_CATEGORY).flat();
+    const uniqueTh = new Set(raw.map((c) => c.th));
+    const dupeCards = raw.length - uniqueTh.size;
+    const badCards = raw.filter((c) => !c.th || !c.rom || !c.cn || !c.exTh || !c.exRom || !c.exCn);
+    const ids = [];
+    const badSentences = d.PRACTICAL_SENTENCES.filter((s) => !s.id || !s.topic || !s.th || !s.rom || !s.cn);
+    const badDialogues = d.SITUATIONAL_DIALOGUES.filter((x) => !x.id || !x.title || !x.scene || !x.lines?.length);
+    const badSlang = d.SLANG_ENTRIES.filter((s) => !s.id || !["俚語", "粗口"].includes(s.severity) || !s.th || !s.rom || !s.cn || !s.exTh || !s.exRom || !s.exCn);
+    d.PRACTICAL_SENTENCES.forEach((s) => ids.push(s.id));
+    d.SITUATIONAL_DIALOGUES.forEach((s) => ids.push(s.id));
+    d.SLANG_ENTRIES.forEach((s) => ids.push(s.id));
+    d.SONG_LYRICS.forEach((s) => ids.push(s.id));
+    const dupeIds = ids.length - new Set(ids).size;
+
+    const texts = [];
+    for (const cards of Object.values(d.BASE_VOCAB_BY_CATEGORY)) {
+      for (const c of cards) texts.push(c.th, c.exTh);
+    }
+    d.PRACTICAL_SENTENCES.forEach((s) => texts.push(s.th));
+    d.SITUATIONAL_DIALOGUES.forEach((x) => x.lines.forEach((l) => texts.push(l.th)));
+    d.SLANG_ENTRIES.forEach((s) => texts.push(s.exTh));
+    d.SONG_LYRICS.forEach((s) => s.lines.forEach((l) => texts.push(l.th)));
+    const missing = new Map();
+    for (const text of texts.filter(Boolean)) {
+      for (const seg of segments(text)) missing.set(seg, (missing.get(seg) || 0) + 1);
+    }
+
+    const severity = new Set(d.SLANG_ENTRIES.map((s) => s.severity));
+    const groups = d.CATEGORY_GROUPS || [];
+    const groupedCats = new Set(groups.flatMap((g) => g.categories || []));
+    const unknownGroupCats = [...groupedCats].filter((c) => !d.CATEGORIES.includes(c));
+    const ungroupedCats = d.CATEGORIES.filter(
+      (c) => c !== "全部" && !groupedCats.has(c),
+    );
+    const ok = missing.size === 0 && badCards.length === 0 && badSentences.length === 0 && badDialogues.length === 0 && badSlang.length === 0 && dupeCards === 0 && dupeIds === 0 && unknownGroupCats.length === 0 && ungroupedCats.length === 0;
+
+    document.getElementById("out").innerHTML = [
+      `<span class="${ok ? "pass" : "fail"}">${ok ? "PASS" : "FAIL"}</span>`,
+      "",
+      `vocabRaw=${raw.length} vocabUnique=${uniqueTh.size} dupeCards=${dupeCards}`,
+      `categories=${d.CATEGORIES.length}（含全部）`,
+      `dictionary=${keys.length}`,
+      `sentences=${d.PRACTICAL_SENTENCES.length} dialogues=${d.SITUATIONAL_DIALOGUES.length} slang=${d.SLANG_ENTRIES.length} songs=${d.SONG_LYRICS.length}`,
+      `slangSeverities=${[...severity].join(" / ")}`,
+      `categoryGroups=${groups.length} unknownGroupCats=${unknownGroupCats.length} ungroupedCats=${ungroupedCats.length}`,
+      `badCards=${badCards.length} badSentences=${badSentences.length} badDialogues=${badDialogues.length} badSlang=${badSlang.length}`,
+      `duplicateIds=${dupeIds}`,
+      `missingDictionaryCount=${missing.size}`,
+      missing.size ? "missing: " + [...missing.entries()].map(([k, v]) => `${k} x${v}`).join(", ") : "missing: (none)",
+      "",
+      "檢查項目：必填欄位、重複 id、重複單字、俚語分類、詞典覆蓋率。",
+    ].join("\n");
+  </script>
+</body>
+</html>

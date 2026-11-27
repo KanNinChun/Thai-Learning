@@ -12,20 +12,49 @@
    */
 
   const THAI_DATA = window.THAI_WORKSHOP_DATA || {};
-  const CHANGELOG_ENTRIES = Array.isArray(THAI_DATA.CHANGELOG_ENTRIES) ? THAI_DATA.CHANGELOG_ENTRIES : [];
-  const CATEGORIES = Array.isArray(THAI_DATA.CATEGORIES) ? THAI_DATA.CATEGORIES : ["全部"];
+  const CHANGELOG_ENTRIES = Array.isArray(THAI_DATA.CHANGELOG_ENTRIES)
+    ? THAI_DATA.CHANGELOG_ENTRIES
+    : [];
+  const CATEGORIES = Array.isArray(THAI_DATA.CATEGORIES)
+    ? THAI_DATA.CATEGORIES
+    : ["全部"];
+  const CATEGORY_GROUPS =
+    Array.isArray(THAI_DATA.CATEGORY_GROUPS) && THAI_DATA.CATEGORY_GROUPS.length
+      ? THAI_DATA.CATEGORY_GROUPS
+      : [{ name: "全部", categories: null }];
   const REFINED_CATEGORY_BY_TH = THAI_DATA.REFINED_CATEGORY_BY_TH || {};
   const SUBCATEGORY_BY_TH = THAI_DATA.SUBCATEGORY_BY_TH || {};
-  const TONE_GUIDE = Array.isArray(THAI_DATA.TONE_GUIDE) ? THAI_DATA.TONE_GUIDE : [];
-  const MASSAGE_VOCAB = Array.isArray(THAI_DATA.MASSAGE_VOCAB) ? THAI_DATA.MASSAGE_VOCAB : [];
-  const BODY_PARTS_VOCAB = Array.isArray(THAI_DATA.BODY_PARTS_VOCAB) ? THAI_DATA.BODY_PARTS_VOCAB : [];
-  const CONNECTOR_VOCAB = Array.isArray(THAI_DATA.CONNECTOR_VOCAB) ? THAI_DATA.CONNECTOR_VOCAB : [];
+  const TONE_GUIDE = Array.isArray(THAI_DATA.TONE_GUIDE)
+    ? THAI_DATA.TONE_GUIDE
+    : [];
+  const MASSAGE_VOCAB = Array.isArray(THAI_DATA.MASSAGE_VOCAB)
+    ? THAI_DATA.MASSAGE_VOCAB
+    : [];
+  const BODY_PARTS_VOCAB = Array.isArray(THAI_DATA.BODY_PARTS_VOCAB)
+    ? THAI_DATA.BODY_PARTS_VOCAB
+    : [];
+  const CONNECTOR_VOCAB = Array.isArray(THAI_DATA.CONNECTOR_VOCAB)
+    ? THAI_DATA.CONNECTOR_VOCAB
+    : [];
   const BASE_VOCAB_BY_CATEGORY = THAI_DATA.BASE_VOCAB_BY_CATEGORY || {};
   const EXTRA_VOCAB_BY_CATEGORY = THAI_DATA.EXTRA_VOCAB_BY_CATEGORY || {};
-  const EXTRA_PRACTICAL_SENTENCES = Array.isArray(THAI_DATA.EXTRA_PRACTICAL_SENTENCES) ? THAI_DATA.EXTRA_PRACTICAL_SENTENCES : [];
-  const PRACTICAL_SENTENCES = Array.isArray(THAI_DATA.PRACTICAL_SENTENCES) ? THAI_DATA.PRACTICAL_SENTENCES : [];
-  const SITUATIONAL_DIALOGUES = Array.isArray(THAI_DATA.SITUATIONAL_DIALOGUES) ? THAI_DATA.SITUATIONAL_DIALOGUES : [];
-  const SLANG_ENTRIES = Array.isArray(THAI_DATA.SLANG_ENTRIES) ? THAI_DATA.SLANG_ENTRIES : [];
+  const EXTRA_PRACTICAL_SENTENCES = Array.isArray(
+    THAI_DATA.EXTRA_PRACTICAL_SENTENCES,
+  )
+    ? THAI_DATA.EXTRA_PRACTICAL_SENTENCES
+    : [];
+  const PRACTICAL_SENTENCES = Array.isArray(THAI_DATA.PRACTICAL_SENTENCES)
+    ? THAI_DATA.PRACTICAL_SENTENCES
+    : [];
+  const SITUATIONAL_DIALOGUES = Array.isArray(THAI_DATA.SITUATIONAL_DIALOGUES)
+    ? THAI_DATA.SITUATIONAL_DIALOGUES
+    : [];
+  const SLANG_ENTRIES = Array.isArray(THAI_DATA.SLANG_ENTRIES)
+    ? THAI_DATA.SLANG_ENTRIES
+    : [];
+  const SONG_LYRICS = Array.isArray(THAI_DATA.SONG_LYRICS)
+    ? THAI_DATA.SONG_LYRICS
+    : [];
   const THAI_DICTIONARY = THAI_DATA.THAI_DICTIONARY || {};
 
   // 效能最佳化：快取最長詞典鍵值與逐詞拆解結果，並預先建立分類計數索引，避免每次渲染或切換分頁重複掃描
@@ -116,8 +145,12 @@
   /**
    * 收集目前詞彙、句型、對話與俚語中尚未收錄於 THAI_DICTIONARY 的泰文詞段。
    * 改用 segmentThaiText 進行最長詞典比對，避免把整句泰文誤算成單一待補詞段。
+   * 資料為靜態內容，首次計算後快取，避免每次渲染重複掃描全站。
    */
+  let missingSegmentsCache = null;
+
   function collectMissingSegments() {
+    if (missingSegmentsCache) return missingSegmentsCache;
     const counts = new Map();
 
     const recordSegment = (seg, source) => {
@@ -161,12 +194,18 @@
       collectFromText(slang.th, `俚語:${slang.th}`);
       collectFromText(slang.exTh, `俚語例句:${slang.th}`);
     });
-
-    return Array.from(counts.values()).map((item) => ({
+    (SONG_LYRICS || []).forEach((song) => {
+      (song.lines || []).forEach((line) => {
+        collectFromText(line.th, `歌詞:${song.title}`);
+      });
+    });
+    const result = Array.from(counts.values()).map((item) => ({
       seg: item.seg,
       count: item.count,
       sources: Array.from(item.sources).join("、"),
     }));
+    missingSegmentsCache = result;
+    return result;
   }
 
   /**
@@ -354,12 +393,14 @@
     favorites: "thai_workshop_favorites_v1",
     hideCn: "thai_workshop_hide_cn_v1",
     slowRate: "thai_workshop_slow_rate_v1",
+    speakerGender: "thai_workshop_speaker_gender_v1",
     category: "thai_workshop_category_v1",
+    categoryGroup: "thai_workshop_category_group_v1",
     subCategory: "thai_workshop_sub_category_v1",
     sentenceTopic: "thai_workshop_sentence_topic_v1",
+    sentenceSubTopic: "thai_workshop_sentence_subtopic_v1",
     slangSeverity: "thai_workshop_slang_severity_v1",
   };
-
 
   function getCardSubCategory(card) {
     if (!card) return "一般常用";
@@ -1007,13 +1048,67 @@
     return merged;
   }
 
+  const FORMAL_TH = new Set([
+    "ขอความกรุณา",
+    "ยินดีรับใช้",
+    "ไม่ทราบว่า",
+    "รบกวนหน่อย",
+    "ขอตัวก่อน",
+    "ต้องการ",
+    "สามารถ",
+    "เนื่องจาก",
+    "อย่างไรก็ตาม",
+    "ทั้งนี้",
+    "อนึ่ง",
+    "ท่าน",
+  ]);
+
+  const SELF_INTRO_COUNTRIES = [
+    { th: "ไต้หวัน", cn: "台灣", rom: "tâi-wǎn", nat: "ไต้หวัน", natRom: "tâi-wǎn" },
+    { th: "จีน", cn: "中國", rom: "jiin", nat: "จีน", natRom: "jiin" },
+    { th: "ฮ่องกง", cn: "香港", rom: "hâwng-gong", nat: "ฮ่องกง", natRom: "hâwng-gong" },
+    { th: "ญี่ปุ่น", cn: "日本", rom: "yîi-bpùn", nat: "ญี่ปุ่น", natRom: "yîi-bpùn" },
+    { th: "เกาหลีใต้", cn: "韓國", rom: "gao-lǐi dtâi", nat: "เกาหลี", natRom: "gao-lǐi" },
+    { th: "สิงคโปร์", cn: "新加坡", rom: "sǐng-gà-bpoo", nat: "สิงคโปร์", natRom: "sǐng-gà-bpoo" },
+    { th: "มาเลเซีย", cn: "馬來西亞", rom: "maa-lee-siia", nat: "มาเลเซีย", natRom: "maa-lee-siia" },
+    { th: "ไทย", cn: "泰國", rom: "thai", nat: "ไทย", natRom: "thai" },
+    { th: "อเมริกา", cn: "美國", rom: "à-mee-rí-gaa", nat: "อเมริกัน", natRom: "à-mee-rí-gan" },
+    { th: "ออสเตรเลีย", cn: "澳洲", rom: "àawt-dtreh-liia", nat: "ออสเตรเลีย", natRom: "àawt-dtreh-liia" },
+    { th: "อังกฤษ", cn: "英國", rom: "ang-grìt", nat: "อังกฤษ", natRom: "ang-grìt" },
+  ];
+
+  const SELF_INTRO_HOBBIES = [
+    { th: "ดูหนัง", cn: "看電影", rom: "duu nǎng" },
+    { th: "ฟังเพลง", cn: "聽音樂", rom: "fang phleeng" },
+    { th: "อ่านหนังสือ", cn: "看書", rom: "àan nǎng-sǔe" },
+    { th: "เล่นกีฬา", cn: "運動", rom: "lên gii-laa" },
+    { th: "ทำอาหาร", cn: "做菜", rom: "tham aa-hǎan" },
+    { th: "เที่ยว", cn: "旅遊", rom: "thîao" },
+    { th: "เล่นเกม", cn: "玩遊戲", rom: "lên geem" },
+    { th: "ถ่ายรูป", cn: "拍照", rom: "thàai rûup" },
+  ];
+
+  const SELF_INTRO_FOODS = [
+    { th: "ผัดไทย", cn: "泰式炒河粉", rom: "phàt-thai" },
+    { th: "ต้มยำกุ้ง", cn: "冬蔭功", rom: "dtôm-yam gûng" },
+    { th: "ข้าวผัด", cn: "炒飯", rom: "khâao phàt" },
+    { th: "ส้มตำ", cn: "青木瓜沙拉", rom: "sôm-dtam" },
+    { th: "ชาเย็น", cn: "泰式奶茶", rom: "chaa yen" },
+    { th: "หมูกระทะ", cn: "泰式烤肉", rom: "mǔu-grà-thá" },
+    { th: "ก๋วยเตี๋ยว", cn: "粿條", rom: "gǔai-dtǐao" },
+    { th: "ข้าวมันไก่", cn: "海南雞飯", rom: "khâao man gài" },
+  ];
+
   const VOCAB_CARDS = buildAllVocabCards();
 
   // 預先計算各主分類單字數量與各分類底下的子分類分佈，避免每次 renderCategoryBar / renderSubCategoryBar 重複全量 filter
   const CATEGORY_COUNTS = new Map();
   const VOCAB_BY_CATEGORY = new Map();
   for (const card of VOCAB_CARDS) {
-    CATEGORY_COUNTS.set(card.category, (CATEGORY_COUNTS.get(card.category) || 0) + 1);
+    CATEGORY_COUNTS.set(
+      card.category,
+      (CATEGORY_COUNTS.get(card.category) || 0) + 1,
+    );
     let list = VOCAB_BY_CATEGORY.get(card.category);
     if (!list) {
       list = [];
@@ -1030,25 +1125,39 @@
   const SENTENCE_PAGE_SIZE = 10;
   const DIALOGUE_PAGE_SIZE = 2;
   const SLANG_PAGE_SIZE = 6;
+  const LYRICS_PAGE_SIZE = 8;
 
   const state = {
     theme: safeStorage.get(STORAGE_KEYS.theme) || "dark",
     activeTab: safeStorage.get(STORAGE_KEYS.tab) || "vocab",
     category: safeStorage.get(STORAGE_KEYS.category) || "全部",
+    categoryGroup:
+      safeStorage.get(STORAGE_KEYS.categoryGroup) || "常用",
     subCategory: safeStorage.get(STORAGE_KEYS.subCategory) || "全部",
     sentenceTopic: safeStorage.get(STORAGE_KEYS.sentenceTopic) || "全部",
+    sentenceSubTopic:
+      safeStorage.get(STORAGE_KEYS.sentenceSubTopic) || "全部",
     slangSeverity: safeStorage.get(STORAGE_KEYS.slangSeverity) || "全部",
     searchQuery: "",
     favoritesOnly: false,
     hideChinese: safeStorage.get(STORAGE_KEYS.hideCn) === "1",
     slowRate: safeStorage.get(STORAGE_KEYS.slowRate) === "1",
+    speakerGender:
+      safeStorage.get(STORAGE_KEYS.speakerGender) === "female"
+        ? "female"
+        : "male",
     favorites: new Set(),
     visibleCounts: {
       vocab: PAGE_SIZE,
       sentences: SENTENCE_PAGE_SIZE,
       dialogues: DIALOGUE_PAGE_SIZE,
       slang: SLANG_PAGE_SIZE,
+      lyrics: LYRICS_PAGE_SIZE,
     },
+    // 記錄已展開的情景對話 ID（預設全部收合，僅顯示標題與場景）
+    expandedDialogues: new Set(),
+    // 記錄已展開的歌曲 ID（預設全部收合，僅顯示歌名與作者）
+    expandedSongs: new Set(),
   };
 
   function loadFavorites() {
@@ -1105,6 +1214,7 @@
 
   function cacheElements() {
     els.themeToggle = document.getElementById("themeToggle");
+    els.backToTopBtn = document.getElementById("backToTopBtn");
     els.themeLabel = document.getElementById("themeLabel");
     els.themeIconMoon = document.getElementById("themeIconMoon");
     els.themeIconSun = document.getElementById("themeIconSun");
@@ -1126,10 +1236,20 @@
     els.hideChineseLabel = document.getElementById("hideChineseLabel");
     els.rateToggle = document.getElementById("rateToggle");
     els.rateLabel = document.getElementById("rateLabel");
+    els.genderToggle = document.getElementById("genderToggle");
+    els.genderLabel = document.getElementById("genderLabel");
     els.categoryBar = document.getElementById("categoryBar");
+    els.categoryGroupBar = document.getElementById("categoryGroupBar");
+    els.selfIntroName = document.getElementById("selfIntroName");
+    els.selfIntroCountry = document.getElementById("selfIntroCountry");
+    els.selfIntroHobby = document.getElementById("selfIntroHobby");
+    els.selfIntroFood = document.getElementById("selfIntroFood");
+    els.selfIntroGenerate = document.getElementById("selfIntroGenerate");
+    els.selfIntroOutput = document.getElementById("selfIntroOutput");
     els.subCategoryRow = document.getElementById("subCategoryRow");
     els.subCategoryBar = document.getElementById("subCategoryBar");
     els.vocabCountText = document.getElementById("vocabCountText");
+    els.vocabPageSizeHint = document.getElementById("vocabPageSizeHint");
     els.resetFiltersBtn = document.getElementById("resetFiltersBtn");
     els.emptyResetBtn = document.getElementById("emptyResetBtn");
     els.vocabEmptyState = document.getElementById("vocabEmptyState");
@@ -1137,6 +1257,7 @@
     els.loadMoreBtn = document.getElementById("loadMoreBtn");
     els.showAllBtn = document.getElementById("showAllBtn");
     els.sentenceTopicBar = document.getElementById("sentenceTopicBar");
+    els.sentenceSubTopicBar = document.getElementById("sentenceSubTopicBar");
     els.slangSeverityBar = document.getElementById("slangSeverityBar");
     els.resultSummary = document.getElementById("resultSummary");
     els.vocabSection =
@@ -1163,6 +1284,9 @@
       document.getElementById("slangSection");
     els.slangList = document.getElementById("slangList");
     els.slangLoadMoreWrap = document.getElementById("slangLoadMoreWrap");
+    els.lyricsSection = document.getElementById("panel-lyrics");
+    els.lyricsList = document.getElementById("lyricsList");
+    els.lyricsLoadMoreWrap = document.getElementById("lyricsLoadMoreWrap");
     els.toast = document.getElementById("toast");
     els.tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
   }
@@ -1463,7 +1587,7 @@
     return result;
   }
 
- function renderWordBreakdownHtml(thaiText) {
+  function renderWordBreakdownHtml(thaiText) {
     const cacheKey = String(thaiText || "").trim();
     if (!cacheKey) return "";
     if (breakdownHtmlCache.has(cacheKey)) {
@@ -1488,7 +1612,7 @@
             data-speak="${escapeAttr(seg.th)}"
             title="點擊朗讀「${escapeAttr(seg.th)}」"
           >
-            <span class="block text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 dark:group-hover:text-teal-300 leading-snug">${escapeHtml(seg.th)}</span>
+            <span lang="th" class="block text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 dark:group-hover:text-teal-300 leading-snug">${escapeHtml(seg.th)}</span>
             ${romLine}
             <span class="cn-text block text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">${escapeHtml(seg.cn)}</span>
           </button>
@@ -1560,6 +1684,45 @@
     safeStorage.set(STORAGE_KEYS.slowRate, state.slowRate ? "1" : "0");
   }
 
+  function applyGenderToggle() {
+    const female = state.speakerGender === "female";
+    if (els.genderLabel) {
+      els.genderLabel.textContent = female ? "語尾：女" : "語尾：男";
+    }
+    if (els.genderToggle) {
+      els.genderToggle.setAttribute(
+        "aria-pressed",
+        female ? "true" : "false",
+      );
+      els.genderToggle.classList.toggle("ring-2", female);
+      els.genderToggle.classList.toggle("ring-teal-400", female);
+    }
+    safeStorage.set(STORAGE_KEYS.speakerGender, state.speakerGender);
+  }
+
+  /**
+   * 依目前語尾設定轉換句型／單字例句的禮貌語尾。
+   * 只轉換 ครับ → ค่ะ／คะ 與對應拼音，不動對話角色與歌詞。
+   */
+  function convertGenderExample(th, rom) {
+    if (state.speakerGender !== "female") return { th, rom };
+    const femaleTh = String(th || "")
+      .replace(/^(พี่|น้อง|คุณ|ป้า|ลุง|น้า)ครับ/g, "$1คะ")
+      .replace(
+        /(ไหม|หรือยัง|หรือเปล่า|อะไร|ไหน|เท่าไหร่|กี่|ใคร|ทำไม)ครับ/g,
+        "$1คะ",
+      )
+      .replace(/ครับ/g, "ค่ะ");
+    const femaleRom = String(rom || "")
+      .replace(/^(phîi|náawng|khun|bpâa|lung|náa) khráp/g, "$1 khá")
+      .replace(
+        /(mǎi|rǔe yang|rǔe plàao|à-rai|nǎi|thâo-rài|gì|khrai|tham-mai) khráp/g,
+        "$1 khá",
+      )
+      .replace(/khráp/g, "khâ");
+    return { th: femaleTh, rom: femaleRom };
+  }
+
   /**
    * 取得目前主題、搜尋與收藏條件篩選後的實用句型清單。
    */
@@ -1571,10 +1734,16 @@
       if (state.sentenceTopic !== "全部" && sen.topic !== state.sentenceTopic) {
         return false;
       }
+      if (
+        state.sentenceSubTopic !== "全部" &&
+        sen.subTopic !== state.sentenceSubTopic
+      ) {
+        return false;
+      }
       return matchesSearch([sen.topic, sen.th, sen.rom, sen.cn]);
     });
   }
- window.getFilteredSentences = getFilteredSentences;
+  window.getFilteredSentences = getFilteredSentences;
 
   function getFilteredDialogues() {
     return SITUATIONAL_DIALOGUES.filter((dlg) => {
@@ -1622,30 +1791,227 @@
       ]);
     });
   }
+  /**
+   * 取得目前搜尋與收藏條件篩選後的歌曲歌詞清單。
+   */
+  function getFilteredLyrics() {
+    return SONG_LYRICS.filter((song) => {
+      const lines = Array.isArray(song.lines) ? song.lines : [];
+      if (state.favoritesOnly) {
+        const hasFavLine = lines.some((_, idx) =>
+          state.favorites.has(`${song.id}-line-${idx}`),
+        );
+        if (!hasFavLine) return false;
+      }
+      const lineTexts = lines.flatMap((line) => [line.th, line.rom, line.cn]);
+      return matchesSearch([song.title, song.artist, song.url, ...lineTexts]);
+    });
+  }
+
+  /**
+   * 渲染歌曲歌詞清單區塊，包含展開收合、逐句朗讀、收藏功能，以及顯示目前篩選結果統計。
+   */
+
+  function renderLyricsSection() {
+    const lyricsListEl =
+      els.lyricsList || document.getElementById("lyricsList");
+    const lyricsLoadMoreWrapEl =
+      els.lyricsLoadMoreWrap || document.getElementById("lyricsLoadMoreWrap");
+    const filtered = getFilteredLyrics();
+    const shown = filtered.slice(0, state.visibleCounts.lyrics);
+
+    if (els.resultSummary && state.activeTab === "lyrics") {
+      els.resultSummary.textContent = `歌曲歌詞：目前顯示 ${shown.length} / 共 ${filtered.length} 首（曲庫總計 ${SONG_LYRICS.length} 首）`;
+    }
+
+    if (!lyricsListEl) return;
+    if (!filtered.length) {
+      lyricsListEl.innerHTML = `
+        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 space-y-3">
+          <p>找不到符合條件的歌曲歌詞。</p>
+          <button type="button" data-reset-filters class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">清除篩選</button>
+        </div>
+      `;
+      renderLoadMoreControls(lyricsLoadMoreWrapEl, "lyrics", 0, 0, "首");
+      return;
+    }
+
+    lyricsListEl.innerHTML = shown
+      .map((song) => {
+        const isExpanded = state.expandedSongs.has(song.id);
+        const lines = Array.isArray(song.lines) ? song.lines : [];
+        const linesHtml = lines
+          .map((line, idx) => {
+            const lineFavId = `${song.id}-line-${idx}`;
+            const isFav = state.favorites.has(lineFavId);
+            return `
+              <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 bg-slate-50/80 dark:bg-slate-800/50 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-teal-600 dark:text-teal-300">第 ${idx + 1} 句</span>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      class="speak-btn w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-400 flex items-center justify-center text-xs transition cursor-pointer"
+                      data-speak="${escapeAttr(line.th)}"
+                      title="朗讀此句歌詞"
+                    >🔊</button>
+                    <button
+                      type="button"
+                      class="fav-btn w-8 h-8 rounded-full border ${
+                        isFav
+                          ? "border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-500"
+                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 hover:text-amber-400"
+                      } flex items-center justify-center text-sm transition cursor-pointer"
+                      data-fav="${escapeAttr(lineFavId)}"
+                      title="${isFav ? "取消收藏此句" : "收藏此句"}"
+                    >${isFav ? "★" : "☆"}</button>
+                  </div>
+                </div>
+                <div lang="th" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(line.th)}</div>
+                <div class="text-xs font-mono text-teal-600 dark:text-teal-300">${escapeHtml(line.rom)}</div>
+                <div class="cn-text text-sm text-slate-700 dark:text-slate-200">${escapeHtml(line.cn)}</div>
+                ${renderWordBreakdownHtml(line.th)}
+              </div>
+            `;
+          })
+          .join("");
+
+        const songLinkHtml = song.url
+          ? `<a
+              href="${escapeAttr(song.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white transition"
+            >前往原曲連結 ↗</a>`
+          : "";
+
+        return `
+          <article id="lyrics-card-${escapeAttr(song.id)}" class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 shadow-sm overflow-hidden transition">
+            <button
+              type="button"
+              data-toggle-song="${escapeAttr(song.id)}"
+              aria-expanded="${isExpanded ? "true" : "false"}"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition cursor-pointer"
+            >
+              <div>
+                <div class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(song.title)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(song.artist)}</div>
+              </div>
+              <span class="text-xs font-semibold text-teal-600 dark:text-teal-300 shrink-0">
+                ${isExpanded ? "收合 ▲" : "展開 ▼"}
+              </span>
+            </button>
+            ${
+              isExpanded
+                ? `<div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs text-slate-500 dark:text-slate-400">共 ${lines.length} 句歌詞節錄</span>
+                      ${songLinkHtml}
+                    </div>
+                    <div class="space-y-3">${linesHtml || `<p class="text-xs text-slate-400">尚未填入歌詞內容。</p>`}</div>
+                    <div class="flex items-center justify-center pt-1">
+                      <button
+                        type="button"
+                        data-collapse-song="${escapeAttr(song.id)}"
+                        class="px-5 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
+                      >
+                        收合歌詞 ▲
+                      </button>
+                    </div>
+                  </div>`
+                : ""
+            }
+          </article>
+        `;
+      })
+      .join("");
+
+    renderLoadMoreControls(
+      lyricsLoadMoreWrapEl,
+      "lyrics",
+      shown.length,
+      filtered.length,
+      "首",
+    );
+  }
 
   /**
    * 渲染單字主分類篩選列（#categoryBar），並顯示各分類的單字卡數量。
    * 改用預先統計的計數與分組
    */
- function renderCategoryBar() {
+  function getCategoryGroup(name) {
+    return CATEGORY_GROUPS.find((group) => group.name === name) || CATEGORY_GROUPS[0];
+  }
+
+  function getGroupCategories(name) {
+    const group = getCategoryGroup(name);
+    if (!group.categories) {
+      return CATEGORIES.filter(
+        (cat) => cat !== "全部" && (CATEGORY_COUNTS.get(cat) || 0) > 0,
+      );
+    }
+    return group.categories.filter(
+      (cat) => CATEGORIES.includes(cat) && (CATEGORY_COUNTS.get(cat) || 0) > 0,
+    );
+  }
+
+  function getGroupTotal(name) {
+    if (name === "全部") return VOCAB_CARDS.length;
+    return getGroupCategories(name).reduce(
+      (sum, cat) => sum + (CATEGORY_COUNTS.get(cat) || 0),
+      0,
+    );
+  }
+
+  function renderCategoryGroupBar() {
+    if (!els.categoryGroupBar) return;
+    if (!CATEGORY_GROUPS.some((group) => group.name === state.categoryGroup)) {
+      state.categoryGroup = "常用";
+      safeStorage.set(STORAGE_KEYS.categoryGroup, state.categoryGroup);
+    }
+    els.categoryGroupBar.innerHTML = CATEGORY_GROUPS.map((group) => {
+      const active = state.categoryGroup === group.name;
+      return `
+        <button
+          type="button"
+          data-category-group="${escapeAttr(group.name)}"
+          class="group-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
+            active
+              ? "bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100"
+              : "bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400"
+          }"
+        >
+          ${escapeHtml(group.name)}
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderCategoryBar() {
     if (!els.categoryBar) return;
-    els.categoryBar.innerHTML = CATEGORIES.map((cat) => {
+    const showCounts = !state.searchQuery.trim();
+    const groupCats = getGroupCategories(state.categoryGroup);
+    const visibleCats = ["全部", ...groupCats];
+    if (!visibleCats.includes(state.category)) {
+      state.category = "全部";
+      state.subCategory = "全部";
+      safeStorage.set(STORAGE_KEYS.category, state.category);
+      safeStorage.set(STORAGE_KEYS.subCategory, state.subCategory);
+    }
+    els.categoryBar.innerHTML = visibleCats.map((cat) => {
       const active = state.category === cat;
-      const count =
-        cat === "全部"
-          ? VOCAB_CARDS.length
-          : CATEGORY_COUNTS.get(cat) || 0;
+      const count = cat === "全部" ? getGroupTotal(state.categoryGroup) : CATEGORY_COUNTS.get(cat) || 0;
       return `
         <button
           type="button"
           data-category="${escapeAttr(cat)}"
-          class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+          class="cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
             active
               ? "bg-teal-600 text-white border-teal-600 shadow-sm"
               : "bg-white/85 dark:bg-slate-800/85 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400"
           }"
         >
-          ${escapeHtml(cat)} <span class="opacity-75">(${count})</span>
+          ${escapeHtml(cat)}${showCounts ? ` <span class="opacity-75">(${count})</span>` : ""}
         </button>
       `;
     }).join("");
@@ -1669,7 +2035,7 @@
       }
     }
 
-   els.sentenceTopicBar.innerHTML = topics
+    els.sentenceTopicBar.innerHTML = topics
       .map((topic) => {
         const active = state.sentenceTopic === topic;
         const count =
@@ -1680,21 +2046,86 @@
           <button
             type="button"
             data-topic="${escapeAttr(topic)}"
-            class="topic-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+            class="topic-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
               active
                 ? "bg-sky-600 text-white border-sky-600 shadow-sm"
                 : "bg-white/85 dark:bg-slate-800/85 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400"
             }"
           >
-            ${escapeHtml(topic)} <span class="opacity-75">(${count})</span>
+            ${escapeHtml(topic)}${!state.searchQuery.trim() ? ` <span class="opacity-75">(${count})</span>` : ""}
           </button>
         `;
       })
       .join("");
+
+    renderSentenceSubTopicBar();
+  }
+
+  /**
+   * 渲染實用句型細分面向列（#sentenceSubTopicBar）。
+   * 目前只有具備 subTopic 的主題（情侶互動）會顯示。
+   */
+  function renderSentenceSubTopicBar() {
+    if (!els.sentenceSubTopicBar) return;
+    const names = [];
+    const seen = new Set();
+    const counts = new Map();
+    for (const sen of PRACTICAL_SENTENCES) {
+      if (
+        state.sentenceTopic !== "全部" &&
+        sen.topic !== state.sentenceTopic
+      ) {
+        continue;
+      }
+      if (!sen.subTopic) continue;
+      counts.set(sen.subTopic, (counts.get(sen.subTopic) || 0) + 1);
+      if (!seen.has(sen.subTopic)) {
+        seen.add(sen.subTopic);
+        names.push(sen.subTopic);
+      }
+    }
+
+    if (state.sentenceTopic === "全部" || names.length <= 1) {
+      els.sentenceSubTopicBar.classList.add("hidden");
+      els.sentenceSubTopicBar.innerHTML = "";
+      if (state.sentenceSubTopic !== "全部") {
+        state.sentenceSubTopic = "全部";
+        safeStorage.set(STORAGE_KEYS.sentenceSubTopic, "全部");
+      }
+      return;
+    }
+
+    if (state.sentenceSubTopic !== "全部" && !seen.has(state.sentenceSubTopic)) {
+      state.sentenceSubTopic = "全部";
+      safeStorage.set(STORAGE_KEYS.sentenceSubTopic, "全部");
+    }
+
+    const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+    const options = ["全部", ...names];
+    els.sentenceSubTopicBar.innerHTML = options
+      .map((name) => {
+        const active = state.sentenceSubTopic === name;
+        const count = name === "全部" ? total : counts.get(name) || 0;
+        return `
+          <button
+            type="button"
+            data-sentence-subtopic="${escapeAttr(name)}"
+            class="subtopic-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+              active
+                ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                : "bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
+            }"
+          >
+            ${escapeHtml(name)}${!state.searchQuery.trim() ? ` <span class="opacity-75">(${count})</span>` : ""}
+          </button>
+        `;
+      })
+      .join("");
+    els.sentenceSubTopicBar.classList.remove("hidden");
   }
 
   function updateStatsTexts() {
-    const summary = `${VOCAB_CARDS.length} 張單字卡 · ${PRACTICAL_SENTENCES.length} 句實用句型 · ${SITUATIONAL_DIALOGUES.length} 篇情景對話 · ${SLANG_ENTRIES.length} 則俚語解析`;
+    const summary = `${VOCAB_CARDS.length} 張單字卡 · ${PRACTICAL_SENTENCES.length} 句實用句型 · ${SITUATIONAL_DIALOGUES.length} 篇情景對話 · ${SLANG_ENTRIES.length} 則俚語解析 · ${SONG_LYRICS.length} 首歌曲歌詞`;
     if (els.headerStatsText) {
       els.headerStatsText.textContent = summary;
     }
@@ -1795,9 +2226,48 @@
       "臉部與神情",
       "頭頸肩背腰",
       "手腳與心",
-      "1～10 基礎數字",
-      "位數與大數字",
-      "日期與時間單位",
+      "基礎數字",
+      "時段與時間點",
+      "幾點與鐘點",
+      "鐘點讀法",
+      "日期與週期",
+      "月份",
+      "年份與週期",
+      "星期",
+      "季節與天氣",
+      "基本顏色",
+      "核心家庭",
+      "親戚",
+      "國家",
+      "國籍",
+      "基本資料",
+      "常見職業",
+      "語言名稱",
+      "常見症狀",
+      "手機網路",
+      "銀行金錢",
+      "天氣現象",
+      "動物",
+      "自然景觀",
+      "食材",
+      "調味料",
+      "問候與感謝",
+      "道歉與請求",
+      "應對與確認",
+      "正向情緒",
+      "負向情緒",
+      "壓力與疲憊",
+      "安撫與鼓勵",
+      "工作任務",
+      "時間與安排",
+      "溝通與應對",
+      "日常動作",
+      "溝通與理解",
+      "外觀與大小",
+      "狀態與速度",
+      "程度",
+      "用餐狀態",
+      "行程與行李",
       "並列與遞進",
       "轉折與對比",
       "因果與推論",
@@ -1806,6 +2276,21 @@
       "拒絕與有無",
       "理解與狀態",
       "購物餐飲感受",
+      "家事清潔",
+      "手機網路",
+      "金錢銀行",
+      "租屋生活",
+      "甜蜜暱稱",
+      "讚美外貌",
+      "讚美性格",
+      "撒嬌關心",
+      "約會互動",
+      "溝通磨合",
+      "禮貌與語氣",
+      "疑問與程度",
+      "時間與狀態",
+      "連接與指向",
+      "基本動作",
       "一般常用",
     ];
 
@@ -1843,6 +2328,7 @@
 
     if (els.subCategoryRow) els.subCategoryRow.classList.remove("hidden");
     els.subCategoryBar.classList.remove("hidden");
+    const showCounts = !state.searchQuery.trim();
     els.subCategoryBar.innerHTML = options
       .map((opt) => {
         const active = state.subCategory === opt.name;
@@ -1850,13 +2336,13 @@
           <button
             type="button"
             data-subcategory="${escapeAttr(opt.name)}"
-            class="subcat-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+            class="subcat-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
               active
                 ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
                 : "bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
             }"
           >
-            ${escapeHtml(opt.name)} <span class="opacity-75">(${opt.count})</span>
+            ${escapeHtml(opt.name)}${showCounts ? ` <span class="opacity-75">(${opt.count})</span>` : ""}
           </button>
         `;
       })
@@ -1865,7 +2351,15 @@
 
   function renderSlangSeverityBar() {
     if (!els.slangSeverityBar) return;
-    const severities = ["全部", "日常俚語", "輕度粗口", "中高度粗口"];
+    const severities = ["全部", "俚語", "粗口"];
+    if (!severities.includes(state.slangSeverity)) {
+      state.slangSeverity = "全部";
+      safeStorage.set(STORAGE_KEYS.slangSeverity, state.slangSeverity);
+    }
+    const severityCounts = { 全部: SLANG_ENTRIES.length };
+    for (const entry of SLANG_ENTRIES) {
+      severityCounts[entry.severity] = (severityCounts[entry.severity] || 0) + 1;
+    }
     els.slangSeverityBar.innerHTML = severities
       .map((sev) => {
         const active = state.slangSeverity === sev;
@@ -1873,13 +2367,13 @@
           <button
             type="button"
             data-severity="${escapeAttr(sev)}"
-            class="sev-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+            class="sev-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
               active
                 ? "bg-rose-600 text-white border-rose-600 shadow-sm"
                 : "bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-rose-400"
             }"
           >
-            ${escapeHtml(sev)}
+            ${escapeHtml(sev)}${!state.searchQuery.trim() ? ` <span class="opacity-75">(${severityCounts[sev] || 0})</span>` : ""}
           </button>
         `;
       })
@@ -1908,8 +2402,11 @@
           ? SENTENCE_PAGE_SIZE
           : tabKey === "dialogues"
             ? DIALOGUE_PAGE_SIZE
-            : SLANG_PAGE_SIZE;
+            : tabKey === "lyrics"
+              ? LYRICS_PAGE_SIZE
+              : SLANG_PAGE_SIZE;
     const addCount = Math.min(nextStep, remaining);
+    const allCount = tabKey === "vocab" ? Math.min(50, remaining) : remaining;
 
     container.classList.remove("hidden");
     container.innerHTML = `
@@ -1926,7 +2423,7 @@
           data-show-all="${escapeAttr(tabKey)}"
           class="px-4 py-2.5 rounded-2xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
         >
-          全部顯示（共 ${totalCount}${unitLabel}）
+          ${tabKey === "vocab" ? `再顯示 ${allCount} 張（共 ${totalCount} 張）` : `全部顯示（共 ${totalCount}${unitLabel}）`}
         </button>
       </div>
     `;
@@ -1939,6 +2436,12 @@
     return VOCAB_CARDS.filter((card) => {
       if (state.favoritesOnly && !state.favorites.has(card.id)) {
         return false;
+      }
+      if (state.categoryGroup !== "全部") {
+        const groupCats = getGroupCategories(state.categoryGroup);
+        if (!groupCats.includes(card.category)) {
+          return false;
+        }
       }
       if (state.category !== "全部" && card.category !== state.category) {
         return false;
@@ -1968,15 +2471,21 @@
 
     if (els.resultSummary && state.activeTab === "vocab") {
       const catText = state.category === "全部" ? "全部分類" : state.category;
+      const groupText =
+        state.categoryGroup !== "全部" ? `${state.categoryGroup} · ` : "";
       const subText =
         state.category !== "全部" && state.subCategory !== "全部"
           ? ` › ${state.subCategory}`
           : "";
-      els.resultSummary.textContent = `單字卡 · ${catText}${subText}：目前顯示 ${shown.length} / 共 ${filtered.length} 張（詞庫總計 ${VOCAB_CARDS.length} 張）`;
+      els.resultSummary.textContent = `單字卡 · ${groupText}${catText}${subText}：目前顯示 ${shown.length} / 共 ${filtered.length} 張（詞庫總計 ${VOCAB_CARDS.length} 張）`;
     }
 
     if (els.vocabCountText) {
       els.vocabCountText.textContent = `目前顯示 ${shown.length} / ${filtered.length} 張單字卡`;
+    }
+
+    if (els.vocabPageSizeHint) {
+      els.vocabPageSizeHint.textContent = `每批顯示 ${PAGE_SIZE} 張，點擊例句或拆詞小卡即可朗讀`;
     }
 
     if (els.vocabEmptyState) {
@@ -1991,7 +2500,7 @@
         els.loadMoreBtn.textContent = `載入更多 ${nextAdd} 張（尚餘 ${remaining} 張）`;
       }
       if (els.showAllBtn && remaining > 0) {
-        els.showAllBtn.textContent = `顯示全部符合結果（共 ${filtered.length} 張）`;
+        els.showAllBtn.textContent = `再顯示 ${Math.min(50, remaining)} 張（共 ${filtered.length} 張）`;
       }
     }
 
@@ -2006,6 +2515,7 @@
       .map((card) => {
         const isFav = state.favorites.has(card.id);
         const subCatName = getCardSubCategory(card);
+        const ex = convertGenderExample(card.exTh, card.exRom);
         return `
           <article class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-5 shadow-sm hover:shadow-md hover:border-teal-400/60 transition flex flex-col justify-between gap-4">
             <div>
@@ -2017,6 +2527,11 @@
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
                     ${escapeHtml(subCatName)}
                   </span>
+                  ${
+                    FORMAL_TH.has(card.th)
+                      ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">正式</span>`
+                      : ""
+                  }
                 </div>
                 <div class="flex items-center gap-1.5">
                   <button
@@ -2038,7 +2553,7 @@
                 </div>
               </div>
 
-              <div class="text-2xl font-bold text-slate-900 dark:text-white tracking-wide leading-snug">
+              <div lang="th" class="text-2xl font-bold text-slate-900 dark:text-white tracking-wide leading-snug">
                 ${escapeHtml(card.th)}
               </div>
               <div class="text-sm font-mono text-teal-600 dark:text-teal-300 mt-1">
@@ -2051,23 +2566,23 @@
 
             <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
               <div class="flex items-start justify-between gap-2">
-                <div class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
-                  ${escapeHtml(card.exTh)}
+                <div lang="th" class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+                  ${escapeHtml(ex.th)}
                 </div>
                 <button
                   type="button"
                   class="speak-btn shrink-0 w-7 h-7 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-400 flex items-center justify-center text-xs transition cursor-pointer"
-                  data-speak="${escapeAttr(card.exTh)}"
+                  data-speak="${escapeAttr(ex.th)}"
                   title="朗讀例句"
                 >🔊</button>
               </div>
               <div class="text-xs font-mono text-teal-600/90 dark:text-teal-300/90 mt-1">
-                ${escapeHtml(card.exRom)}
+                ${escapeHtml(ex.rom)}
               </div>
               <div class="cn-text text-xs text-slate-600 dark:text-slate-300 mt-1">
                 ${escapeHtml(card.exCn)}
               </div>
-              ${renderWordBreakdownHtml(card.exTh)}
+              ${renderWordBreakdownHtml(ex.th)}
             </div>
           </article>
         `;
@@ -2088,14 +2603,19 @@
     const shown = filtered.slice(0, state.visibleCounts.sentences);
 
     if (els.resultSummary && state.activeTab === "sentences") {
-      els.resultSummary.textContent = `實用句型 · ${state.sentenceTopic}：目前顯示 ${shown.length} / 共 ${filtered.length} 句（句庫總計 ${PRACTICAL_SENTENCES.length} 句）`;
+      const subLabel =
+        state.sentenceSubTopic !== "全部"
+          ? ` · ${state.sentenceSubTopic}`
+          : "";
+      els.resultSummary.textContent = `實用句型 · ${state.sentenceTopic}${subLabel}：目前顯示 ${shown.length} / 共 ${filtered.length} 句（句庫總計 ${PRACTICAL_SENTENCES.length} 句）`;
     }
 
     if (!els.sentencesList) return;
     if (!filtered.length) {
       els.sentencesList.innerHTML = `
-        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400">
-          找不到符合條件的實用句型。
+        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 space-y-3">
+          <p>找不到符合條件的實用句型。</p>
+          <button type="button" data-reset-filters class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">清除篩選</button>
         </div>
       `;
       renderLoadMoreControls(
@@ -2111,6 +2631,7 @@
     els.sentencesList.innerHTML = shown
       .map((sen) => {
         const isFav = state.favorites.has(sen.id);
+        const ex = convertGenderExample(sen.th, sen.rom);
         return `
           <article class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-5 shadow-sm hover:border-teal-400/60 transition">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -2121,7 +2642,7 @@
                 <button
                   type="button"
                   class="speak-btn px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-teal-400 text-xs font-semibold transition cursor-pointer"
-                  data-speak="${escapeAttr(sen.th)}"
+                  data-speak="${escapeAttr(ex.th)}"
                 >🔊 朗讀整句</button>
                 <button
                   type="button"
@@ -2135,16 +2656,16 @@
                 >${isFav ? "★" : "☆"}</button>
               </div>
             </div>
-            <div class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-              ${escapeHtml(sen.th)}
+            <div lang="th" class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
+              ${escapeHtml(ex.th)}
             </div>
             <div class="text-sm font-mono text-teal-600 dark:text-teal-300 mt-1">
-              ${escapeHtml(sen.rom)}
+              ${escapeHtml(ex.rom)}
             </div>
             <div class="cn-text text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">
               ${escapeHtml(sen.cn)}
             </div>
-            ${renderWordBreakdownHtml(sen.th)}
+            ${renderWordBreakdownHtml(ex.th)}
           </article>
         `;
       })
@@ -2170,8 +2691,9 @@
     if (!els.dialoguesList) return;
     if (!filtered.length) {
       els.dialoguesList.innerHTML = `
-        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400">
-          找不到符合條件的情景對話。
+        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 space-y-3">
+          <p>找不到符合條件的情景對話。</p>
+          <button type="button" data-reset-filters class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">清除篩選</button>
         </div>
       `;
       renderLoadMoreControls(
@@ -2222,7 +2744,7 @@
                     >${isFav ? "★" : "☆"}</button>
                   </div>
                 </div>
-                <div class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(line.th)}</div>
+                <div lang="th" class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(line.th)}</div>
                 <div class="text-xs font-mono text-teal-600 dark:text-teal-300 mt-0.5">${escapeHtml(line.rom)}</div>
                 <div class="cn-text text-sm text-slate-700 dark:text-slate-200 mt-1">${escapeHtml(line.cn)}</div>
                 ${renderWordBreakdownHtml(line.th)}
@@ -2231,13 +2753,42 @@
           })
           .join("");
 
+        const isExpanded = state.expandedDialogues.has(dlg.id);
+        const lineCount = (dlg.lines || []).length;
+
         return `
-          <article class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-5 shadow-sm space-y-3.5">
-            <div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(dlg.title)}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(dlg.scene)}</p>
-            </div>
-            <div class="space-y-3">${linesHtml}</div>
+          <article id="dialogue-card-${escapeAttr(dlg.id)}" class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 shadow-sm overflow-hidden transition">
+            <button
+              type="button"
+              data-toggle-dialogue="${escapeAttr(dlg.id)}"
+              aria-expanded="${isExpanded ? "true" : "false"}"
+              class="w-full px-5 py-4 flex items-start justify-between gap-3 text-left hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition cursor-pointer"
+            >
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(dlg.title)}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(dlg.scene)}</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">共 ${lineCount} 句對話</p>
+              </div>
+              <span class="text-xs font-semibold text-teal-600 dark:text-teal-300 shrink-0 pt-0.5">
+                ${isExpanded ? "收合 ▲" : "展開 ▼"}
+              </span>
+            </button>
+            ${
+              isExpanded
+                ? `<div class="px-5 pb-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                    <div class="space-y-3">${linesHtml}</div>
+                    <div class="flex items-center justify-center pt-1">
+                      <button
+                        type="button"
+                        data-collapse-dialogue="${escapeAttr(dlg.id)}"
+                        class="px-5 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
+                      >
+                        收合對話 ▲
+                      </button>
+                    </div>
+                  </div>`
+                : ""
+            }
           </article>
         `;
       })
@@ -2273,8 +2824,9 @@
     if (!els.slangList) return;
     if (!filtered.length) {
       els.slangList.innerHTML = `
-        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400">
-          找不到符合條件的俚語或粗口解析。
+        <div class="text-center py-12 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 space-y-3">
+          <p>找不到符合條件的俚語或粗口解析。</p>
+          <button type="button" data-reset-filters class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">清除篩選</button>
         </div>
       `;
       renderLoadMoreControls(els.slangLoadMoreWrap, "slang", 0, 0, "則");
@@ -2311,7 +2863,7 @@
             </div>
 
             <div>
-              <div class="text-2xl font-bold text-slate-900 dark:text-white">${escapeHtml(item.th)}</div>
+              <div lang="th" class="text-2xl font-bold text-slate-900 dark:text-white">${escapeHtml(item.th)}</div>
               <div class="text-sm font-mono text-teal-600 dark:text-teal-300 mt-0.5">${escapeHtml(item.rom)}</div>
               <div class="cn-text text-base font-semibold text-slate-700 dark:text-slate-200 mt-1">${escapeHtml(item.cn)}</div>
             </div>
@@ -2323,7 +2875,7 @@
 
             <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
               <div class="flex items-start justify-between gap-2">
-                <div class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+                <div lang="th" class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
                   ${escapeHtml(item.exTh)}
                 </div>
                 <button
@@ -2361,20 +2913,40 @@
       sentences: SENTENCE_PAGE_SIZE,
       dialogues: DIALOGUE_PAGE_SIZE,
       slang: SLANG_PAGE_SIZE,
+      lyrics: LYRICS_PAGE_SIZE,
     };
   }
 
-function renderCurrentTab() {
+  function enhanceRenderedControls() {
+    document.querySelectorAll("[data-speak]").forEach((btn) => {
+      if (!btn.getAttribute("aria-label")) {
+        const text = btn.getAttribute("data-speak") || "";
+        btn.setAttribute("aria-label", `朗讀：${text}`);
+      }
+    });
+    document.querySelectorAll("[data-fav]").forEach((btn) => {
+      const pressed = btn.classList.contains("border-amber-400");
+      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+      if (!btn.getAttribute("aria-label")) {
+        btn.setAttribute("aria-label", pressed ? "取消收藏" : "加入收藏");
+      }
+    });
+  }
+
+  function renderCurrentTab() {
     if (state.activeTab === "sentences") {
       renderSentencesSection();
     } else if (state.activeTab === "dialogues") {
       renderDialoguesSection();
     } else if (state.activeTab === "slang") {
       renderSlangSection();
+    } else if (state.activeTab === "lyrics") {
+      renderLyricsSection();
     } else {
       state.activeTab = "vocab";
       renderVocabSection();
     }
+    enhanceRenderedControls();
     const scheduleMissingCheck =
       typeof window.requestAnimationFrame === "function"
         ? window.requestAnimationFrame.bind(window)
@@ -2384,17 +2956,19 @@ function renderCurrentTab() {
     });
   }
 
-    function applyActiveTab() {
+  function applyActiveTab() {
     safeStorage.set(STORAGE_KEYS.tab, state.activeTab);
     audioController.stop();
 
-    const tabs = els.tabButtons && els.tabButtons.length
-      ? els.tabButtons
-      : Array.from(document.querySelectorAll(".tab-btn"));
+    const tabs =
+      els.tabButtons && els.tabButtons.length
+        ? els.tabButtons
+        : Array.from(document.querySelectorAll(".tab-btn"));
 
     tabs.forEach((btn) => {
       const isActive = btn.dataset.tab === state.activeTab;
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      btn.tabIndex = isActive ? 0 : -1;
 
       // 清除可能殘留的舊背景、文字色與底線 class
       btn.classList.remove(
@@ -2417,7 +2991,7 @@ function renderCurrentTab() {
         "text-slate-600",
         "dark:text-slate-300",
         "dark:text-slate-400",
-        "rounded-none"
+        "rounded-none",
       );
 
       btn.classList.add("bg-transparent", "border-b-2", "rounded-none");
@@ -2426,13 +3000,13 @@ function renderCurrentTab() {
         btn.classList.add(
           "text-teal-400",
           "dark:text-teal-300",
-          "border-teal-400"
+          "border-teal-400",
         );
       } else {
         btn.classList.add(
           "text-slate-500",
           "dark:text-slate-400",
-          "border-transparent"
+          "border-transparent",
         );
       }
     });
@@ -2442,15 +3016,20 @@ function renderCurrentTab() {
     if (els.sentencesSection)
       els.sentencesSection.classList.toggle(
         "hidden",
-        state.activeTab !== "sentences"
+        state.activeTab !== "sentences",
       );
     if (els.dialoguesSection)
       els.dialoguesSection.classList.toggle(
         "hidden",
-        state.activeTab !== "dialogues"
+        state.activeTab !== "dialogues",
       );
     if (els.slangSection)
       els.slangSection.classList.toggle("hidden", state.activeTab !== "slang");
+    if (els.lyricsSection)
+      els.lyricsSection.classList.toggle(
+        "hidden",
+        state.activeTab !== "lyrics",
+      );
 
     if (els.categoryBar)
       els.categoryBar.classList.toggle("hidden", state.activeTab !== "vocab");
@@ -2464,13 +3043,13 @@ function renderCurrentTab() {
     if (els.sentenceTopicBar) {
       els.sentenceTopicBar.classList.toggle(
         "hidden",
-        state.activeTab !== "sentences"
+        state.activeTab !== "sentences",
       );
     }
     if (els.slangSeverityBar) {
       els.slangSeverityBar.classList.toggle(
         "hidden",
-        state.activeTab !== "slang"
+        state.activeTab !== "slang",
       );
     }
 
@@ -2478,28 +3057,138 @@ function renderCurrentTab() {
   }
 
   function resetAllFilters() {
+    state.categoryGroup = "常用";
     state.category = "全部";
     state.subCategory = "全部";
     state.sentenceTopic = "全部";
+    state.sentenceSubTopic = "全部";
     state.slangSeverity = "全部";
     state.searchQuery = "";
     state.favoritesOnly = false;
     safeStorage.set(STORAGE_KEYS.category, state.category);
+    safeStorage.set(STORAGE_KEYS.categoryGroup, state.categoryGroup);
     safeStorage.set(STORAGE_KEYS.subCategory, state.subCategory);
     safeStorage.set(STORAGE_KEYS.sentenceTopic, state.sentenceTopic);
+    safeStorage.set(STORAGE_KEYS.sentenceSubTopic, state.sentenceSubTopic);
     safeStorage.set(STORAGE_KEYS.slangSeverity, state.slangSeverity);
     if (els.searchInput) els.searchInput.value = "";
     if (els.clearSearchBtn) els.clearSearchBtn.classList.add("hidden");
     updateFavoritesBadge();
     resetPaginationCounts();
+    renderCategoryGroupBar();
     renderCategoryBar();
+    renderSubCategoryBar();
     renderSentenceTopicBar();
     renderSlangSeverityBar();
     renderCurrentTab();
     showToast("已重設所有篩選條件");
   }
 
+  function populateSelfIntroSelects() {
+    const fill = (select, items) => {
+      if (!select) return;
+      select.innerHTML = items
+        .map(
+          (item, index) =>
+            `<option value="${index}">${escapeHtml(item.cn)} / ${escapeHtml(item.th)}</option>`,
+        )
+        .join("");
+    };
+    fill(els.selfIntroCountry, SELF_INTRO_COUNTRIES);
+    fill(els.selfIntroHobby, SELF_INTRO_HOBBIES);
+    fill(els.selfIntroFood, SELF_INTRO_FOODS);
+  }
+
+  function generateSelfIntro() {
+    if (!els.selfIntroOutput) return;
+    const name = (els.selfIntroName?.value || "").trim() || "มิน";
+    const country =
+      SELF_INTRO_COUNTRIES[Number(els.selfIntroCountry?.value) || 0] ||
+      SELF_INTRO_COUNTRIES[0];
+    const hobby =
+      SELF_INTRO_HOBBIES[Number(els.selfIntroHobby?.value) || 0] ||
+      SELF_INTRO_HOBBIES[0];
+    const food =
+      SELF_INTRO_FOODS[Number(els.selfIntroFood?.value) || 0] ||
+      SELF_INTRO_FOODS[0];
+    const female = state.speakerGender === "female";
+    const pronoun = female ? "ฉัน" : "ผม";
+    const pronounRom = female ? "chǎn" : "phǒm";
+    const particle = female ? "ค่ะ" : "ครับ";
+    const particleRom = female ? "khâ" : "khráp";
+    const lines = [
+      {
+        th: `สวัสดี${particle} ${pronoun}ชื่อ${name}`,
+        rom: `sà-wàt-dee ${particleRom} · ${pronounRom} chûe ${name}`,
+        cn: `你好，我叫${name}。`,
+      },
+      {
+        th: `${pronoun}มาจาก${country.th}`,
+        rom: `${pronounRom} maa jàak ${country.rom}`,
+        cn: `我來自${country.cn}。`,
+      },
+      {
+        th: `${pronoun}เป็นคน${country.nat}`,
+        rom: `${pronounRom} pen khon ${country.natRom}`,
+        cn: `我是${country.cn}人。`,
+      },
+      {
+        th: `${pronoun}ชอบ${hobby.th}`,
+        rom: `${pronounRom} châwp ${hobby.rom}`,
+        cn: `我喜歡${hobby.cn}。`,
+      },
+      {
+        th: `${pronoun}ชอบกิน${food.th}`,
+        rom: `${pronounRom} châwp gin ${food.rom}`,
+        cn: `我喜歡吃${food.cn}。`,
+      },
+      {
+        th: `ยินดีที่ได้รู้จัก${particle}`,
+        rom: `yin-dee thîi dâi rúu-jàk ${particleRom}`,
+        cn: "很高興認識你。",
+      },
+    ];
+    els.selfIntroOutput.innerHTML = lines
+      .map(
+        (line) => `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3">
+            <div class="flex items-start justify-between gap-2">
+              <div lang="th" class="text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(line.th)}</div>
+              <button type="button" data-speak="${escapeAttr(line.th)}" class="speak-btn shrink-0 w-7 h-7 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-400 flex items-center justify-center text-xs transition cursor-pointer" title="朗讀">🔊</button>
+            </div>
+            <div class="text-[11px] font-mono text-teal-600/90 dark:text-teal-300/90 mt-1">${escapeHtml(line.rom)}</div>
+            <div class="cn-text text-xs text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(line.cn)}</div>
+          </div>
+        `,
+      )
+      .join("");
+    enhanceRenderedControls();
+  }
+
   function bindEvents() {
+    if (els.backToTopBtn) {
+      const updateBackToTop = () => {
+        els.backToTopBtn.classList.toggle("hidden", window.scrollY < 600);
+      };
+      window.addEventListener("scroll", updateBackToTop, { passive: true });
+      updateBackToTop();
+      els.backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    if (els.selfIntroGenerate) {
+      els.selfIntroGenerate.addEventListener("click", generateSelfIntro);
+    }
+    const selfIntroCard = document.getElementById("selfIntroCard");
+    if (selfIntroCard) {
+      selfIntroCard.addEventListener("toggle", () => {
+        if (selfIntroCard.open && !els.selfIntroOutput?.children.length) {
+          generateSelfIntro();
+        }
+      });
+    }
+
     if (els.themeToggle) {
       els.themeToggle.addEventListener("click", () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
@@ -2533,14 +3222,72 @@ function renderCurrentTab() {
       });
     }
 
+    if (els.genderToggle) {
+      els.genderToggle.addEventListener("click", () => {
+        state.speakerGender =
+          state.speakerGender === "female" ? "male" : "female";
+        applyGenderToggle();
+        renderCurrentTab();
+        if (els.selfIntroOutput?.children.length) generateSelfIntro();
+        showToast(
+          state.speakerGender === "female"
+            ? "已切換為女性語尾示範（句型與單字例句）"
+            : "已切換為男性語尾示範（句型與單字例句）",
+        );
+      });
+    }
+
     els.tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextTab = btn.dataset.tab;
         if (!nextTab || nextTab === state.activeTab) return;
         state.activeTab = nextTab;
         applyActiveTab();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
+
+    const tabList = document.querySelector('[role="tablist"]');
+    if (tabList && els.tabButtons.length) {
+      tabList.addEventListener("keydown", (e) => {
+        const current = e.target.closest('[role="tab"]');
+        if (!current) return;
+        const idx = els.tabButtons.indexOf(current);
+        if (idx < 0) return;
+        let nextIdx = idx;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % els.tabButtons.length;
+        else if (e.key === "ArrowLeft")
+          nextIdx = (idx - 1 + els.tabButtons.length) % els.tabButtons.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = els.tabButtons.length - 1;
+        else return;
+        e.preventDefault();
+        const nextBtn = els.tabButtons[nextIdx];
+        nextBtn.focus();
+        nextBtn.click();
+      });
+    }
+
+    if (els.categoryGroupBar) {
+      els.categoryGroupBar.addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-category-group]");
+        if (!pill) return;
+        state.categoryGroup = pill.dataset.categoryGroup;
+        const groupCats = getGroupCategories(state.categoryGroup);
+        state.subCategory = "全部";
+        if (state.category !== "全部" && !groupCats.includes(state.category)) {
+          state.category = "全部";
+        }
+        safeStorage.set(STORAGE_KEYS.categoryGroup, state.categoryGroup);
+        safeStorage.set(STORAGE_KEYS.category, state.category);
+        safeStorage.set(STORAGE_KEYS.subCategory, state.subCategory);
+        resetPaginationCounts();
+        renderCategoryGroupBar();
+        renderCategoryBar();
+        renderSubCategoryBar();
+        renderVocabSection();
+      });
+    }
 
     if (els.categoryBar) {
       els.categoryBar.addEventListener("click", (e) => {
@@ -2569,7 +3316,7 @@ function renderCurrentTab() {
       });
     }
 
-   if (els.searchInput) {
+    if (els.searchInput) {
       let searchDebounceTimer = null;
       const handleSearchUpdate = (rawVal) => {
         state.searchQuery = rawVal || "";
@@ -2577,6 +3324,9 @@ function renderCurrentTab() {
           els.clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
         }
         resetPaginationCounts();
+        renderCategoryBar();
+        renderSentenceTopicBar();
+        renderSlangSeverityBar();
         renderCurrentTab();
       };
       els.searchInput.addEventListener("input", (e) => {
@@ -2624,7 +3374,10 @@ function renderCurrentTab() {
     if (els.showAllBtn) {
       els.showAllBtn.addEventListener("click", () => {
         const total = getFilteredVocab().length;
-        state.visibleCounts.vocab = Math.max(total, state.visibleCounts.vocab);
+        state.visibleCounts.vocab = Math.min(
+          total,
+          state.visibleCounts.vocab + 50,
+        );
         renderVocabSection();
       });
     }
@@ -2646,9 +3399,26 @@ function renderCurrentTab() {
         const pill = e.target.closest("[data-topic]");
         if (!pill) return;
         state.sentenceTopic = pill.dataset.topic;
+        state.sentenceSubTopic = "全部";
         safeStorage.set(STORAGE_KEYS.sentenceTopic, state.sentenceTopic);
+        safeStorage.set(STORAGE_KEYS.sentenceSubTopic, "全部");
         resetPaginationCounts();
         renderSentenceTopicBar();
+        renderSentencesSection();
+      });
+    }
+
+    if (els.sentenceSubTopicBar) {
+      els.sentenceSubTopicBar.addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-sentence-subtopic]");
+        if (!pill) return;
+        state.sentenceSubTopic = pill.dataset.sentenceSubtopic;
+        safeStorage.set(
+          STORAGE_KEYS.sentenceSubTopic,
+          state.sentenceSubTopic,
+        );
+        resetPaginationCounts();
+        renderSentenceSubTopicBar();
         renderSentencesSection();
       });
     }
@@ -2666,6 +3436,74 @@ function renderCurrentTab() {
     }
 
     document.addEventListener("click", (e) => {
+      const resetTrigger = e.target.closest("[data-reset-filters]");
+      if (resetTrigger) {
+        resetAllFilters();
+        return;
+      }
+
+      const dialogueCollapseBtn = e.target.closest("[data-collapse-dialogue]");
+      if (dialogueCollapseBtn) {
+        const dialogueId = dialogueCollapseBtn.getAttribute(
+          "data-collapse-dialogue",
+        );
+        if (dialogueId) {
+          state.expandedDialogues.delete(dialogueId);
+          renderDialoguesSection();
+          const card = document.getElementById(
+            `dialogue-card-${dialogueId}`,
+          );
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+        return;
+      }
+
+      const dialogueToggleBtn = e.target.closest("[data-toggle-dialogue]");
+      if (dialogueToggleBtn) {
+        const dialogueId = dialogueToggleBtn.getAttribute(
+          "data-toggle-dialogue",
+        );
+        if (dialogueId) {
+          if (state.expandedDialogues.has(dialogueId)) {
+            state.expandedDialogues.delete(dialogueId);
+          } else {
+            state.expandedDialogues.add(dialogueId);
+          }
+          renderDialoguesSection();
+        }
+        return;
+      }
+
+      const songCollapseBtn = e.target.closest("[data-collapse-song]");
+      if (songCollapseBtn) {
+        const songId = songCollapseBtn.getAttribute("data-collapse-song");
+        if (songId) {
+          state.expandedSongs.delete(songId);
+          renderLyricsSection();
+          const card = document.getElementById(`lyrics-card-${songId}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+        return;
+      }
+
+      const songToggleBtn = e.target.closest("[data-toggle-song]");
+      if (songToggleBtn) {
+        const songId = songToggleBtn.getAttribute("data-toggle-song");
+        if (songId) {
+          if (state.expandedSongs.has(songId)) {
+            state.expandedSongs.delete(songId);
+          } else {
+            state.expandedSongs.add(songId);
+          }
+          renderLyricsSection();
+        }
+        return;
+      }
+
       const speakTarget = e.target.closest("[data-speak]");
       if (speakTarget) {
         const text = speakTarget.getAttribute("data-speak");
@@ -2700,7 +3538,9 @@ function renderCurrentTab() {
               ? SENTENCE_PAGE_SIZE
               : key === "dialogues"
                 ? DIALOGUE_PAGE_SIZE
-                : SLANG_PAGE_SIZE;
+                : key === "lyrics"
+                  ? LYRICS_PAGE_SIZE
+                  : SLANG_PAGE_SIZE;
         if (Object.prototype.hasOwnProperty.call(state.visibleCounts, key)) {
           state.visibleCounts[key] += step;
           renderCurrentTab();
@@ -2718,9 +3558,17 @@ function renderCurrentTab() {
               ? getFilteredSentences().length
               : key === "dialogues"
                 ? getFilteredDialogues().length
-                : getFilteredSlang().length;
+                : key === "lyrics"
+                  ? getFilteredLyrics().length
+                  : getFilteredSlang().length;
         if (Object.prototype.hasOwnProperty.call(state.visibleCounts, key)) {
-          state.visibleCounts[key] = Math.max(total, state.visibleCounts[key]);
+          state.visibleCounts[key] =
+            key === "vocab"
+              ? Math.min(
+                  total,
+                  state.visibleCounts[key] + 50,
+                )
+              : Math.max(total, state.visibleCounts[key]);
           renderCurrentTab();
         }
       }
@@ -2735,8 +3583,12 @@ function renderCurrentTab() {
     applyTheme();
     applyHideChinese();
     applyRateToggle();
+    applyGenderToggle();
+    populateSelfIntroSelects();
+    generateSelfIntro();
     updateFavoritesBadge();
     renderToneGuide();
+    renderCategoryGroupBar();
     renderCategoryBar();
     renderSentenceTopicBar();
     renderSlangSeverityBar();
