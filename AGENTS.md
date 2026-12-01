@@ -14,7 +14,8 @@
 - 主程式入口是 `app.js`（ES Module），UI 拆在 `js/`；資料在七個 `thai-*.js`，由 `thai-data.js` 組裝。
 - 驗證前**必須先啟動伺服器**；所有命令預設連 `http://127.0.0.1:5500`。
 - 一鍵驗證：`powershell -ExecutionPolicy Bypass -File "tools\run-all.ps1"`。
-- 目前不是 git repo；不要假設有 `git diff`／rollback。改動前先確認備份或 OneDrive 版本歷史。
+- 這是 git repo；remote 為 `https://github.com/KanNinChun/Thai-Learning.git`，主分支 `main` 追蹤 `origin/main`。
+- 若終端機找不到 `git`，代表 VS Code 在 Git 加入 PATH 前就啟動；重啟 VS Code，或暫用完整路徑 `C:\Program Files\Git\cmd\git.exe`。
 
 ### 目前版本（2026-12-01）
 
@@ -110,6 +111,46 @@
 - 不要宣稱未執行的無障礙／螢幕閱讀器測試已通過。
 - 不要在 `file://` 下註冊 Service Worker 或測試 ES Modules。
 - 不要在沒有說明的狀況下改 ID、陣列順序或課程核心詞數量。
+
+### 2.7 Git、分支與 Release
+
+1. `origin` = `https://github.com/KanNinChun/Thai-Learning.git`；主分支 `main` 追蹤 `origin/main`。
+2. Git 執行檔在 `C:\Program Files\Git\cmd\git.exe`；若終端機找不到 `git`，是 VS Code 在 Git 加入 PATH 前啟動，重啟 VS Code 即可，或在當前 PowerShell 重設 PATH：
+
+   ```powershell
+   $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+   ```
+
+3. 改動前先 `git status`、`git diff`；驗證通過才 commit／push，不要未驗證就推 `main`。
+4. 日常提交：
+
+   ```powershell
+   git add -A
+   git commit -m "說明"
+   git push
+   ```
+
+5. 較大或實驗性改動用分支＋PR：
+
+   ```powershell
+   git switch -c feature/xxx
+   git add -A
+   git commit -m "說明"
+   git push -u origin feature/xxx
+   ```
+
+   在 GitHub 開 PR 合併；之後 `git switch main`、`git pull`。
+
+6. Release 由標籤觸發：`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、其他 zip）。
+7. 既有標籤 `V1`–`v5`；新版本延續編號（`v6`、`v7`…）。只 push commit 不會觸發 Release，必須 push 標籤：
+
+   ```powershell
+   git tag v6
+   git push origin v6
+   ```
+
+8. Release 工作流程只打包，不會執行 `tools/run-all.ps1`；發佈前仍要本機驗證。
+9. 不要未經使用者明確要求對 `main` force push；本專案曾用一次 force push 覆蓋遠端手動上傳的舊檔。
 
 ---
 
@@ -364,7 +405,9 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 | 改 `.ps1` 非 ASCII 卻存成無 BOM UTF-8 | Windows PowerShell 5.1 解析錯誤 | `.ps1` 用 UTF-8 with BOM |
 | 用全域字串替換改 HTML 內的 JS 字串 | 可能把 `<th>` 換成含引號字串，整個 course JS 掛掉 | 精準 edit；改完確認 course TTS 數量／Console |
 | 在 `course.html` 加新模組但沒更新課程版本 | 使用者看到舊課程 | 升課程 `?v=` |
-| 依賴 `git` 回復 | 本專案目前不是 git repo | 改前備份／確認 OneDrive 版本歷史 |
+| 直接跑 `git` 卻找不到指令 | VS Code 在 Git 加入 PATH 前啟動 | 重啟 VS Code，或用 `C:\Program Files\Git\cmd\git.exe` |
+| 未驗證就 push 到 `main` | 遠端直接壞掉 | 先跑 `tools/run-all.ps1`；大改用分支＋PR |
+| 忘了推標籤 | 只有 commit，Release 不會產生 | `git push origin v6`（Release 只由標籤觸發） |
 | 宣稱無障礙已完整通過 | 只跑了自動檢查 | 自動檢查 + `ACCESSIBILITY.md` 人工清單分開說明 |
 | 承諾離線 TTS | 裝置沒有泰語 voice 時做不到 | 說明需裝置語音或連線備援 |
 | 動態拼接 Tailwind class | Tailwind 掃不到，樣式消失 | 用完整 class 字串或 safelist |
@@ -413,6 +456,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 3. `start.bat` + `tools/serve.ps1`；`file://` 提示。
 4. PWA：manifest、Service Worker、註冊、圖示；`validate-pwa.ps1` 靜態驗證。
 5. `ACCESSIBILITY.md`：人工 WCAG／NVDA／VoiceOver 清單。
+6. Git 初始化並同步 GitHub（`KanNinChun/Thai-Learning`）；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。
 
 ### 仍屬限制
 

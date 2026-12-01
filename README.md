@@ -273,6 +273,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 ```text
 test/
+├─ .github/workflows/release.yml 推送 v*／V* 標籤自動建立 Release
+├─ .gitignore                    排除 .kilo/、*.zip、系統暫存檔
 ├─ index.html                    主程式 HTML 骨架
 ├─ course.html                   12 單元新手課程
 ├─ app.js                        主程式入口（ES Module）
@@ -867,16 +869,66 @@ courseCoreWords=60 missingCourseWords=0
 ### 12.3 GitHub Release 自動化
 
 - 工作流程：`.github/workflows/release.yml`。
-- 觸發：推送 `v*` 或 `V*` 標籤（例如 `git push origin v5`）。
+- 觸發：推送 `v*` 或 `V*` 標籤（例如 `git push origin v6`）。
 - 動作：自動建立 GitHub Release、產生 release notes，並附上整包 `thai-workshop-<tag>.zip`（排除 `.git`、`.github` 與其他 zip）。
 - 手動發佈流程：
 
   ```powershell
-  git tag v5
-  git push origin v5
+  git tag v6
+  git push origin v6
   ```
 
-- 遠端已有舊標籤 `V1`–`v4`；新版本請延續編號（`v5`、`v6`…）。
+- 遠端標籤已到 `v5`；新版本請延續編號（`v6`、`v7`…）。只 push commit 不會觸發 Release，必須 push 標籤。
+
+### 12.4 Git 與 GitHub 工作流程
+
+| 項目 | 值 |
+| :--- | :--- |
+| Remote 網址 | `https://github.com/KanNinChun/Thai-Learning.git` |
+| 主分支 | `main`（追蹤 `origin/main`） |
+| Release 工作流程 | `.github/workflows/release.yml` |
+| 既有標籤 | `V1`–`v5` |
+
+- 本機 repo 在專案根目錄；`.kilo/`、`*.zip`、Windows 暫存檔已列入 `.gitignore`。
+- `git` 安裝在 `C:\Program Files\Git\cmd\git.exe`。若 VS Code 終端機找不到 `git`，代表 VS Code 在 Git 加入 PATH 前就啟動；完整重啟 VS Code 即可，或在當前 PowerShell 臨時刷新：
+
+  ```powershell
+  $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+  ```
+
+- 查看狀態與日常提交：
+
+  ```powershell
+  git status
+  git add -A
+  git commit -m "說明"
+  git push
+  ```
+
+- 分支與 PR（較大或實驗性改動）：
+
+  ```powershell
+  git switch -c feature/xxx
+  git add -A
+  git commit -m "說明"
+  git push -u origin feature/xxx
+  ```
+
+  到 GitHub 開 PR、合併後：
+
+  ```powershell
+  git switch main
+  git pull
+  ```
+
+- Release 由標籤觸發（詳見 12.3）：
+
+  ```powershell
+  git tag v6
+  git push origin v6
+  ```
+
+- Release 工作流程只打包網站，不會執行 `tools/run-all.ps1`；發佈前仍請在本機跑驗證。
 
 ---
 
@@ -947,6 +999,7 @@ courseCoreWords=60 missingCourseWords=0
 - 視覺回歸：新增 `tools/visual-check.ps1` 與 `tools/baselines/`。
 - 課程資料：課程專用拼音 fallback 移到 `js/course-data.js`，課程泰文優先使用共用詞典／句型。
 - 資料架構：七個資料模組改 ES Modules；`app.js` 拆成 `js/` 模組；Tailwind 改編譯版 CSS。
+- 版本控制：初始化 git repo、同步 GitHub `KanNinChun/Thai-Learning`，新增 `.gitignore`；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。已發佈 `v5`。
 
 ### 2026-11-27
 
