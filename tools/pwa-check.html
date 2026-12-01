@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>PWA cache check</title>
+</head>
+<body>
+  <pre id="out">running…</pre>
+  <script>
+    (async function () {
+      const lines = [];
+      const out = document.getElementById("out");
+      const show = () => {
+        out.textContent = lines.join("\n");
+      };
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      try {
+        if (!("serviceWorker" in navigator)) {
+          throw new Error("serviceWorker unsupported");
+        }
+        lines.push("registering…");
+        show();
+        const reg = await Promise.race([
+          navigator.serviceWorker.register("../sw.js", { scope: "../" }),
+          sleep(8000).then(() => {
+            throw new Error("register timeout");
+          }),
+        ]);
+        lines.push("registered");
+        show();
+
+        await sleep(4000);
+        for (let attempt = 0; attempt < 10; attempt += 1) {
+          const keys = await caches.keys();
+          if (keys.length) break;
+          await sleep(500);
+        }
+
+        const keys = await caches.keys();
+        let entries = 0;
+        for (const key of keys) {
+          const cache = await caches.open(key);
+          entries += (await cache.keys()).length;
+        }
+        const base = new URL("../", location.href).href;
+        const hasIndex = Boolean(
+          await caches.match(base + "index.html", { ignoreSearch: true }),
+        );
+        const hasCourse = Boolean(
+          await caches.match(base + "course.html", { ignoreSearch: true }),
+        );
+        const hasApp = Boolean(
+          await caches.match(base + "app.js", { ignoreSearch: true }),
+        );
+        const hasCss = Boolean(
+          await caches.match(base + "assets/tailwind.css", {
+            ignoreSearch: true,
+          }),
+        );
+        lines.push("pwaCaches=" + keys.length);
+        lines.push("pwaCacheEntries=" + entries);
+        lines.push("pwaHasIndex=" + hasIndex);
+        lines.push("pwaHasCourse=" + hasCourse);
+        lines.push("pwaHasApp=" + hasApp);
+        lines.push("pwaHasCss=" + hasCss);
+        const ok = entries >= 30 && hasIndex && hasCourse && hasApp && hasCss;
+        lines.push(ok ? "OK pwa cache" : "FAIL pwa cache incomplete");
+      } catch (err) {
+        lines.push("FAIL pwa: " + (err && err.message ? err.message : String(err)));
+      }
+      show();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8" /><title>Course sharing check</title></head>
+<body>
+<pre id="out">running…</pre>
+<iframe id="course" src="../course.html?v=12" style="width:1200px;height:900px"></iframe>
+<script type="module">
+  import { THAI_DICTIONARY } from "../thai-dictionary.js";
+  import { PRACTICAL_SENTENCES } from "../thai-sentences.js";
+  import {
+    COURSE_TEXT_FALLBACK,
+    resolveCourseRom,
+  } from "../js/course-data.js";
+  const sentences = new Map(PRACTICAL_SENTENCES.map((s) => [s.th, s]));
+  const out = document.getElementById("out");
+  const frame = document.getElementById("course");
+  frame.addEventListener("load", () => {
+    setTimeout(() => {
+      const doc = frame.contentDocument;
+      const texts = [...doc.querySelectorAll(".thai")]
+        .map((el) => el.textContent.trim())
+        .filter(Boolean);
+      const unique = [...new Set(texts)];
+      const dictHits = [];
+      const sentenceHits = [];
+      const fallbackHits = [];
+      const unresolved = [];
+      for (const text of unique) {
+        if (THAI_DICTIONARY[text]?.rom) dictHits.push(text);
+        else if (sentences.get(text)?.rom) sentenceHits.push(text);
+        else if (COURSE_TEXT_FALLBACK[text]) fallbackHits.push(text);
+        else if (resolveCourseRom(text)) fallbackHits.push(text);
+        else unresolved.push(text);
+      }
+      const shared = dictHits.length + sentenceHits.length;
+      const resolved = shared + fallbackHits.length;
+      const lines = [
+        "thaiElements=" + texts.length,
+        "uniqueTexts=" + unique.length,
+        "dictionaryExact=" + dictHits.length,
+        "sentenceExact=" + sentenceHits.length,
+        "fallback=" + fallbackHits.length,
+        "unresolved=" + unresolved.length,
+        "sharedCoverage=" + ((shared / unique.length) * 100).toFixed(1) + "%",
+        "resolvedCoverage=" + ((resolved / unique.length) * 100).toFixed(1) + "%",
+        "--- unresolved ---",
+        ...unresolved,
+      ];
+      out.textContent = lines.join("\n");
+    }, 1200);
+  });
+</script>
+</body>
+</html>

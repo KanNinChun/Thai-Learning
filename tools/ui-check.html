@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>UI check</title>
+</head>
+<body>
+  <pre id="out">running…</pre>
+  <iframe id="app" src="../index.html" style="width:1200px;height:900px;border:1px solid #ccc"></iframe>
+  <script>
+    const out = document.getElementById("out");
+    const lines = [];
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const frame = document.getElementById("app");
+
+    frame.addEventListener("load", async () => {
+      try {
+        await wait(800);
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        const errors = [];
+        win.addEventListener("error", (event) => errors.push(event.message));
+        win.addEventListener("unhandledrejection", (event) =>
+          errors.push(String(event.reason)),
+        );
+        const assert = (name, ok, extra = "") => {
+          lines.push((ok ? "OK " : "FAIL ") + name + (extra ? " :: " + extra : ""));
+        };
+
+        assert("footer stats", /654 張單字卡/.test(doc.getElementById("footerStatsText").textContent));
+        assert("7 category groups", doc.querySelectorAll("[data-category-group]").length === 7);
+        assert("vocab cards", doc.querySelectorAll("#vocabGrid article").length > 0, String(doc.querySelectorAll("#vocabGrid article").length));
+        assert("self intro lines", doc.querySelectorAll("#selfIntroOutput > div").length === 6);
+
+        const tabs = ["sentences", "dialogues", "slang", "lyrics", "vocab"];
+        for (const tab of tabs) {
+          doc.getElementById("tab-" + tab).click();
+          await wait(120);
+          const panel = doc.getElementById("panel-" + tab);
+          assert("tab " + tab + " visible", panel && !panel.classList.contains("hidden"));
+        }
+
+        doc.getElementById("tab-sentences").click();
+        await wait(120);
+        assert("sentence cards", doc.querySelectorAll("#sentencesList article").length > 0, String(doc.querySelectorAll("#sentencesList article").length));
+
+        doc.getElementById("tab-dialogues").click();
+        await wait(120);
+        assert("dialogue cards", doc.querySelectorAll("#dialoguesList article").length > 0);
+
+        doc.getElementById("tab-slang").click();
+        await wait(120);
+        assert("slang cards", doc.querySelectorAll("#slangList article").length > 0);
+
+        doc.getElementById("tab-lyrics").click();
+        await wait(120);
+        assert("lyrics cards", doc.querySelectorAll("#lyricsList article").length > 0);
+
+        doc.getElementById("tab-vocab").click();
+        await wait(120);
+        const search = doc.getElementById("searchInput");
+        search.value = "สวัสดี";
+        search.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(300);
+        assert("search works", doc.querySelectorAll("#vocabGrid article").length > 0, String(doc.querySelectorAll("#vocabGrid article").length));
+        doc.getElementById("clearSearchBtn").click();
+        await wait(120);
+
+        doc.querySelector('[data-category-group="飲食購物"]').click();
+        await wait(120);
+        assert("category group switch", doc.querySelectorAll("#categoryBar [data-category]").length > 1);
+        doc.getElementById("resetFiltersBtn").click();
+        await wait(120);
+
+        doc.getElementById("themeToggle").click();
+        await wait(80);
+        doc.getElementById("themeToggle").click();
+        await wait(80);
+        doc.getElementById("hideChineseBtn").click();
+        await wait(80);
+        doc.getElementById("hideChineseBtn").click();
+        await wait(80);
+        doc.getElementById("rateToggle").click();
+        await wait(80);
+        doc.getElementById("rateToggle").click();
+        await wait(80);
+        doc.getElementById("genderToggle").click();
+        await wait(150);
+        doc.getElementById("genderToggle").click();
+        await wait(150);
+        assert("power toggles run", !doc.body.classList.contains("hide-chinese"));
+
+        doc.getElementById("toneGuideBtn").click();
+        await wait(80);
+        assert("tone drawer opens", !doc.getElementById("toneDrawer").classList.contains("hidden"));
+        doc.getElementById("closeToneDrawer").click();
+        await wait(80);
+
+        const firstFav = doc.querySelector("#vocabGrid [data-fav]");
+        firstFav.click();
+        await wait(120);
+        assert("favorite saved", doc.getElementById("favoritesCountBadge").textContent.trim() === "1");
+        doc.getElementById("favoritesOnlyBtn").click();
+        await wait(150);
+        assert("favorites filter", doc.querySelectorAll("#vocabGrid article").length === 1);
+        doc.getElementById("favoritesOnlyBtn").click();
+        await wait(150);
+        doc.querySelector("#vocabGrid [data-fav]").click();
+        await wait(120);
+        assert("favorite removed", doc.getElementById("favoritesCountBadge").textContent.trim() === "0");
+
+        const beforeLoadMore = doc.querySelectorAll("#vocabGrid article").length;
+        doc.getElementById("loadMoreBtn").click();
+        await wait(150);
+        assert("load more works", doc.querySelectorAll("#vocabGrid article").length > beforeLoadMore);
+        doc.getElementById("resetFiltersBtn").click();
+        await wait(120);
+
+        assert("no runtime errors recorded", errors.length === 0, errors.join("; "));
+      } catch (err) {
+        lines.push("FAIL exception :: " + (err && err.stack ? err.stack : String(err)));
+      }
+      out.textContent = lines.join("\n");
+    });
+  </script>
+</body>
+</html>

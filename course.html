@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="泰語 0 基礎到日常交流的完整入門課程：發音、聲調、核心單字、句型、對話、聽力與練習。" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>泰語 0 → 日常交流 新手完整課程</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <script src="js/file-protocol-guard.js"></script>
+  <script src="js/pwa-register.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=1" />
+  <script>
+    try {
+      const saved = localStorage.getItem("thai_workshop_theme_v1");
+      if (saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+    } catch (e) {}
+  </script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; max-width: 100%; }
+    body { max-width: 100%; overflow-x: hidden; }
+    main, article, aside, nav { min-width: 0; }
+    .overflow-x-auto { max-width: 100%; }
+    .thai { font-family: "Noto Sans Thai", sans-serif; }
+    .speak { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:9999px; border:1px solid #cbd5e1; background:#fff; color:#0f766e; font-size:13px; cursor:pointer; flex:0 0 auto; }
+    .dark .speak { background:#1e293b; border-color:#334155; color:#5eead4; }
+    .speak:hover { border-color:#14b8a6; }
+    details > summary { cursor:pointer; }
+    table { border-collapse:collapse; width:100%; }
+    th,td { border-bottom:1px solid #e2e8f0; padding:.5rem .6rem; vertical-align:top; }
+    .dark th,.dark td { border-bottom-color:#1e293b; }
+    th { text-align:left; font-weight:600; background:#f0fdfa; }
+    .dark th { background:#042f2e; }
+    .lesson-card { scroll-margin-top:90px; }
+    .toc-link.active { color:#0d9488; font-weight:700; }
+    @media print { header,aside,.no-print { display:none!important; } main { display:block!important; } .lesson-card { break-inside:avoid; box-shadow:none; } }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 9999;
+      padding: 10px 16px;
+      border-radius: 0 0 12px 0;
+      background: #0d9488;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden">
+  <a class="skip-link" href="#main-content">跳到主要內容</a>
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">← 回主程式</a>
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-bold">泰語 0 → 日常交流 新手完整課程</h1>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">12 單元 · 發音到對話 · 泰文下方附羅馬拼音 · v12（2026-12-01）</p>
+      </div>
+      <div class="flex-1"></div>
+      <div class="flex items-center gap-2">
+        <div class="w-36 sm:w-48">
+          <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="progressBar" class="h-full w-0 bg-teal-500 transition-all"></div></div>
+          <div id="progressText" class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 text-right">0 / 12 單元</div>
+        </div>
+        <button id="themeToggle" type="button" aria-label="切換深淺色" class="px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="max-w-7xl mx-auto px-4 py-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-8">
+    <aside class="lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:overflow-auto mb-6 lg:mb-0 no-print min-w-0 max-w-full">
+      <nav id="toc" aria-label="課程目錄" class="flex lg:flex-col gap-1 overflow-x-auto text-sm pb-2 lg:pb-0">
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#start">開始前</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l1">01 發音與聲調</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l2">02 問候與禮貌</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l3">03 自我介紹與數字</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l4">04 金錢與購物</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l5">05 時間與日期</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l6">06 點餐與飲食</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l7">07 交通與問路</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l8">08 住宿與緊急</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l9">09 動詞與時態</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l10">10 問句與連接</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l11">11 日常與社交</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#l12">12 核心詞與測驗</a>
+        <a class="toc-link shrink-0 px-3 py-2 rounded-lg hover:bg-white dark:hover:bg-slate-900" href="#appendix">附錄</a>
+      </nav>
+      <button id="resetProgress" type="button" class="mt-2 hidden lg:block text-xs text-slate-400 hover:text-rose-500">重設學習進度</button>
+    </aside>
+
+    <article class="space-y-6 min-w-0 max-w-full">
+      <section id="start" class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">0 基礎 → 日常交流 · 課程版本 v12</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-3">先讀這一頁，再開始 12 個單元</h2>
+        <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">這份課程假設你完全沒學過泰文。目標不是背完整本字典，而是讓你能聽懂日常高頻句、用簡單但自然的泰語完成問候、自我介紹、點餐、購物、問路、住宿與看醫生。課程以「聽與說」為主，閱讀與書寫放在附錄，不影響你開口。</p>
+        <div class="grid sm:grid-cols-3 gap-3 mt-5 text-sm">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>每天 30–45 分鐘</b><br><span class="text-slate-500 dark:text-slate-400">10 分鐘聽＋10 分鐘跟讀＋10 分鐘造句</span></div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>先學一整塊</b><br><span class="text-slate-500 dark:text-slate-400">不要把單字和句子拆開背</span></div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>每天開口</b><br><span class="text-slate-500 dark:text-slate-400">朗讀、錄音、模仿語調</span></div>
+        </div>
+        <div class="mt-5 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm"><b>使用方式：</b>表格旁的 🔊 可聽發音。拼音聲調：<span class="font-mono">à</span> 低、<span class="font-mono">â</span> 降、<span class="font-mono">á</span> 高、<span class="font-mono">ǎ</span> 升；無符號為中平。每單元右上「完成」會存在瀏覽器，重新整理不會消失。</div>
+        <p class="mt-4 text-sm text-slate-600 dark:text-slate-300"><b>學完你能：</b>聽懂慢速日常對話、用 5–10 句自我介紹、在餐廳／商店／車站／飯店處理基本需求、聽不懂時請對方重說、表達喜好、時間、原因與計劃。</p>
+        <label class="mt-5 inline-flex items-center gap-2 text-sm"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="start" /> 我已讀完使用說明</label>
+      </section>
+
+      <section id="l1" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 01</span><h2 class="text-xl sm:text-2xl font-bold">發音、聲調與拼音</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l1" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">泰語是聲調語言：同一串音，聲調不同就是不同字。先建立「音節＝輔音＋元音＋尾音＋聲調」的概念，再背句子。</p>
+        <h3 class="font-bold">五個聲調（必背）</h3>
+        <table class="text-sm"><thead><tr><th scope="col">聲調</th><th scope="col">例子</th><th scope="col">拼音</th><th scope="col">意思</th><th scope="col">聽</th></tr></thead><tbody>
+          <tr><td>中平</td><td class="thai text-lg">มา</td><td>maa</td><td>來</td><td><button class="speak" data-text="มา">🔊</button></td></tr>
+          <tr><td>低</td><td class="thai text-lg">ป่า</td><td>pàa</td><td>森林</td><td><button class="speak" data-text="ป่า">🔊</button></td></tr>
+          <tr><td>降</td><td class="thai text-lg">ป้า</td><td>bpâa</td><td>阿姨</td><td><button class="speak" data-text="ป้า">🔊</button></td></tr>
+          <tr><td>高</td><td class="thai text-lg">ม้า</td><td>máa</td><td>馬</td><td><button class="speak" data-text="ม้า">🔊</button></td></tr>
+          <tr><td>升</td><td class="thai text-lg">หมา</td><td>mǎa</td><td>狗</td><td><button class="speak" data-text="หมา">🔊</button></td></tr>
+        </tbody></table>
+        <p class="text-xs text-slate-500 dark:text-slate-400">聲調符號：<span class="thai">่</span>（mâi èek）低、<span class="thai">้</span>（mâi thoo）降、<span class="thai">๊</span>（mâi trii）高、<span class="thai">๋</span>（mâi jàttàwaa）升。沒有符號時由「輔音類別＋元音長短＋尾音」決定；完整規則見附錄 A。</p>
+        <h3 class="font-bold">輔音三類（先認概念）</h3>
+        <div id="consonantClasses" class="grid sm:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>中類 9 個</b><div class="thai text-lg mt-1">ก จ ฎ ฏ ด ต บ ป อ</div><span class="text-xs text-slate-500">k、j、d、t、b、p、母音載體</span></div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>高類 11 個</b><div class="thai text-lg mt-1">ข ฉ ฐ ฒ ณ ผ ฝ ศ ษ ส ห</div><span class="text-xs text-slate-500">kh、ch、th、ph、f、s、h（送氣多）</span></div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>低類 23 個</b><div class="thai text-lg mt-1">ค ฆ ง ช ซ ฌ ญ ฑ ท ธ น พ ฟ ภ ม ย ร ล ว ฬ ฮ ฅ ฃ</div><span class="text-xs text-slate-500">先認長相，之後再細分</span></div>
+        </div>
+        <h3 class="font-bold">元音：短／長會改變意思</h3>
+        <table id="vowelTable" class="text-sm"><thead><tr><th scope="col">短</th><th scope="col">長</th><th scope="col">拼音</th><th scope="col">例</th><th scope="col">聽</th></tr></thead><tbody>
+          <tr><td class="thai">อะ</td><td class="thai">อา</td><td>a / aa</td><td class="thai">กะ / กา</td></tr>
+          <tr><td class="thai">อิ</td><td class="thai">อี</td><td>i / ii</td><td class="thai">กิน / กี</td></tr>
+          <tr><td class="thai">อึ</td><td class="thai">อือ</td><td>ʉ / ʉʉ</td><td class="text-slate-500 text-xs">先聽音檔模仿</td></tr>
+          <tr><td class="thai">อุ</td><td class="thai">อู</td><td>u / uu</td><td class="thai">ดุ / ดู</td></tr>
+          <tr><td class="thai">เอะ</td><td class="thai">เอ</td><td>e / ee</td><td class="thai">เตะ / เต</td></tr>
+          <tr><td class="thai">แอะ</td><td class="thai">แอ</td><td>ɛ / ɛɛ</td><td class="thai">แพะ / แพ</td></tr>
+          <tr><td class="thai">โอะ</td><td class="thai">โอ</td><td>o / oo</td><td class="thai">โตะ / โต</td></tr>
+          <tr><td class="thai">เอาะ</td><td class="thai">ออ</td><td>ɔ / ɔɔ</td><td class="thai">เกาะ / กอ</td></tr>
+        </tbody></table>
+        <p class="text-xs text-slate-500 dark:text-slate-400">進階：<span class="thai">เอีย</span>(ia)、<span class="thai">เอือ</span>(ʉa)、<span class="thai">อัว</span>(ua)、<span class="thai">ไอ/ใอ</span>(ai)、<span class="thai">เอา</span>(ao)、<span class="thai">อำ</span>(am)。</p>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm">音節公式：輔音＋元音（＋尾音）＋聲調。例：<span class="thai">กิน</span> = ก + อิ + น = gin（吃）；<span class="thai">มาก</span> = ม + อา + ก = mâak（很）。</div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 1：聽聲調</summary><p class="mt-2">1) มา 2) ม้า 3) หมา 4) ป่า 5) ป้า</p><p class="text-slate-500">答案：中平／高／升／低／降。先慢速三次，再正常速度。</p></details>
+      </section>
+
+      <section id="l2" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 02</span><h2 class="text-xl sm:text-2xl font-bold">問候、感謝與禮貌</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l2" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">禮貌的核心是句尾：男性 <span class="thai">ครับ</span>，女性 <span class="thai">ค่ะ</span>，女性問句常用 <span class="thai">คะ</span>。</p>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">สวัสดี</td><td>sà-wàt-dee</td><td>你好</td><td><button class="speak" data-text="สวัสดี">🔊</button></td></tr>
+          <tr><td class="thai">ขอบคุณ</td><td>khàwp-khun</td><td>謝謝</td><td><button class="speak" data-text="ขอบคุณ">🔊</button></td></tr>
+          <tr><td class="thai">ขอโทษ</td><td>khǎw-thôot</td><td>對不起</td><td><button class="speak" data-text="ขอโทษ">🔊</button></td></tr>
+          <tr><td class="thai">ไม่เป็นไร</td><td>mâi pen rai</td><td>沒關係</td><td><button class="speak" data-text="ไม่เป็นไร">🔊</button></td></tr>
+          <tr><td class="thai">ใช่ / ไม่ใช่</td><td>châi / mâi châi</td><td>是／不是</td><td><button class="speak" data-text="ใช่ ไม่ใช่">🔊</button></td></tr>
+          <tr><td class="thai">ยินดีที่ได้รู้จัก</td><td>yin-dee thîi dâi rúu-jàk</td><td>很高興認識你</td><td><button class="speak" data-text="ยินดีที่ได้รู้จัก">🔊</button></td></tr>
+          <tr><td class="thai">แล้วเจอกัน</td><td>láew joer gan</td><td>下次見</td><td><button class="speak" data-text="แล้วเจอกัน">🔊</button></td></tr>
+          <tr><td class="thai">สบายดีไหม</td><td>sà-baai dee mǎi</td><td>你好嗎</td><td><button class="speak" data-text="สบายดีไหม">🔊</button></td></tr>
+          <tr><td class="thai">เป็นยังไงบ้าง</td><td>pen yang-ngai bâang</td><td>最近怎樣</td><td><button class="speak" data-text="เป็นยังไงบ้าง">🔊</button></td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li>陳述＋<span class="thai">ครับ/ค่ะ</span>。</li><li>問句＋<span class="thai">ไหม</span>：<span class="thai">สบายดีไหม</span>。</li><li>否定：<span class="thai">ไม่</span>＋動詞：<span class="thai">ไม่เป็นไร</span>。</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">สวัสดีครับ สบายดีไหม</span> <button class="speak" data-text="สวัสดีครับ สบายดีไหม">🔊</button><br><span class="text-slate-500">你好，你好嗎？</span></p>
+          <p><b>B：</b><span class="thai">สบายดีค่ะ ขอบคุณค่ะ</span> <button class="speak" data-text="สบายดีค่ะ ขอบคุณค่ะ">🔊</button><br><span class="text-slate-500">很好，謝謝。</span></p>
+          <p><b>A：</b><span class="thai">ยินดีที่ได้รู้จักครับ</span> <button class="speak" data-text="ยินดีที่ได้รู้จักครับ">🔊</button><br><span class="text-slate-500">很高興認識你。</span></p>
+          <p><b>B：</b><span class="thai">เช่นกันค่ะ แล้วเจอกันนะคะ</span> <button class="speak" data-text="เช่นกันค่ะ แล้วเจอกันนะคะ">🔊</button><br><span class="text-slate-500">我也是，下次見。</span></p>
+        </div>
+        <div class="rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/40 p-4 text-sm"><b>文化：</b>見面可合十，不必深鞠躬；不要摸頭、不要用腳指人；對皇室與佛像保持尊重。不熟的人加 <span class="thai">ครับ/ค่ะ</span> 最安全。</div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 2：改成女性語尾</summary><p class="mt-2">1) ขอบคุณครับ 2) สวัสดีครับ 3) ไม่เป็นไรครับ</p><p class="text-slate-500">答案：ขอบคุณค่ะ / สวัสดีค่ะ / ไม่เป็นไรค่ะ。</p></details>
+      </section>
+
+      <section id="l3" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 03</span><h2 class="text-xl sm:text-2xl font-bold">自我介紹與數字 0–10</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l3" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">先學會說「我是誰、從哪來、做什麼、幾歲」。新手先把主語說出來最清楚。</p>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">ผม / ฉัน</td><td>phǒm / chǎn</td><td>我（男／女）</td></tr>
+          <tr><td class="thai">คุณ / เรา</td><td>khun / rao</td><td>你（禮貌）／我們</td></tr>
+          <tr><td class="thai">ชื่อ</td><td>chûe</td><td>名字</td></tr>
+          <tr><td class="thai">มาจาก</td><td>maa jàak</td><td>來自</td></tr>
+          <tr><td class="thai">เป็น</td><td>pen</td><td>是（身分／職業）</td></tr>
+          <tr><td class="thai">ทำงาน</td><td>tham-ngaan</td><td>工作</td></tr>
+          <tr><td class="thai">นักเรียน / นักศึกษา</td><td>nák-rian / nák-sʉ̀k-sǎa</td><td>學生／大學生</td></tr>
+          <tr><td class="thai">อายุ / ปี</td><td>aa-yú / bpii</td><td>年齡／歲</td></tr>
+          <tr><td class="thai">คนไทย / คนจีน</td><td>khon thai / khon jiin</td><td>泰國人／中國人</td></tr>
+        </tbody></table>
+        <h3 class="font-bold">數字 0–10</h3>
+        <div id="numberGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">ศูนย์</span> sǔun 0</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">หนึ่ง</span> nùeng 1</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">สอง</span> sǎawng 2</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">สาม</span> sǎam 3</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">สี่</span> sìi 4</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">ห้า</span> hâa 5</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">หก</span> hòk 6</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">เจ็ด</span> jèt 7</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">แปด</span> pàet 8</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">เก้า</span> gâao 9</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai text-lg">สิบ</span> sìp 10</div>
+        </div>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ผมชื่อ...</span>（我叫…）</li><li><span class="thai">ผมมาจาก...</span>（我來自…）</li><li><span class="thai">ผมเป็น...</span>（我是…）</li><li><span class="thai">ผมอายุ...ปี</span>（我…歲）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">สวัสดีครับ คุณชื่ออะไร</span> <button class="speak" data-text="สวัสดีครับ คุณชื่ออะไร">🔊</button><br><span class="text-slate-500">你好，你叫什麼名字？</span></p>
+          <p><b>B：</b><span class="thai">ฉันชื่อมาลีค่ะ มาจากเชียงใหม่</span> <button class="speak" data-text="ฉันชื่อมาลีค่ะ มาจากเชียงใหม่">🔊</button><br><span class="text-slate-500">我叫瑪莉，來自清邁。</span></p>
+          <p><b>A：</b><span class="thai">คุณทำงานอะไรครับ</span> <button class="speak" data-text="คุณทำงานอะไรครับ">🔊</button><br><span class="text-slate-500">你做什麼工作？</span></p>
+          <p><b>B：</b><span class="thai">เป็นครูค่ะ อายุสามสิบปี</span> <button class="speak" data-text="เป็นครูค่ะ อายุสามสิบปี">🔊</button><br><span class="text-slate-500">我是老師，三十歲。</span></p>
+        </div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 3：填空</summary><p class="mt-2">1) ผม____จาง มาจาก____ 2) คุณ____อะไร</p><p class="text-slate-500">答案：ชื่อ / จีน；ทำงาน。</p></details>
+      </section>
+
+      <section id="l4" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 04</span><h2 class="text-xl sm:text-2xl font-bold">大數字、金錢與購物</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l4" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">兩個規則：<b>20 用 ยี่สิบ</b>；<b>尾數 1 用 เอ็ด</b>。學會後價格、時間、電話都能讀。</p>
+        <table class="text-sm"><thead><tr><th scope="col">數字</th><th scope="col">泰文</th><th scope="col">拼音</th></tr></thead><tbody>
+          <tr><td>11</td><td class="thai">สิบเอ็ด</td><td>sìp-èt</td></tr>
+          <tr><td>20</td><td class="thai">ยี่สิบ</td><td>yîi-sìp</td></tr>
+          <tr><td>21</td><td class="thai">ยี่สิบเอ็ด</td><td>yîi-sìp-èt</td></tr>
+          <tr><td>30 / 40 / 50</td><td class="thai">สามสิบ / สี่สิบ / ห้าสิบ</td><td>sǎam-sìp / sìi-sìp / hâa-sìp</td></tr>
+          <tr><td>99</td><td class="thai">เก้าสิบเก้า</td><td>gâao-sìp-gâao</td></tr>
+          <tr><td>100 / 101</td><td class="thai">หนึ่งร้อย / หนึ่งร้อยเอ็ด</td><td>nùeng ráwy / nùeng ráwy èt</td></tr>
+          <tr><td>1,000</td><td class="thai">หนึ่งพัน</td><td>nùeng phan</td></tr>
+          <tr><td>10,000</td><td class="thai">หนึ่งหมื่น</td><td>nùeng mùen</td></tr>
+          <tr><td>100,000</td><td class="thai">หนึ่งแสน</td><td>nùeng sǎen</td></tr>
+          <tr><td>1,000,000</td><td class="thai">หนึ่งล้าน</td><td>nùeng láan</td></tr>
+        </tbody></table>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">เท่าไหร่</td><td>thâo-rài</td><td>多少錢</td></tr>
+          <tr><td class="thai">แพง / ถูก</td><td>phaeng / thùuk</td><td>貴／便宜</td></tr>
+          <tr><td class="thai">ลด</td><td>lót</td><td>折扣</td></tr>
+          <tr><td class="thai">เงินสด / บัตร</td><td>ngoen sòt / bàt</td><td>現金／刷卡</td></tr>
+          <tr><td class="thai">สแกนจ่าย</td><td>sà-gaen jàai</td><td>掃碼付款</td></tr>
+          <tr><td class="thai">เงินทอน</td><td>ngoen thaawn</td><td>找零</td></tr>
+          <tr><td class="thai">ใบเสร็จ</td><td>bai-sèt</td><td>收據</td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">อันนี้เท่าไหร่ครับ</span>（這個多少錢）</li><li><span class="thai">ลดหน่อยได้ไหม</span>（可以便宜點嗎）</li><li><span class="thai">แพงไปนิดนะ</span>（有點貴）</li><li><span class="thai">จ่ายบัตรได้ไหม</span>（可以刷卡嗎）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">อันนี้เท่าไหร่ครับ</span> <button class="speak" data-text="อันนี้เท่าไหร่ครับ">🔊</button><br><span class="text-slate-500">這個多少錢？</span></p>
+          <p><b>B：</b><span class="thai">สองร้อยบาทค่ะ</span> <button class="speak" data-text="สองร้อยบาทค่ะ">🔊</button><br><span class="text-slate-500">兩百泰銖。</span></p>
+          <p><b>A：</b><span class="thai">ลดหน่อยได้ไหมครับ</span> <button class="speak" data-text="ลดหน่อยได้ไหมครับ">🔊</button><br><span class="text-slate-500">可以便宜一點嗎？</span></p>
+          <p><b>B：</b><span class="thai">งั้นหนึ่งร้อยแปดสิบบาทแล้วกัน</span> <button class="speak" data-text="งั้นหนึ่งร้อยแปดสิบบาทแล้วกัน">🔊</button><br><span class="text-slate-500">那就算一百八十泰銖吧。</span></p>
+        </div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 4：讀價格</summary><p class="mt-2">1) 45 บาท 2) 120 บาท 3) 1,500 บาท</p><p class="text-slate-500">答案：สี่สิบห้าบาท / หนึ่งร้อยยี่สิบบาท / หนึ่งพันห้าร้อยบาท。</p></details>
+      </section>
+
+      <section id="l5" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 05</span><h2 class="text-xl sm:text-2xl font-bold">時間、星期、月份與年份</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l5" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">泰語 12 小時制會依時段換單位，這是最容易聽不懂的地方。先背規則，再背例外。</p>
+        <h3 class="font-bold">鐘點讀法</h3>
+        <table class="text-sm"><thead><tr><th scope="col">時間</th><th scope="col">讀法</th><th scope="col">拼音</th></tr></thead><tbody>
+          <tr><td>01:00–05:00</td><td class="thai">ตีหนึ่ง … ตีห้า</td><td>dtii nùeng … dtii hâa</td></tr>
+          <tr><td>06:00–11:00</td><td class="thai">หกโมงเช้า … สิบเอ็ดโมงเช้า</td><td>hòk moong cháo …</td></tr>
+          <tr><td>12:00</td><td class="thai">เที่ยงวัน</td><td>thîang wan</td></tr>
+          <tr><td>13:00–15:00</td><td class="thai">บ่ายโมง / บ่ายสอง / บ่ายสาม</td><td>bàai moong …</td></tr>
+          <tr><td>16:00–18:00</td><td class="thai">สี่โมงเย็น … หกโมงเย็น</td><td>sìi moong yen …</td></tr>
+          <tr><td>19:00–23:00</td><td class="thai">หนึ่งทุ่ม … ห้าทุ่ม</td><td>nùeng thûm …</td></tr>
+          <tr><td>00:00</td><td class="thai">เที่ยงคืน</td><td>thîang-khuen</td></tr>
+        </tbody></table>
+        <div id="calendarGrid" class="grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>星期</b><div class="thai leading-8 mt-1">จันทร์ อังคาร พุธ พฤหัสบดี ศุกร์ เสาร์ อาทิตย์</div><div class="text-xs text-slate-500">wan jan, ang-khaan, phút, phrá-hàt-sà-baw-dee, sùk, sǎo, aa-thít</div></div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4"><b>月份</b><div class="thai leading-8 mt-1">มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม</div><div class="text-xs text-slate-500">mók-gà-raa-khom … than-waa-khom（1–12 月）</div></div>
+        </div>
+        <p class="text-sm">年份：<span class="thai">ปีนี้</span>（今年）、<span class="thai">ปีที่แล้ว</span>（去年）、<span class="thai">ปีหน้า</span>（明年）、<span class="thai">ปีก่อน</span>（前年）。泰國日常用佛曆 <span class="thai">พ.ศ.</span>，比西曆多 543 年；護照多用西曆 <span class="thai">ค.ศ.</span>。</p>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ตอนนี้กี่โมง</span>（現在幾點）</li><li><span class="thai">นัดกี่โมง</span>（約幾點）</li><li><span class="thai">เปิดกี่โมง ปิดกี่โมง</span>（幾點開／關）</li><li><span class="thai">พรุ่งนี้ว่างไหม</span>（明天有空嗎）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">พรุ่งนี้ว่างไหมครับ</span> <button class="speak" data-text="พรุ่งนี้ว่างไหมครับ">🔊</button><br><span class="text-slate-500">明天有空嗎？</span></p>
+          <p><b>B：</b><span class="thai">ว่างตอนบ่ายค่ะ นัดกี่โมงดี</span> <button class="speak" data-text="ว่างตอนบ่ายค่ะ นัดกี่โมงดี">🔊</button><br><span class="text-slate-500">下午有空，約幾點好？</span></p>
+          <p><b>A：</b><span class="thai">บ่ายสองนะครับ</span> <button class="speak" data-text="บ่ายสองนะครับ">🔊</button><br><span class="text-slate-500">下午兩點喔。</span></p>
+          <p><b>B：</b><span class="thai">ได้ค่ะ แล้วเจอกัน</span> <button class="speak" data-text="ได้ค่ะ แล้วเจอกัน">🔊</button><br><span class="text-slate-500">好，待會見。</span></p>
+        </div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 5：說出時間</summary><p class="mt-2">1) 07:00 2) 12:00 3) 14:00 4) 18:00 5) 20:00</p><p class="text-slate-500">答案：เจ็ดโมงเช้า / เที่ยงวัน / บ่ายสอง / หกโมงเย็น / สองทุ่ม。</p></details>
+      </section>
+
+      <section id="l6" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 06</span><h2 class="text-xl sm:text-2xl font-bold">點餐、口味與飲食需求</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l6" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">餐廳是最好練口說的地方。先背「我要…」「不要…」「可以…嗎」三個框架，再替換單字。</p>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">เมนู</td><td>mee-nuu</td><td>菜單</td></tr>
+          <tr><td class="thai">ข้าว / เส้น</td><td>khâao / sên</td><td>飯／麵</td></tr>
+          <tr><td class="thai">หมู / ไก่ / เนื้อ</td><td>mǔu / gài / nʉ́ea</td><td>豬／雞／牛</td></tr>
+          <tr><td class="thai">เผ็ด / หวาน / เปรี้ยว / เค็ม</td><td>phèt / wǎan / prîao / khem</td><td>辣／甜／酸／鹹</td></tr>
+          <tr><td class="thai">ผักชี / ผงชูรส</td><td>phàk-chee / phǒng-chuu-rót</td><td>香菜／味精</td></tr>
+          <tr><td class="thai">แพ้อาหารทะเล</td><td>phɛ́ɛ aa-hǎan thá-lee</td><td>海鮮過敏</td></tr>
+          <tr><td class="thai">ห่อกลับบ้าน</td><td>hàw glàp bâan</td><td>打包</td></tr>
+          <tr><td class="thai">เช็กบิล</td><td>chék bin</td><td>買單</td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ขอ...หน่อยครับ</span>（請給我…）</li><li><span class="thai">ไม่ใส่...</span>（不要加…）</li><li><span class="thai">ขอเผ็ดน้อย / หวานน้อย</span>（小辣／少甜）</li><li><span class="thai">...ได้ไหม</span>（可以…嗎）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">พี่ครับ ขอเมนูหน่อยครับ</span> <button class="speak" data-text="พี่ครับ ขอเมนูหน่อยครับ">🔊</button><br><span class="text-slate-500">大哥，請給我菜單。</span></p>
+          <p><b>B：</b><span class="thai">ได้ครับ จะกินอะไรดี</span> <button class="speak" data-text="ได้ครับ จะกินอะไรดี">🔊</button><br><span class="text-slate-500">好的，想吃什麼？</span></p>
+          <p><b>A：</b><span class="thai">ขอผัดไทยไม่ใส่ผักชี เผ็ดน้อยครับ</span> <button class="speak" data-text="ขอผัดไทยไม่ใส่ผักชี เผ็ดน้อยครับ">🔊</button><br><span class="text-slate-500">泰式炒河粉，不要香菜，小辣。</span></p>
+          <p><b>B：</b><span class="thai">ได้ครับ รอแป๊บนึงนะครับ</span> <button class="speak" data-text="ได้ครับ รอแป๊บนึงนะครับ">🔊</button><br><span class="text-slate-500">好的，請稍等。</span></p>
+        </div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 6：情境造句</summary><p class="mt-2">1) 不要味精 2) 可以少甜嗎 3) 我海鮮過敏</p><p class="text-slate-500">答案：ไม่ใส่ผงชูรส / ขอหวานน้อยได้ไหม / ผมแพ้อาหารทะเล。</p></details>
+      </section>
+
+      <section id="l7" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 07</span><h2 class="text-xl sm:text-2xl font-bold">交通、問路與方向</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l7" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">先學「我要去哪裡、怎麼去、多久、多少錢」。計程車最重要的一句是「請跳表」。</p>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">ตรงไป</td><td>trong pai</td><td>直走</td></tr>
+          <tr><td class="thai">เลี้ยวซ้าย / เลี้ยวขวา</td><td>líao sáai / líao khwǎa</td><td>左轉／右轉</td></tr>
+          <tr><td class="thai">ใกล้ / ไกล</td><td>glâi / glai</td><td>近／遠</td></tr>
+          <tr><td class="thai">ตรงข้าม / ข้างๆ</td><td>trong khâam / khâang-khâang</td><td>對面／旁邊</td></tr>
+          <tr><td class="thai">ปากซอย / ป้าย</td><td>bpàak saawy / bpâai</td><td>巷口／站牌</td></tr>
+          <tr><td class="thai">รถเมล์ / BTS / MRT</td><td>rót-mee / BTS / MRT</td><td>公車／捷運</td></tr>
+          <tr><td class="thai">วินมอเตอร์ไซค์</td><td>win maw-dtəə-sai</td><td>機車計程車</td></tr>
+          <tr><td class="thai">เปิดมิเตอร์</td><td>bpòet mí-dtôo</td><td>跳表</td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ไป...ยังไง</span>（去…怎麼走）</li><li><span class="thai">ไกลไหม ใช้เวลากี่นาที</span>（遠嗎？幾分鐘）</li><li><span class="thai">ลงป้ายไหน</span>（哪站下車）</li><li><span class="thai">เปิดมิเตอร์นะครับ</span>（請跳表）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">พี่ครับ ไปอโศกครับ เปิดมิเตอร์นะครับ</span> <button class="speak" data-text="พี่ครับ ไปอโศกครับ เปิดมิเตอร์นะครับ">🔊</button><br><span class="text-slate-500">大哥，去阿索克，請跳表。</span></p>
+          <p><b>B：</b><span class="thai">ได้ครับ แต่ตอนนี้รถติดมาก</span> <button class="speak" data-text="ได้ครับ แต่ตอนนี้รถติดมาก">🔊</button><br><span class="text-slate-500">好，但現在很塞車。</span></p>
+          <p><b>A：</b><span class="thai">ประมาณกี่นาทีถึงครับ</span> <button class="speak" data-text="ประมาณกี่นาทีถึงครับ">🔊</button><br><span class="text-slate-500">大概幾分鐘到？</span></p>
+          <p><b>B：</b><span class="thai">ถ้ารถไม่ติดประมาณยี่สิบนาที</span> <button class="speak" data-text="ถ้ารถไม่ติดประมาณยี่สิบนาที">🔊</button><br><span class="text-slate-500">不塞車約二十分鐘。</span></p>
+        </div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 7：問路</summary><p class="mt-2">1) 去機場怎麼走 2) 在這裡下車可以嗎</p><p class="text-slate-500">答案：ไปสนามบินยังไง / ลงตรงนี้ได้ไหม。</p></details>
+      </section>
+
+      <section id="l8" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 08</span><h2 class="text-xl sm:text-2xl font-bold">住宿、機場與緊急求助</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l8" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">這一課處理「出了問題怎麼辦」：訂房、護照、行李、就醫與報警。句子短、清楚最重要。</p>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">จองห้อง</td><td>jaawng hâwng</td><td>訂房</td></tr>
+          <tr><td class="thai">เช็กอิน / เช็กเอาต์</td><td>chék-in / chék-àot</td><td>入住／退房</td></tr>
+          <tr><td class="thai">อาหารเช้า</td><td>aa-hǎan cháo</td><td>早餐</td></tr>
+          <tr><td class="thai">หนังสือเดินทาง</td><td>nǎng-sǔe doen-thaang</td><td>護照</td></tr>
+          <tr><td class="thai">กระเป๋า / เที่ยวบิน</td><td>grà-bpǎo / thîao-bin</td><td>行李／航班</td></tr>
+          <tr><td class="thai">หาย / สูญหาย</td><td>hǎai / sǔun-hǎai</td><td>遺失</td></tr>
+          <tr><td class="thai">ตำรวจ / รถพยาบาล</td><td>dtam-rùat / rót phá-yaa-baan</td><td>警察／救護車</td></tr>
+          <tr><td class="thai">สถานทูต</td><td>sà-thǎan-thûut</td><td>大使館</td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ช่วยด้วย</span>（幫幫忙）</li><li><span class="thai">...หาย</span>（…不見了）</li><li><span class="thai">เรียกตำรวจ / รถพยาบาลให้หน่อย</span>（請叫警察／救護車）</li><li><span class="thai">ฉันไม่สบาย ต้องไปโรงพยาบาล</span>（我不舒服，要去醫院）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">ช่วยด้วยครับ กระเป๋าสตางค์หาย</span> <button class="speak" data-text="ช่วยด้วยครับ กระเป๋าสตางค์หาย">🔊</button><br><span class="text-slate-500">幫幫忙，錢包不見了。</span></p>
+          <p><b>B：</b><span class="thai">หายที่ไหนครับ</span> <button class="speak" data-text="หายที่ไหนครับ">🔊</button><br><span class="text-slate-500">在哪裡不見的？</span></p>
+          <p><b>A：</b><span class="thai">น่าจะหายแถวตลาดครับ มีหนังสือเดินทางอยู่ข้างใน</span> <button class="speak" data-text="น่าจะหายแถวตลาดครับ มีหนังสือเดินทางอยู่ข้างใน">🔊</button><br><span class="text-slate-500">可能在市場附近，裡面有護照。</span></p>
+          <p><b>B：</b><span class="thai">เดี๋ยวออกใบแจ้งความให้ครับ</span> <button class="speak" data-text="เดี๋ยวออกใบแจ้งความให้ครับ">🔊</button><br><span class="text-slate-500">等一下開報案證明給你。</span></p>
+        </div>
+        <div class="rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 p-4 text-sm"><b>緊急電話：</b>警察 191、救護車 1669、觀光警察 1155。護照遺失先報警拿報案證明，再聯絡大使館。</div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 8：說出需求</summary><p class="mt-2">1) 我要退房 2) 我的行李不見了 3) 請幫我叫救護車</p><p class="text-slate-500">答案：ขอเช็กเอาต์ / กระเป๋าของฉันหาย / ช่วยเรียกรถพยาบาลให้หน่อย。</p></details>
+      </section>
+
+      <section id="l9" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 09</span><h2 class="text-xl sm:text-2xl font-bold">動詞、時態與句子擴充</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l9" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">泰語動詞不變化，時間靠小詞表達。學會 <span class="thai">จะ / กำลัง / แล้ว / เคย / ยัง</span>，就能說過去、現在、未來。</p>
+        <div id="verbGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ไป</span> pai 去</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">มา</span> maa 來</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">กิน</span> gin 吃</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ดื่ม</span> dùem 喝</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ดู</span> duu 看</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ฟัง</span> fang 聽</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">พูด</span> phûut 說</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">อ่าน</span> àan 讀</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">เขียน</span> khǐan 寫</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ซื้อ</span> súe 買</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ขาย</span> khǎai 賣</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ทำ</span> tham 做</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">เรียน</span> rian 學</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">รู้</span> rúu 知道</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">เข้าใจ</span> khâo-jai 理解</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">อยาก</span> yàak 想要</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ต้อง</span> tâwng 必須</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ได้</span> dâi 可以</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">ให้</span> hâi 給、讓</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2"><span class="thai">เปิด / ปิด</span> bpòet / bpìt 開／關</div>
+        </div>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">จะ</td><td>jà</td><td>將要（未來）</td><td class="thai">จะไป</td></tr>
+          <tr><td class="thai">กำลัง...อยู่</td><td>gam-lang ... yùu</td><td>正在…</td><td class="thai">กำลังกินอยู่</td></tr>
+          <tr><td class="thai">แล้ว</td><td>láew</td><td>已經、了</td><td class="thai">กินแล้ว</td></tr>
+          <tr><td class="thai">เคย</td><td>khoei</td><td>曾經</td><td class="thai">เคยไป</td></tr>
+          <tr><td class="thai">ยัง</td><td>yang</td><td>還、尚未</td><td class="thai">ยังไม่ไป</td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ฉันกำลังเรียนภาษาไทยอยู่</span>（我正在學泰語）</li><li><span class="thai">เมื่อวานไปตลาดมา</span>（昨天去了市場）</li><li><span class="thai">พรุ่งนี้จะไปทำงาน</span>（明天要上班）</li><li><span class="thai">คุณเคยไปเชียงใหม่ไหม</span>（你去過清邁嗎）</li></ul>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 9：加上時間小詞</summary><p class="mt-2">1) 我正在吃飯 2) 我還沒去 3) 我去過清邁</p><p class="text-slate-500">答案：กำลังกินข้าวอยู่ / ยังไม่ไป / เคยไปเชียงใหม่。</p></details>
+      </section>
+
+      <section id="l10" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 10</span><h2 class="text-xl sm:text-2xl font-bold">問句、連接詞與長句</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l10" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">把短句接成長句，是從「會單字」到「能聊天」的關鍵。</p>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">อะไร</td><td>à-rai</td><td>什麼</td></tr>
+          <tr><td class="thai">ใคร</td><td>khrai</td><td>誰</td></tr>
+          <tr><td class="thai">ที่ไหน</td><td>thîi-nǎi</td><td>哪裡</td></tr>
+          <tr><td class="thai">เมื่อไหร่</td><td>mʉ̂ʉa-rài</td><td>什麼時候</td></tr>
+          <tr><td class="thai">ทำไม</td><td>tham-mai</td><td>為什麼</td></tr>
+          <tr><td class="thai">ยังไง</td><td>yang-ngai</td><td>怎麼</td></tr>
+          <tr><td class="thai">เท่าไหร่</td><td>thâo-rài</td><td>多少</td></tr>
+        </tbody></table>
+        <table class="text-sm"><tbody>
+          <tr><td class="thai">และ</td><td>lɛ́</td><td>和、而且</td></tr>
+          <tr><td class="thai">แต่</td><td>tɛ̀ɛ</td><td>但是</td></tr>
+          <tr><td class="thai">เพราะ</td><td>phráw</td><td>因為</td></tr>
+          <tr><td class="thai">ถ้า</td><td>thâa</td><td>如果</td></tr>
+          <tr><td class="thai">ดังนั้น</td><td>dang-nán</td><td>所以</td></tr>
+          <tr><td class="thai">ก่อน / หลัง</td><td>gàwn / lǎng</td><td>之前／之後</td></tr>
+        </tbody></table>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">วันนี้ร้อนมาก แต่ฉันยังไปวิ่ง</span>（今天很熱，但我還是去跑步）</li><li><span class="thai">ฉันไม่ไป เพราะไม่สบาย</span>（我不去，因為不舒服）</li><li><span class="thai">ถ้าฝนตก ฉันจะอยู่บ้าน</span>（如果下雨，我會待在家）</li></ul>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 10：合併句子</summary><p class="mt-2">1) 想去清邁／沒時間 2) 下雨／不去市場</p><p class="text-slate-500">答案：อยากไปเชียงใหม่ แต่ไม่มีเวลา / ถ้าฝนตก จะไม่ไปตลาด。</p></details>
+      </section>
+
+      <section id="l11" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 11</span><h2 class="text-xl sm:text-2xl font-bold">日常聊天、朋友與情侶</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l11" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">本地人聊天很短、很多語氣詞。先學高頻反應句，再用語氣詞讓自己聽起來自然。</p>
+        <div id="reactionGrid" class="grid sm:grid-cols-2 gap-2 text-sm">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"><span class="thai">จริงเหรอ</span> ching rǒe 真的嗎</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"><span class="thai">ไม่เชื่อเลย</span> mâi chûea loei 不敢相信</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"><span class="thai">ตลกมาก</span> dtà-lòk mâak 很好笑</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"><span class="thai">โอเคเลย</span> oo-khee loei 好啊</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"><span class="thai">แล้วแต่เธอ</span> láew-tàe thoer 都聽你的</div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"><span class="thai">ไม่เป็นไรเลย</span> mâi pen rai loei 完全沒關係</div>
+        </div>
+        <p class="text-sm"><span class="thai">นะ</span>（緩和、撒嬌）、<span class="thai">สิ</span>（鼓勵、催促）、<span class="thai">ป่ะ</span>（要不要，口語）、<span class="thai">เนอะ</span>（對吧）、<span class="thai">อ่ะ</span>（喔）、<span class="thai">จ้า</span>（親切回應）。不要對長輩隨便用 <span class="thai">ป่ะ</span>。</p>
+        <ul class="text-sm space-y-1 list-disc pl-5"><li><span class="thai">ไปกินข้าวกันไหม</span>（要一起吃飯嗎）</li><li><span class="thai">คิดถึงนะ</span>（想你喔）</li><li><span class="thai">เป็นห่วงนะ</span>（擔心你）</li><li><span class="thai">รักนะ</span>（愛你喔）</li></ul>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 text-sm space-y-2">
+          <p><b>A：</b><span class="thai">เย็นนี้ว่างไหม ไปกินหมูกระทะกัน</span> <button class="speak" data-text="เย็นนี้ว่างไหม ไปกินหมูกระทะกัน">🔊</button><br><span class="text-slate-500">今晚有空嗎？去吃泰式烤肉。</span></p>
+          <p><b>B：</b><span class="thai">ว่างครับ กี่โมงดี</span> <button class="speak" data-text="ว่างครับ กี่โมงดี">🔊</button><br><span class="text-slate-500">有空，幾點好？</span></p>
+          <p><b>A：</b><span class="thai">สักหกโมงเย็นนะ เดี๋ยวส่งโลเคชันให้</span> <button class="speak" data-text="สักหกโมงเย็นนะ เดี๋ยวส่งโลเคชันให้">🔊</button><br><span class="text-slate-500">大概六點，等一下傳定位。</span></p>
+          <p><b>B：</b><span class="thai">โอเค เดี๋ยวเจอกัน</span> <button class="speak" data-text="โอเค เดี๋ยวเจอกัน">🔊</button><br><span class="text-slate-500">好，待會見。</span></p>
+        </div>
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 text-sm"><summary class="font-semibold">練習 11：回應</summary><p class="mt-2">朋友說「รถติดมาก」，你要怎麼回應？</p><p class="text-slate-500">參考：ใช่ รถติดมากเลย / ไม่เป็นไรนะ ค่อยๆ มา。</p></details>
+      </section>
+
+      <section id="l12" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3"><div><span class="text-xs font-bold text-teal-600 dark:text-teal-400">UNIT 12</span><h2 class="text-xl sm:text-2xl font-bold">60 核心詞、30 句型與結業測驗</h2></div><label class="text-xs flex items-center gap-2"><input type="checkbox" class="lesson-done w-4 h-4 accent-teal-600" data-id="l12" />完成</label></div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">這些詞與句型覆蓋大多數日常情境。先求「聽得懂、敢開口」，再回去主程式擴充 500+ 單字。</p>
+        <h3 class="font-bold">60 個核心詞（依主題）</h3>
+        <div id="coreWordGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
+        </div>
+        <h3 class="font-bold">30 個救命句型</h3>
+        <table id="phraseTable" class="text-sm"><tbody>
+        </tbody></table>
+        <div id="quiz" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold">新手測驗：看中文選泰文</h3>
+            <span id="quizScore" class="text-sm font-semibold text-teal-600 dark:text-teal-400">尚未作答</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">題目用中文提問；選項只顯示泰文與羅馬拼音，訓練你把泰文字形和讀音連起來。選好 10 題後按「檢查答案」。</p>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="0">
+            <p class="font-semibold text-sm">1. 「謝謝」（男性說話）怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q1" value="0" /> <span><span class="thai">ขอบคุณครับ</span> <span class="text-slate-500">khàwp-khun khráp（謝謝，男）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q1" value="1" /> <span><span class="thai">ขอบคุณค่ะ</span> <span class="text-slate-500">khàwp-khun khâ（謝謝，女）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q1" value="2" /> <span><span class="thai">ไม่เป็นไร</span> <span class="text-slate-500">mâi pen rai（沒關係）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="2">
+            <p class="font-semibold text-sm">2. 「你好嗎？」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q2" value="0" /> <span><span class="thai">กินข้าวหรือยัง</span> <span class="text-slate-500">gin khâao rǔe yang（吃飯了嗎）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q2" value="1" /> <span><span class="thai">ไปไหน</span> <span class="text-slate-500">pai nǎi（去哪裡）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q2" value="2" /> <span><span class="thai">สบายดีไหม</span> <span class="text-slate-500">sà-baai dee mǎi（你好嗎）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="1">
+            <p class="font-semibold text-sm">3. 「這個多少錢？」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q3" value="0" /> <span><span class="thai">ห้องว่างไหม</span> <span class="text-slate-500">hâwng wâang mǎi（有空房嗎）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q3" value="1" /> <span><span class="thai">อันนี้เท่าไหร่</span> <span class="text-slate-500">an níi thâo-rài（這個多少錢）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q3" value="2" /> <span><span class="thai">ไปยังไง</span> <span class="text-slate-500">pai yang-ngai（怎麼去）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="2">
+            <p class="font-semibold text-sm">4. 「不要香菜」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q4" value="0" /> <span><span class="thai">เผ็ดน้อย</span> <span class="text-slate-500">phèt náwy（小辣）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q4" value="1" /> <span><span class="thai">หวานน้อย</span> <span class="text-slate-500">wǎan náwy（少甜）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q4" value="2" /> <span><span class="thai">ไม่ใส่ผักชี</span> <span class="text-slate-500">mâi sài phàk-chee（不要香菜）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="0">
+            <p class="font-semibold text-sm">5. 上計程車請司機「跳表」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q5" value="0" /> <span><span class="thai">เปิดมิเตอร์</span> <span class="text-slate-500">bpòet mí-dtôo（開跳表）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q5" value="1" /> <span><span class="thai">ลงป้ายหน้า</span> <span class="text-slate-500">long bpâai nâa（下一站下車）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q5" value="2" /> <span><span class="thai">จอดตรงนี้</span> <span class="text-slate-500">jàawt trong níi（停在這裡）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="1">
+            <p class="font-semibold text-sm">6. 「我住在曼谷」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q6" value="0" /> <span><span class="thai">ฉันไปกรุงเทพ</span> <span class="text-slate-500">chǎn pai grung-thêep（我去曼谷）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q6" value="1" /> <span><span class="thai">ฉันอยู่กรุงเทพ</span> <span class="text-slate-500">chǎn yùu grung-thêep（我住在曼谷）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q6" value="2" /> <span><span class="thai">ฉันมาจากกรุงเทพ</span> <span class="text-slate-500">chǎn maa jàak grung-thêep（我來自曼谷）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="2">
+            <p class="font-semibold text-sm">7. 「明天有空嗎？」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q7" value="0" /> <span><span class="thai">เมื่อวานว่างไหม</span> <span class="text-slate-500">mûea-waan wâang mǎi（昨天有空嗎）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q7" value="1" /> <span><span class="thai">วันนี้ไปไหน</span> <span class="text-slate-500">wan níi pai nǎi（今天去哪）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q7" value="2" /> <span><span class="thai">พรุ่งนี้ว่างไหม</span> <span class="text-slate-500">phrûng-née wâang mǎi（明天有空嗎）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="0">
+            <p class="font-semibold text-sm">8. 「我正在學泰語」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q8" value="0" /> <span><span class="thai">กำลังเรียนภาษาไทย</span> <span class="text-slate-500">gam-lang rian phaa-sǎa thai（正在學泰語）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q8" value="1" /> <span><span class="thai">เคยเรียนภาษาไทย</span> <span class="text-slate-500">khoei rian phaa-sǎa thai（學過泰語）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q8" value="2" /> <span><span class="thai">จะเรียนภาษาไทย</span> <span class="text-slate-500">jà rian phaa-sǎa thai（要學泰語）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="1">
+            <p class="font-semibold text-sm">9. 「可以說慢一點嗎？」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q9" value="0" /> <span><span class="thai">พูดอีกครั้ง</span> <span class="text-slate-500">phûut ìik khráng（再說一次）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q9" value="1" /> <span><span class="thai">พูดช้าๆ หน่อยได้ไหม</span> <span class="text-slate-500">phûut cháa-cháa nòi dâi mǎi（可以說慢一點嗎）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q9" value="2" /> <span><span class="thai">ไม่เข้าใจ</span> <span class="text-slate-500">mâi khâo-jai（不懂）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="quiz-q rounded-xl border border-slate-200 dark:border-slate-700 p-3" data-answer="2">
+            <p class="font-semibold text-sm">10. 「我的行李不見了」怎麼說？</p>
+            <label class="flex gap-2 text-sm mt-2"><input type="radio" name="q10" value="0" /> <span><span class="thai">กระเป๋าอยู่ไหน</span> <span class="text-slate-500">grà-bpǎo yùu nǎi（行李在哪）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q10" value="1" /> <span><span class="thai">กระเป๋าเท่าไหร่</span> <span class="text-slate-500">grà-bpǎo thâo-rài（行李多少錢）</span></span></label>
+            <label class="flex gap-2 text-sm mt-1"><input type="radio" name="q10" value="2" /> <span><span class="thai">กระเป๋าของฉันหาย</span> <span class="text-slate-500">grà-bpǎo khǎwng chǎn hǎai（我的行李不見了）</span></span></label>
+            <p class="quiz-feedback text-xs mt-2"></p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="checkQuiz" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 transition cursor-pointer">檢查答案</button>
+            <button id="resetQuiz" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition cursor-pointer">重設測驗</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="appendix" class="lesson-card rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold">附錄 A：44 輔音、聲調規則與分類詞</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">不需要一次背完。先用來查字：看到字母知道大概怎麼發、屬於哪一類，再配合聲調規則。</p>
+        <h3 class="font-bold">44 輔音速查（名稱／初聲／尾聲／類別）</h3>
+        <div class="overflow-x-auto"><table id="consonantTable" class="text-sm min-w-[560px]"><thead><tr><th scope="col">字母</th><th scope="col">名稱</th><th scope="col">初聲</th><th scope="col">尾聲</th><th scope="col">類別</th><th scope="col">聽</th></tr></thead><tbody>
+          <tr><td class="thai">ก</td><td>ไก่</td><td>k</td><td>k</td><td>中</td></tr><tr><td class="thai">ข</td><td>ไข่</td><td>kh</td><td>k</td><td>高</td></tr><tr><td class="thai">ฃ</td><td>ขวด（廢）</td><td>kh</td><td>-</td><td>高</td></tr>
+          <tr><td class="thai">ค</td><td>ควาย</td><td>kh</td><td>k</td><td>低</td></tr><tr><td class="thai">ฅ</td><td>คน（廢）</td><td>kh</td><td>-</td><td>低</td></tr><tr><td class="thai">ฆ</td><td>ระฆัง</td><td>kh</td><td>k</td><td>低</td></tr>
+          <tr><td class="thai">ง</td><td>งู</td><td>ng</td><td>ng</td><td>低</td></tr><tr><td class="thai">จ</td><td>จาน</td><td>j</td><td>t</td><td>中</td></tr><tr><td class="thai">ฉ</td><td>ฉิ่ง</td><td>ch</td><td>t</td><td>高</td></tr>
+          <tr><td class="thai">ช</td><td>ช้าง</td><td>ch</td><td>t</td><td>低</td></tr><tr><td class="thai">ซ</td><td>โซ่</td><td>s</td><td>t</td><td>低</td></tr><tr><td class="thai">ฌ</td><td>เฌอ</td><td>ch</td><td>t</td><td>低</td></tr>
+          <tr><td class="thai">ญ</td><td>หญิง</td><td>y</td><td>n</td><td>低</td></tr><tr><td class="thai">ฎ</td><td>ชฎา</td><td>d</td><td>t</td><td>中</td></tr><tr><td class="thai">ฏ</td><td>ปฏัก</td><td>t</td><td>t</td><td>中</td></tr>
+          <tr><td class="thai">ฐ</td><td>ฐาน</td><td>th</td><td>t</td><td>高</td></tr><tr><td class="thai">ฑ</td><td>มณโฑ</td><td>th/d</td><td>t</td><td>低</td></tr><tr><td class="thai">ฒ</td><td>ผู้เฒ่า</td><td>th</td><td>t</td><td>高</td></tr>
+          <tr><td class="thai">ณ</td><td>เณร</td><td>n</td><td>n</td><td>高</td></tr><tr><td class="thai">ด</td><td>เด็ก</td><td>d</td><td>t</td><td>中</td></tr><tr><td class="thai">ต</td><td>เต่า</td><td>t</td><td>t</td><td>中</td></tr>
+          <tr><td class="thai">ถ</td><td>ถุง</td><td>th</td><td>t</td><td>高</td></tr><tr><td class="thai">ท</td><td>ทหาร</td><td>th</td><td>t</td><td>低</td></tr><tr><td class="thai">ธ</td><td>ธง</td><td>th</td><td>t</td><td>低</td></tr>
+          <tr><td class="thai">น</td><td>หนู</td><td>n</td><td>n</td><td>低</td></tr><tr><td class="thai">บ</td><td>ใบไม้</td><td>b</td><td>p</td><td>中</td></tr><tr><td class="thai">ป</td><td>ปลา</td><td>p</td><td>p</td><td>中</td></tr>
+          <tr><td class="thai">ผ</td><td>ผึ้ง</td><td>ph</td><td>p</td><td>高</td></tr><tr><td class="thai">ฝ</td><td>ฝา</td><td>f</td><td>p</td><td>高</td></tr><tr><td class="thai">พ</td><td>พาน</td><td>ph</td><td>p</td><td>低</td></tr>
+          <tr><td class="thai">ฟ</td><td>ฟัน</td><td>f</td><td>p</td><td>低</td></tr><tr><td class="thai">ภ</td><td>สำเภา</td><td>ph</td><td>p</td><td>低</td></tr><tr><td class="thai">ม</td><td>ม้า</td><td>m</td><td>m</td><td>低</td></tr>
+          <tr><td class="thai">ย</td><td>ยักษ์</td><td>y</td><td>i/n</td><td>低</td></tr><tr><td class="thai">ร</td><td>เรือ</td><td>r</td><td>n</td><td>低</td></tr><tr><td class="thai">ล</td><td>ลิง</td><td>l</td><td>n</td><td>低</td></tr>
+          <tr><td class="thai">ว</td><td>แหวน</td><td>w</td><td>o</td><td>低</td></tr><tr><td class="thai">ศ</td><td>ศาลา</td><td>s</td><td>t</td><td>高</td></tr><tr><td class="thai">ษ</td><td>ฤๅษี</td><td>s</td><td>t</td><td>高</td></tr>
+          <tr><td class="thai">ส</td><td>เสือ</td><td>s</td><td>t</td><td>高</td></tr><tr><td class="thai">ห</td><td>หีบ</td><td>h</td><td>-</td><td>高</td></tr><tr><td class="thai">ฬ</td><td>จุฬา</td><td>l</td><td>n</td><td>低</td></tr>
+          <tr><td class="thai">อ</td><td>อ่าง</td><td>-</td><td>-</td><td>中</td></tr><tr><td class="thai">ฮ</td><td>นกฮูก</td><td>h</td><td>-</td><td>低</td></tr>
+        </tbody></table></div>
+        <h3 class="font-bold">聲調規則（簡化）</h3>
+        <table class="text-sm"><thead><tr><th scope="col">輔音類</th><th scope="col">無符號</th><th scope="col">่</th><th scope="col">้</th><th scope="col">๊</th><th scope="col">๋</th></tr></thead><tbody>
+          <tr><td>中</td><td>中平</td><td>低</td><td>降</td><td>高</td><td>升</td></tr>
+          <tr><td>高</td><td>升</td><td>低</td><td>降</td><td>-</td><td>-</td></tr>
+          <tr><td>低</td><td>中平（長元音）／降（短元音或塞尾）</td><td>降</td><td>高</td><td>-</td><td>-</td></tr>
+        </tbody></table>
+        <p class="text-xs text-slate-500">實際發音仍受尾音與元音長短影響；先以單字音檔為準，規則是輔助。</p>
+        <h3 class="font-bold">新手最常見的 10 個錯誤</h3>
+        <table id="mistakesTable" class="text-sm"><thead><tr><th scope="col">錯誤</th><th scope="col">正確做法</th></tr></thead><tbody>
+          <tr><td>不管性別都用 ครับ</td><td>男性 ครับ、女性 ค่ะ；女性問句常用 คะ。</td></tr>
+          <tr><td>把 ไม่ 和 ไม่ได้ 混用</td><td><span class="thai">ไม่</span>＋動詞／形容詞＝不…；<span class="thai">ไม่ได้</span>＝不能、沒能。</td></tr>
+          <tr><td>用 มาก 修飾名詞</td><td>很多東西說 <span class="thai">ของเยอะ</span>；<span class="thai">มาก</span> 放在動詞／形容詞後。</td></tr>
+          <tr><td>忘記分類詞</td><td>一本書是 <span class="thai">หนังสือหนึ่งเล่ม</span>，不是 หนังสือหนึ่ง。</td></tr>
+          <tr><td>ไป／มา 方向相反</td><td><span class="thai">ไป</span>＝離開說話者去；<span class="thai">มา</span>＝朝說話者來。</td></tr>
+          <tr><td>把 อยู่ 當成「是」</td><td><span class="thai">อยู่</span>＝在、住；<span class="thai">เป็น</span>＝是（身分）。</td></tr>
+          <tr><td>只看拼音不看聲調</td><td>先用音檔記整塊詞，再回頭學聲調規則。</td></tr>
+          <tr><td>每句都直譯「你」</td><td>泰語常省略主語；對店員可用 <span class="thai">พี่</span>，對晚輩用 <span class="thai">น้อง</span>。</td></tr>
+          <tr><td>忘記禮貌語尾</td><td>不熟的人一律加 <span class="thai">ครับ/ค่ะ</span> 最安全。</td></tr>
+          <tr><td>นี้／นั้น 混用</td><td><span class="thai">นี้</span>＝這、<span class="thai">นั้น</span>＝那；距離不同。</td></tr>
+        </tbody></table>
+        <h3 class="font-bold">常用分類詞</h3>
+        <p class="text-sm"><span class="thai">คน</span>（人）、<span class="thai">ตัว</span>（動物／衣服）、<span class="thai">อัน</span>（物品）、<span class="thai">ใบ</span>（葉狀／袋子）、<span class="thai">คัน</span>（車）、<span class="thai">ที่</span>（地點）、<span class="thai">ชิ้น</span>（件）、<span class="thai">แก้ว</span>（杯）、<span class="thai">จาน</span>（盤）、<span class="thai">ขวด</span>（瓶）、<span class="thai">มื้อ</span>（餐）、<span class="thai">ครั้ง</span>（次）。</p>
+        <h3 class="font-bold">核心語氣詞</h3>
+        <p class="text-sm"><span class="thai">ครับ/ค่ะ</span>（禮貌）、<span class="thai">นะ</span>（緩和）、<span class="thai">สิ</span>（鼓勵）、<span class="thai">ป่ะ</span>（要不要）、<span class="thai">เนอะ</span>（對吧）、<span class="thai">อ่ะ</span>（喔）、<span class="thai">จ้า</span>（親切）、<span class="thai">ไหม</span>（嗎）、<span class="thai">หรือเปล่า</span>（是否）。</p>
+      </section>
+
+      <section id="plan" class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-bold">12 週學習計畫</h2>
+        <table class="text-sm mt-3"><thead><tr><th scope="col">週次</th><th scope="col">內容</th><th scope="col">輸出目標</th></tr></thead><tbody>
+          <tr><td>1–2</td><td>單元 1–2：聲調、問候、禮貌</td><td>聽到 5 聲調差異；完成 20 秒自我問候</td></tr>
+          <tr><td>3–4</td><td>單元 3–4：自我介紹、數字、購物</td><td>說出名字／國家／職業／年齡；問價與殺價</td></tr>
+          <tr><td>5–6</td><td>單元 5–6：時間、餐飲</td><td>約時間；點餐並調整辣度／甜度</td></tr>
+          <tr><td>7–8</td><td>單元 7–8：交通、住宿、緊急</td><td>搭車、問路、入住、報失</td></tr>
+          <tr><td>9–10</td><td>單元 9–10：動詞、時態、連接</td><td>說過去／正在／未來；用因為／如果接句</td></tr>
+          <tr><td>11–12</td><td>單元 11–12：聊天、測驗</td><td>2 分鐘日常對話；完成 10 題新手測驗</td></tr>
+        </tbody></table>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300"><b>每天流程：</b>1) 聽今天句子 3 次；2) 跟讀 3 次（錄音一次）；3) 遮住中文說一次；4) 用同一句型換 2 個單字；5) 睡前再聽一次。</p>
+      </section>
+    </article>
+  </main>
+
+  <script type="module">
+    import {
+      COURSE_TEXT_FALLBACK,
+      renderCourseCoreWords,
+      renderCoursePhrases,
+      resolveCourseRom,
+    } from "./js/course-data.js";
+    import { applyThaiLanguageTags } from "./js/a11y.js";
+
+    renderCourseCoreWords(document.getElementById("coreWordGrid"));
+    renderCoursePhrases(document.getElementById("phraseTable"));
+
+    const PROGRESS_KEY = "thai_course_progress_v1";
+    const checks = [...document.querySelectorAll(".lesson-done")];
+    const lessonChecks = checks.filter((c) => c.dataset.id !== "start");
+    const total = lessonChecks.length;
+    let saved = new Set();
+    try { saved = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]")); } catch (e) {}
+    function updateProgress() {
+      const done = lessonChecks.filter((c) => c.checked).length;
+      document.getElementById("progressBar").style.width = (done / total) * 100 + "%";
+      document.getElementById("progressText").textContent = done + " / " + total + " 單元";
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(checks.filter((c) => c.checked).map((c) => c.dataset.id)));
+    }
+    checks.forEach((c) => {
+      c.checked = saved.has(c.dataset.id);
+      c.addEventListener("change", updateProgress);
+    });
+    updateProgress();
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      if (!confirm("確定重設所有單元進度？")) return;
+      localStorage.removeItem(PROGRESS_KEY);
+      checks.forEach((c) => (c.checked = false));
+      updateProgress();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("thai_workshop_theme_v1", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    });
+
+    let thaiVoice = null;
+    function pickVoice() {
+      const voices = speechSynthesis.getVoices();
+      thaiVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("th")) || null;
+    }
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".speak");
+      if (!btn) return;
+      const text = btn.dataset.text || "";
+      if (!text || !("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "th-TH";
+      if (thaiVoice) u.voice = thaiVoice;
+      u.rate = 0.85;
+      speechSynthesis.speak(u);
+    });
+
+    const links = [...document.querySelectorAll(".toc-link")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach((s) => io.observe(s));
+
+
+    function makeRomSpan(rom, block) {
+      const span = document.createElement("span");
+      span.className = block
+        ? "rom block text-[11px] font-mono text-teal-600/90 dark:text-teal-300/90 mt-0.5"
+        : "rom text-[11px] font-mono text-teal-600/90 dark:text-teal-300/90 ml-1";
+      span.textContent = rom;
+      return span;
+    }
+
+    function addMissingRom() {
+      document.querySelectorAll(".thai").forEach((el) => {
+        if (el.closest("table, .quiz-q, button, .grid")) return;
+        if (el.nextElementSibling?.classList.contains("rom")) return;
+        const rom =
+          resolveCourseRom(el.textContent) ||
+          COURSE_TEXT_FALLBACK[el.textContent.trim()];
+        if (!rom) return;
+        const p = el.closest("p");
+        const isBlock = Boolean(p && p.querySelector("br") && !el.closest("li"));
+        const anchor = el.nextElementSibling?.classList.contains("speak")
+          ? el.nextElementSibling
+          : el;
+        anchor.insertAdjacentElement("afterend", makeRomSpan(rom, isBlock));
+      });
+    }
+    addMissingRom();
+
+    function addPhraseTableRom() {
+      const table = document.getElementById("phraseTable");
+      if (!table || !table.tBodies[0] || table.tHead) return;
+      const header = document.createElement("thead");
+      header.innerHTML =
+        '<tr><th scope="col">泰文</th><th scope="col">中文</th><th scope="col">羅馬拼音</th></tr>';
+      table.prepend(header);
+      [...table.tBodies[0].rows].forEach((row) => {
+        const thai = row.cells[0].textContent.trim();
+        const td = document.createElement("td");
+        td.className = "text-xs font-mono text-teal-600/90 dark:text-teal-300/90";
+        td.textContent =
+          resolveCourseRom(thai) || COURSE_TEXT_FALLBACK[thai] || "";
+        row.appendChild(td);
+      });
+    }
+    addPhraseTableRom();
+
+    function addMistakesRom() {
+      const table = document.getElementById("mistakesTable");
+      if (!table) return;
+      table.querySelectorAll(".thai").forEach((el) => {
+        if (el.nextElementSibling?.classList.contains("rom")) return;
+        const rom =
+          resolveCourseRom(el.textContent) ||
+          COURSE_TEXT_FALLBACK[el.textContent.trim()];
+        if (rom) el.insertAdjacentElement("afterend", makeRomSpan(rom, false));
+      });
+    }
+    addMistakesRom();
+
+    function addGridRom(id) {
+      const grid = document.getElementById(id);
+      if (!grid) return;
+      grid.querySelectorAll(".thai").forEach((el) => {
+        if (el.nextElementSibling?.classList.contains("rom")) return;
+        const rom =
+          resolveCourseRom(el.textContent) ||
+          COURSE_TEXT_FALLBACK[el.textContent.trim()];
+        if (rom) el.insertAdjacentElement("afterend", makeRomSpan(rom, true));
+      });
+    }
+    addGridRom("consonantClasses");
+
+    function addAudioColumn(tableId, makeText) {
+      const table = document.getElementById(tableId);
+      if (!table || !table.tBodies[0]) return;
+      [...table.tBodies[0].rows].forEach((row) => {
+        const td = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "speak";
+        btn.textContent = "🔊";
+        btn.dataset.text = makeText(row);
+        td.appendChild(btn);
+        row.appendChild(td);
+      });
+    }
+    addAudioColumn("vowelTable", (row) => `${row.cells[0].textContent.trim()} ${row.cells[1].textContent.trim()}`);
+    addAudioColumn("consonantTable", (row) => `${row.cells[0].textContent.trim()} ${row.cells[1].textContent.trim()}`);
+
+    function makeSpeakButton(text) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "speak";
+      btn.textContent = "🔊";
+      btn.dataset.text = text;
+      return btn;
+    }
+
+    function addGridAudio(id) {
+      const grid = document.getElementById(id);
+      if (!grid) return;
+      [...grid.children].forEach((card) => {
+        if (card.querySelector(".speak")) return;
+        const thai = card.querySelector(".thai");
+        if (!thai) return;
+        thai.insertAdjacentElement("afterend", makeSpeakButton(thai.textContent.trim()));
+      });
+    }
+    ["numberGrid", "verbGrid", "reactionGrid", "coreWordGrid", "consonantClasses", "calendarGrid"].forEach(addGridAudio);
+
+    function addTableAudio() {
+      document.querySelectorAll("table").forEach((table) => {
+        if (table.id === "vowelTable" || table.id === "consonantTable") return;
+        let addedHeader = false;
+        [...(table.tBodies[0]?.rows || [])].forEach((row) => {
+          if (row.querySelector(".speak")) return;
+          const thai = row.querySelector(".thai");
+          if (!thai) return;
+          const td = document.createElement("td");
+          td.appendChild(makeSpeakButton(thai.textContent.trim()));
+          row.appendChild(td);
+          if (!addedHeader && table.tHead?.rows[0]) {
+            const th = document.createElement("th");
+            th.setAttribute("scope", "col");
+            th.textContent = "聽";
+            table.tHead.rows[0].appendChild(th);
+            addedHeader = true;
+          }
+        });
+      });
+    }
+    addTableAudio();
+
+    const quiz = document.getElementById("quiz");
+    if (quiz) {
+      quiz.querySelectorAll(".quiz-q .text-slate-500").forEach((el) => {
+        el.textContent = el.textContent.replace(/（[^）]*）/g, "").trim();
+      });
+      const scoreEl = document.getElementById("quizScore");
+      document.getElementById("checkQuiz").addEventListener("click", () => {
+        let score = 0;
+        quiz.querySelectorAll(".quiz-q").forEach((q, i) => {
+          const answer = Number(q.dataset.answer);
+          const chosen = q.querySelector(`input[name="q${i + 1}"]:checked`);
+          const feedback = q.querySelector(".quiz-feedback");
+          if (!chosen) {
+            feedback.textContent = "尚未作答";
+            feedback.className = "quiz-feedback text-xs mt-2 text-amber-500";
+            return;
+          }
+          if (Number(chosen.value) === answer) {
+            score += 1;
+            feedback.textContent = "✅ 正確";
+            feedback.className = "quiz-feedback text-xs mt-2 text-emerald-500";
+          } else {
+            const correct = q.querySelector(`input[name="q${i + 1}"][value="${answer}"]`)
+              ?.closest("label")?.innerText.replace(/\s+/g, " ").trim();
+            feedback.textContent = `❌ 正確答案：${correct || ""}`;
+            feedback.className = "quiz-feedback text-xs mt-2 text-rose-500";
+          }
+        });
+        scoreEl.textContent = `得分：${score} / 10`;
+      });
+      document.getElementById("resetQuiz").addEventListener("click", () => {
+        quiz.querySelectorAll("input[type=radio]").forEach((r) => (r.checked = false));
+        quiz.querySelectorAll(".quiz-feedback").forEach((f) => {
+          f.textContent = "";
+          f.className = "quiz-feedback text-xs mt-2";
+        });
+        scoreEl.textContent = "尚未作答";
+      });
+    }
+
+    document.querySelectorAll(".speak").forEach((btn) => {
+      if (!btn.getAttribute("aria-label")) {
+        const text = btn.dataset.text || "";
+        btn.setAttribute("aria-label", text ? "朗讀：" + text : "朗讀");
+      }
+    });
+
+    applyThaiLanguageTags(document);
+  </script>
+</body>
+</html>

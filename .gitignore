@@ -1,0 +1,10 @@
+# Local editor/agent state
+.kilo/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archives
+*.zip
