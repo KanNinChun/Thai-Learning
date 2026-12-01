@@ -35,7 +35,7 @@ $failures = @()
 
 $index = Get-Dom "$BaseUrl/index.html"
 $indexChecks = @(
-  @{ Name = "index footer 654 cards"; Pattern = "654 張單字卡" },
+  @{ Name = "index footer 697 cards"; Pattern = "697 張單字卡" },
   @{ Name = "index footer 179 sentences"; Pattern = "179 句" },
   @{ Name = "index footer 25 dialogues"; Pattern = "25 篇" },
   @{ Name = "index footer 45 slang"; Pattern = "45 則" },
@@ -46,13 +46,13 @@ foreach ($check in $indexChecks) {
   if ($index -notmatch [regex]::Escape($check.Pattern)) { $failures += $check.Name }
 }
 $groupCount = [regex]::Matches($index, 'data-category-group="').Count
-if ($groupCount -ne 7) { $failures += "index category groups ($groupCount != 7)" }
+if ($groupCount -ne 8) { $failures += "index category groups ($groupCount != 8)" }
 
 $course = Get-Dom "$BaseUrl/course.html"
 $courseChecks = @(
   @{ Name = "course title"; Pattern = "泰語 0 → 日常交流 新手完整課程" },
   @{ Name = "course quiz"; Pattern = "新手測驗" },
-  @{ Name = "course version v9"; Pattern = "v12（2026-12-01）" }
+  @{ Name = "course version v14"; Pattern = "v14（2026-12-01）" }
 )
 foreach ($check in $courseChecks) {
   if ($course -notmatch [regex]::Escape($check.Pattern)) { $failures += $check.Name }
@@ -61,6 +61,20 @@ $speakCount = [regex]::Matches($course, 'class="speak"').Count
 if ($speakCount -lt 300) { $failures += "course TTS buttons ($speakCount < 300)" }
 $quizCount = [regex]::Matches($course, 'class="quiz-q').Count
 if ($quizCount -ne 10) { $failures += "course quiz questions ($quizCount != 10)" }
+
+$courseColloquialSections = [regex]::Matches($course, "data-colloquial-section").Count
+$courseColloquialRows = [regex]::Matches($course, "data-colloquial-row").Count
+if ($course -notmatch 'id="colloquial-resource"') { $failures += "course colloquial appendix" }
+if ($course -notmatch 'id="courseColloquialSearch"') { $failures += "course colloquial search" }
+if ($courseColloquialSections -lt 15) { $failures += "course colloquial sections ($courseColloquialSections < 15)" }
+if ($courseColloquialRows -lt 200) { $failures += "course colloquial rows ($courseColloquialRows < 200)" }
+if ($course -notmatch "已自動略過") { $failures += "course colloquial duplicate skip" }
+if ($course -match "Natural English|Romanization|Literal") { $failures += "course colloquial English labels" }
+
+$colloquialUiOut = Get-PreText (Get-Dom "$BaseUrl/tools/colloquial-check.html" 25000)
+if (-not $colloquialUiOut -or $colloquialUiOut -match '(?m)^FAIL ' -or $colloquialUiOut -notmatch 'OK duplicates skipped') {
+  $failures += "colloquial interaction check"
+}
 
 $uiOut = Get-PreText (Get-Dom "$BaseUrl/tools/ui-check.html" 15000)
 if (-not $uiOut -or $uiOut -match '(?m)^FAIL ' -or $uiOut -notmatch 'OK lyrics cards') {
@@ -72,7 +86,7 @@ if (-not $cssOut -or $cssOut -match '(?m)^FAIL ' -or $cssOut -notmatch 'OK cours
   $failures += "compiled css check"
 }
 
-$a11yOut = Get-PreText (Get-Dom "$BaseUrl/tools/a11y-check.html" 15000)
+$a11yOut = Get-PreText (Get-Dom "$BaseUrl/tools/a11y-check.html" 25000)
 if (-not $a11yOut -or $a11yOut -match '(?m)^FAIL ' -or $a11yOut -notmatch 'a11yErrors=0') {
   $failures += "accessibility check"
 }
@@ -94,5 +108,5 @@ if ($failures.Count -gt 0) {
 }
 
 Write-Host "PASS" -ForegroundColor Green
-Write-Host "E2E smoke test passed: index + course + UI + CSS + accessibility + PWA + visual."
+Write-Host "E2E smoke test passed: index + course (incl. colloquial appendix) + UI + CSS + accessibility + PWA + visual."
 exit 0

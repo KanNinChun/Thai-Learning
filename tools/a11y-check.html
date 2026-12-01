@@ -7,7 +7,7 @@
 <body>
   <pre id="out">running…</pre>
   <iframe id="app" src="../index.html" style="width:1200px;height:900px"></iframe>
-  <iframe id="course" src="../course.html?v=12" style="width:1200px;height:900px"></iframe>
+  <iframe id="course" src="../course.html?v=14" style="width:1200px;height:900px"></iframe>
   <script>
     const out = document.getElementById("out");
     const lines = [];
@@ -198,7 +198,7 @@
         new Promise((resolve) => appFrame.addEventListener("load", resolve, { once: true })),
         new Promise((resolve) => courseFrame.addEventListener("load", resolve, { once: true })),
       ]);
-      await wait(1200);
+      await wait(2000);
 
       const indexAudit = auditPage(appFrame.contentDocument, "index");
       const courseAudit = auditPage(courseFrame.contentDocument, "course");

@@ -68,6 +68,9 @@ if (-not (Test-Path -LiteralPath $swPath)) {
     if ($paths -notcontains "./app.js") {
       $failures += "precache list does not include ./app.js"
     }
+    if ($paths -notcontains "./THAI-COLLOQUIAL-RESOURCE.md") {
+      $failures += "precache list does not include ./THAI-COLLOQUIAL-RESOURCE.md"
+    }
     Get-ChildItem -LiteralPath $Root -Filter "thai-*.js" | ForEach-Object {
       $entry = "./" + $_.Name
       if ($paths -notcontains $entry) {

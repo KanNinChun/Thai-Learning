@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>Colloquial appendix check</title>
+</head>
+<body>
+  <pre id="out">running…</pre>
+  <iframe id="page" src="../course.html?v=14" style="width:1200px;height:900px"></iframe>
+  <script>
+    const out = document.getElementById("out");
+    const lines = [];
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const frame = document.getElementById("page");
+
+    frame.addEventListener("load", async () => {
+      await wait(1800);
+      try {
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        const rows = [...doc.querySelectorAll("tr[data-colloquial-row]")];
+        const speakButtons = doc.querySelectorAll("button.speak");
+        const status = doc.getElementById("courseColloquialStatus")?.textContent || "";
+        const count = doc.getElementById("courseColloquialCount")?.textContent || "";
+        const assert = (name, ok, extra = "") => {
+          lines.push((ok ? "OK " : "FAIL ") + name + (extra ? " :: " + extra : ""));
+        };
+
+        assert("sections rendered", doc.querySelectorAll("[data-colloquial-section]").length >= 15);
+        assert("unique rows rendered", rows.length >= 150, String(rows.length));
+        assert("duplicates skipped", status.includes("已自動略過"), status);
+        assert("TTS buttons", speakButtons.length >= 100, String(speakButtons.length));
+        assert("visible count", count.includes("顯示"), count);
+
+        const search = doc.getElementById("courseColloquialSearch");
+        search.value = "เผ็ด";
+        search.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(350);
+        const visibleAfterSearch = rows.filter((row) => !row.hidden).length;
+        const matchingRows = rows.filter((row) => row.textContent.includes("เผ็ด")).length;
+        assert(
+          "search filters rows",
+          visibleAfterSearch > 0 && visibleAfterSearch < rows.length,
+          String(visibleAfterSearch) + " input=" + search.value + " matching=" + matchingRows,
+        );
+
+        search.value = "";
+        search.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(350);
+        assert(
+          "search reset",
+          rows.filter((row) => !row.hidden).length === rows.length,
+          String(rows.filter((row) => !row.hidden).length),
+        );
+      } catch (err) {
+        lines.push("FAIL exception :: " + (err && err.stack ? err.stack : String(err)));
+      }
+      out.textContent = lines.join("\n");
+    });
+  </script>
+</body>
+</html>

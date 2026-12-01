@@ -27,8 +27,8 @@
           lines.push((ok ? "OK " : "FAIL ") + name + (extra ? " :: " + extra : ""));
         };
 
-        assert("footer stats", /654 張單字卡/.test(doc.getElementById("footerStatsText").textContent));
-        assert("7 category groups", doc.querySelectorAll("[data-category-group]").length === 7);
+        assert("footer stats", /697 張單字卡/.test(doc.getElementById("footerStatsText").textContent));
+        assert("8 category groups", doc.querySelectorAll("[data-category-group]").length === 8);
         assert("vocab cards", doc.querySelectorAll("#vocabGrid article").length > 0, String(doc.querySelectorAll("#vocabGrid article").length));
         assert("self intro lines", doc.querySelectorAll("#selfIntroOutput > div").length === 6);
 
@@ -69,6 +69,24 @@
         doc.querySelector('[data-category-group="飲食購物"]').click();
         await wait(120);
         assert("category group switch", doc.querySelectorAll("#categoryBar [data-category]").length > 1);
+        doc.getElementById("resetFiltersBtn").click();
+        await wait(120);
+
+        doc.querySelector('[data-category-group="口語實戰"]').click();
+        await wait(150);
+        const colloquialCategory = [...doc.querySelectorAll("#categoryBar [data-category]")].find(
+          (button) => button.dataset.category === "口語語氣與稱呼",
+        );
+        assert("colloquial category group", Boolean(colloquialCategory));
+        if (colloquialCategory) {
+          colloquialCategory.click();
+          await wait(150);
+          assert(
+            "colloquial vocab cards",
+            doc.querySelectorAll("#vocabGrid article").length > 0,
+            String(doc.querySelectorAll("#vocabGrid article").length),
+          );
+        }
         doc.getElementById("resetFiltersBtn").click();
         await wait(120);
 

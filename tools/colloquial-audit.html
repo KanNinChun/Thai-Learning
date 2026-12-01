@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>Colloquial resource audit</title>
+</head>
+<body>
+<pre id="out">running…</pre>
+<script type="module">
+  import { THAI_WORKSHOP_DATA as d } from "../thai-data.js";
+  import { segmentThaiText } from "../js/dictionary.js";
+
+  const out = document.getElementById("out");
+  const vocabTh = new Set();
+  for (const cards of Object.values(d.BASE_VOCAB_BY_CATEGORY)) {
+    for (const card of cards) if (card?.th) vocabTh.add(card.th.trim());
+  }
+  for (const cards of Object.values(d.EXTRA_VOCAB_BY_CATEGORY || {})) {
+    for (const card of cards) if (card?.th) vocabTh.add(card.th.trim());
+  }
+  const sentenceTh = new Set(d.PRACTICAL_SENTENCES.map((s) => s.th?.trim()).filter(Boolean));
+  const dialogueTh = new Set();
+  for (const dlg of d.SITUATIONAL_DIALOGUES) {
+    for (const line of dlg.lines || []) if (line.th) dialogueTh.add(line.th.trim());
+  }
+  const slangTh = new Set(d.SLANG_ENTRIES.map((s) => s.th?.trim()).filter(Boolean));
+  const lyricTh = new Set();
+  for (const song of d.SONG_LYRICS) {
+    for (const line of song.lines || []) if (line.th) lyricTh.add(line.th.trim());
+  }
+  const dictionaryTh = new Set(Object.keys(d.THAI_DICTIONARY));
+
+  const response = await fetch("../THAI-COLLOQUIAL-RESOURCE.md");
+  const markdown = await response.text();
+  const lines = markdown.split(/\r?\n/);
+
+  let section = "";
+  const entries = [];
+  const sectionCounts = new Map();
+
+  const isSeparator = (line) => /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line);
+  const cleanCell = (cell) =>
+    cell
+      .replace(/\*\*/g, "")
+      .replace(/`/g, "")
+      .replace(/<[^>]+>/g, "")
+      .trim();
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i].trim();
+    if (line.startsWith("## ")) {
+      section = line.replace(/^##\s+/, "").trim();
+      continue;
+    }
+    if (!line.startsWith("|") || !isSeparator(lines[i + 1] || "")) continue;
+
+    const rows = [];
+    let j = i + 2;
+    while (j < lines.length && lines[j].trim().startsWith("|")) {
+      rows.push(lines[j]);
+      j += 1;
+    }
+    i = j - 1;
+
+    for (const row of rows) {
+      const cells = row.split("|").slice(1, -1).map(cleanCell);
+      const thaiCells = cells.filter((cell) => /[\u0E00-\u0E7F]/.test(cell));
+      for (const cell of thaiCells) {
+        const text = cell.trim();
+        if (!text) continue;
+        entries.push({ section, thai: text });
+        sectionCounts.set(section, (sectionCounts.get(section) || 0) + 1);
+      }
+    }
+  }
+
+  const exact = (set, text) => set.has(text);
+  const duplicates = [];
+  const seen = new Map();
+  for (const entry of entries) {
+    const types = [];
+    if (exact(vocabTh, entry.thai)) types.push("vocab");
+    if (exact(sentenceTh, entry.thai)) types.push("sentence");
+    if (exact(dialogueTh, entry.thai)) types.push("dialogue");
+    if (exact(slangTh, entry.thai)) types.push("slang");
+    if (exact(lyricTh, entry.thai)) types.push("lyrics");
+    const dict = exact(dictionaryTh, entry.thai);
+    if (types.length) duplicates.push({ ...entry, types });
+    const key = entry.thai;
+    seen.set(key, (seen.get(key) || 0) + 1);
+  }
+
+  const internalDuplicates = [...seen.entries()].filter(([, count]) => count > 1);
+  const unique = new Set(entries.map((entry) => entry.thai));
+
+  const missingSegments = new Map();
+  for (const entry of entries) {
+    for (const segment of segmentThaiText(entry.thai)) {
+      if (segment.cn !== "待補詞義" || !segment.th || segment.th.length <= 1) continue;
+      if (!missingSegments.has(segment.th)) {
+        missingSegments.set(segment.th, { count: 0, sections: new Set() });
+      }
+      const item = missingSegments.get(segment.th);
+      item.count += 1;
+      item.sections.add(entry.section);
+    }
+  }
+
+  const linesOut = [];
+  linesOut.push("dictionaryCount=" + Object.keys(d.THAI_DICTIONARY).length);
+  linesOut.push("sections=" + sectionCounts.size);
+  linesOut.push("rows=" + entries.length);
+  linesOut.push("uniqueThai=" + unique.size);
+  linesOut.push("exactContentDuplicates=" + duplicates.length);
+  linesOut.push("internalDuplicateThai=" + internalDuplicates.length);
+  linesOut.push("missingDictionarySegments=" + missingSegments.size);
+  linesOut.push("");
+  linesOut.push("--- section counts ---");
+  for (const [name, count] of sectionCounts) {
+    linesOut.push(count + "\t" + name);
+  }
+  linesOut.push("");
+  linesOut.push("--- exact content duplicates ---");
+  for (const entry of duplicates) {
+    linesOut.push(entry.types.join(",") + "\t" + entry.thai + "\t" + entry.section);
+  }
+  linesOut.push("");
+  linesOut.push("--- internal duplicates ---");
+  for (const [thai, count] of internalDuplicates) {
+    linesOut.push(count + "\t" + thai);
+  }
+  linesOut.push("");
+  linesOut.push("--- missing dictionary segments ---");
+  for (const [thai, info] of [...missingSegments.entries()].sort((a, b) => b[1].count - a[1].count)) {
+    linesOut.push(info.count + "\t" + thai + "\t" + [...info.sections].join(" | "));
+  }
+  out.textContent = linesOut.join("\n");
+</script>
+</body>
+</html>

@@ -21,18 +21,19 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=17` |
-| 課程頁 | `course.html?v=12` |
-| Tailwind CSS | `assets/tailwind.css?v=1` |
-| Service Worker 快取 | `thai-workshop-v1` |
-| PWA 預快取 | 34 個檔案 |
+| 主程式入口 | `app.js?v=18` |
+| 課程頁（含口語實戰附錄） | `course.html?v=14` |
+| Tailwind CSS | `assets/tailwind.css?v=2` |
+| Service Worker 快取 | `thai-workshop-v3` |
+| PWA 預快取 | 36 個檔案 |
 
 ### 目前規模
 
-- 654 張單字卡、36 個主分類（含全部）、7 個分類群組。
-- 1,329 個詞典詞段、待補詞段 0。
+- 697 張單字卡、40 個主分類（含全部）、8 個分類群組。
+- 1,393 個詞典詞段、待補詞段 0。
 - 179 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、1 首歌詞（49 行）。
 - 課程 12 單元、60 核心詞、30 救命句型、300+ TTS（目前 313）。
+- 口語資源 23 個分類、230 筆表格列；已自動略過 78 筆重複。
 
 ---
 
@@ -45,6 +46,7 @@
    - 資料：`thai-core.js`、`thai-vocab.js`、`thai-sentences.js`、`thai-dialogues.js`、`thai-slang.js`、`thai-lyrics.js`、`thai-dictionary.js`
    - 主程式：`app.js`、`js/*.js`
    - 課程：`course.html`、`js/course-data.js`
+   - 口語資源：`course.html`（附錄 B）、`js/colloquial.js`、`THAI-COLLOQUIAL-RESOURCE.md`
    - PWA：`manifest.webmanifest`、`sw.js`、`js/pwa-register.js`
    - 樣式：`index.html`、`course.html`、`tailwind.config.js`、`assets/tailwind.input.css`
 
@@ -91,10 +93,10 @@
 
 ### 2.5 版本、快取與 PWA
 
-- 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 17）。
-- 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 12）。
-- 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 1）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v1`）。
+- 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 18）。
+- 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 14）。
+- 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 2）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v3`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -112,7 +114,16 @@
 - 不要在 `file://` 下註冊 Service Worker 或測試 ES Modules。
 - 不要在沒有說明的狀況下改 ID、陣列順序或課程核心詞數量。
 
-### 2.7 Git、分支與 Release
+### 2.7 口語資源
+
+- `THAI-COLLOQUIAL-RESOURCE.md` 是 `course.html` 附錄 B 的單一來源；不要把整份資源複製進 `thai-vocab.js` 或 `thai-sentences.js`。
+- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,393 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
+- `tools/colloquial-audit.html` 只剩非詞殘段（聲調／元音符號）；不要把它們加入詞典。
+- 與主程式重複的資料列由附錄自動略過；不要因此新增重複卡片／句型。
+- 若要把個別口語條目升級成正式卡片或句型，先確認 `th` 不存在，再走第 3 節的資料流程與詞典覆蓋檢查。
+- 改 `.md` 或 `js/colloquial.js` 後，升課程 `course.html?v=N`；若改到預快取內容，也要升 `sw.js` 的 `CACHE_NAME`。
+
+### 2.8 Git、分支與 Release
 
 1. `origin` = `https://github.com/KanNinChun/Thai-Learning.git`；主分支 `main` 追蹤 `origin/main`。
 2. Git 執行檔在 `C:\Program Files\Git\cmd\git.exe`；若終端機找不到 `git`，是 VS Code 在 Git 加入 PATH 前啟動，重啟 VS Code 即可，或在當前 PowerShell 重設 PATH：
@@ -173,6 +184,8 @@
 | 改 TTS | `js/audio.js` | 手動聽、按鈕名稱、離線限制 |
 | 改分詞／拆詞 | `js/dictionary.js` | `validate.html`、待補詞段 |
 | 改課程頁 | `course.html`、`js/course-data.js` | 課程版本、TTS 數量、測驗、視覺基準 |
+| 新增口語例子 | `THAI-COLLOQUIAL-RESOURCE.md` | 課程附錄 B 自動讀取；重複列會自動略過 |
+| 改口語實戰附錄 UI／解析 | `course.html`、`js/colloquial.js` | 課程版本、CSS、視覺基準 |
 | 改 PWA | `manifest.webmanifest`、`sw.js`、`js/pwa-register.js` | `CACHE_NAME`、`validate-pwa` |
 | 改無障礙 | `js/a11y.js`、`ACCESSIBILITY.md` | `a11y-check` |
 | 改樣式 | HTML／JS 的 Tailwind class | `tools/build-css.ps1`、CSS 版本、視覺基準 |
@@ -200,7 +213,7 @@
 1. 讀 `README.md`、本文件；若碰無障礙，讀 `ACCESSIBILITY.md`。
 2. 看 `index.html`／`course.html` 的容器與 id。
 3. 看 `js/` 對應的 render／filter／state 模組。
-4. 看要改的資料模組與 `js/course-data.js`。
+4. 看要改的資料模組與 `js/course-data.js`；若碰口語資源，看 `THAI-COLLOQUIAL-RESOURCE.md` 與 `js/colloquial.js`。
 5. 先跑一次 `tools/run-all.ps1` 確認目前 baseline 是綠的（伺服器要先啟動）。
 
 ### Step 1：確認範圍
@@ -218,6 +231,7 @@
 - 新詞典：`thai-dictionary.js` 的 `THAI_DICTIONARY`／`Object.assign` 區塊。
 - 新資料模組：由 `thai-data.js` `import`；`index.html` 只載入 `app.js`。
 - 想讓新單字進課程：卡片加 `courseCore: true`。
+- 口語例子：預設只加到 `THAI-COLLOQUIAL-RESOURCE.md`，不要複製進主資料層；頁面會自動標記重複。
 - 同步 README 統計與 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 
 ### Step 3：UI 修改
@@ -238,11 +252,12 @@
 ### Step 5：驗證
 
 1. `tools/run-validation.ps1`：PASS、missing 0、`missingCourseWords=0`。
-2. `tools/validate-pwa.ps1`：`PWA PASS precache=34`（數字可能隨檔案增加）。
+2. `tools/validate-pwa.ps1`：`PWA PASS precache=36`（數字可能隨檔案增加）。
 3. `tools/run-e2e.ps1`：PASS（含 UI、CSS、a11y、PWA、視覺）。
-4. 手動開 index／course 檢查新內容可顯示、朗讀、收藏。
+4. 手動開 index／course／colloquial 檢查新內容可顯示、朗讀、收藏與篩選。
 5. 手機 600px（或 DevTools 模擬 390px）無水平溢出。
 6. 課程對話有中文、泰文有拼音、測驗選項只有泰文＋拼音。
+7. 口語資源：重複列會自動略過、搜尋可用。
 
 ### Step 6：收尾
 
@@ -278,6 +293,9 @@
 | `js/self-intro.js` | 自我介紹產生器 | 不要放通用資料 |
 | `js/a11y.js` | 自動補泰文 `lang="th"` | 不要改內容文字 |
 | `js/course-data.js` | 課程核心詞／句型／fallback | 不要操作主程式 DOM |
+| `js/colloquial.js` | 口語資源 Markdown 解析、搜尋、朗讀、重複標記 | 不要把資源複製進主資料層 |
+| `course.html`（附錄 B） | 口語實戰資源 | 不要把整份 Markdown 手動複製進 HTML |
+| `THAI-COLLOQUIAL-RESOURCE.md` | 口語資源單一來源 | 不要把重複列硬塞進主資料 |
 | `js/pwa-register.js` | Service Worker 註冊 | 不要在 `file://` 註冊 |
 | `js/file-protocol-guard.js` | `file://` 提示 | 不要依賴 ES Module |
 | `index.html` | DOM 骨架、Tailwind class、入口 | 不要放大量 inline script／資料 |
@@ -289,6 +307,8 @@
 | `sw.js` | Service Worker、預快取 | 改預快取檔案要升 `CACHE_NAME` |
 | `tools/*.ps1` | 驗證、伺服器、build | 不要略過失敗項目 |
 | `tools/*.html` | 驗證頁 | 不要依賴人工操作 |
+| `tools/colloquial-check.html` | 口語資源搜尋／隱藏重複／TTS 檢查 | 不要當成資料驗證 |
+| `tools/colloquial-audit.html` | 口語資源重複與分類統計診斷 | 不要當成正式驗證 |
 | `tools/baselines/` | 視覺基準 | 不要手動編輯 PNG |
 | `README.md`／`AGENTS.md`／`ACCESSIBILITY.md` | 文件 | 不要與程式行為脫節 |
 
@@ -311,10 +331,10 @@ powershell -ExecutionPolicy Bypass -File "tools\run-all.ps1"
 ```text
 PASS
 Thai Workshop data validation passed.
-PWA PASS precache=34
+PWA PASS precache=36
 Visual regression passed.
 PASS
-E2E smoke test passed: index + course + UI + CSS + accessibility + PWA + visual.
+E2E smoke test passed: index + course + colloquial + UI + CSS + accessibility + PWA + visual.
 ```
 
 ### 6.2 資料驗證
@@ -332,7 +352,7 @@ duplicateIds=0
 badCards=0 badSentences=0 badDialogues=0 badSlang=0
 missingDictionaryCount=0
 slangSeverities=俚語 / 粗口
-categoryGroups=7 unknownGroupCats=0 ungroupedCats=0
+categoryGroups=8 unknownGroupCats=0 ungroupedCats=0
 courseCoreWords=60 missingCourseWords=0
 ```
 
@@ -344,11 +364,11 @@ courseCoreWords=60 missingCourseWords=0
 powershell -ExecutionPolicy Bypass -File "tools\validate-pwa.ps1"
 ```
 
-預期 `PWA PASS precache=34`。這會檢查：
+預期 `PWA PASS precache=36`。這會檢查：
 
 - manifest JSON、icons、start_url、display。
-- `sw.js` 的 `PRECACHE` 是否包含所有 `js/*.js`、`thai-*.js`、`app.js`。
-- index／course 是否有 manifest 與 `pwa-register.js`。
+- `sw.js` 的 `PRECACHE` 是否包含所有 `js/*.js`、`thai-*.js`、`app.js` 與 `THAI-COLLOQUIAL-RESOURCE.md`。
+- index／course／colloquial 是否有 manifest 與 `pwa-register.js`。
 
 ### 6.4 E2E
 
@@ -356,7 +376,7 @@ powershell -ExecutionPolicy Bypass -File "tools\validate-pwa.ps1"
 powershell -ExecutionPolicy Bypass -File "tools\run-e2e.ps1"
 ```
 
-檢查 index／course、五分頁互動、CSS、無障礙、PWA 靜態驗證、視覺回歸。
+檢查 index／course（含口語實戰附錄）、五分頁互動、附錄搜尋與隱藏重複、CSS、無障礙、PWA 靜態驗證、4 張視覺回歸。
 
 ### 6.5 視覺回歸
 
@@ -379,6 +399,8 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 | `tools/css-check.html` | 編譯 CSS 是否套用 |
 | `tools/a11y-check.html` | 自動無障礙（`a11yErrors=0`） |
 | `tools/pwa-check.html` | PWA runtime 快取（需真實瀏覽器） |
+| `tools/colloquial-check.html` | 口語資源搜尋／隱藏重複／TTS |
+| `tools/colloquial-audit.html` | 口語資源重複與分類統計診斷 |
 | `tools/course-sharing-check.html` | 課程詞彙共用覆蓋診斷（非正式驗證） |
 
 ---
@@ -398,6 +420,10 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 | 改預快取檔案沒升 `CACHE_NAME` | PWA 離線拿到舊檔 | 升 `sw.js` 的 `CACHE_NAME` |
 | 新增 JS 模組沒加進 `PRECACHE` | 離線缺模組 | 加到 `sw.js`，跑 `validate-pwa.ps1` |
 | 用 `--dump-dom` 測 Service Worker | 頁面停在 `running…` | runtime PWA 用真實瀏覽器開 `tools/pwa-check.html` |
+| 把口語資源整份複製進 `thai-vocab.js`／`thai-sentences.js` | 大量重複、id／詞典負擔 | 保持 `THAI-COLLOQUIAL-RESOURCE.md` 為來源，用 `course.html` 附錄 B 顯示 |
+| 口語頁的 `.md` 沒加進 `PRECACHE` | 離線頁面沒有內容 | 加入 `sw.js`，跑 `validate-pwa.ps1` |
+| 口語 Markdown 表格欄位數不一致 | 表格錯位或內容被截斷 | 沿用同章節欄位數；改完看頁面與 `colloquial-check` |
+| 口語 `fetch` 非同步導致 dump 空白 | E2E 看不到內容 | 已用 module top-level await；改動後跑 `run-e2e.ps1` |
 | 直接開 `file://` | ES Modules 被 CORS 阻擋 | 用 `start.bat` 或 HTTP 伺服器 |
 | 用 `?v=390` 截圖判斷手機 | Chrome 最小寬度鉗制，誤判 | 用 600px＋DevTools 手機模擬 |
 | 手動編輯 `assets/tailwind.css` | 下次 build 被覆蓋 | 改 class 後重編 |
@@ -457,6 +483,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 4. PWA：manifest、Service Worker、註冊、圖示；`validate-pwa.ps1` 靜態驗證。
 5. `ACCESSIBILITY.md`：人工 WCAG／NVDA／VoiceOver 清單。
 6. Git 初始化並同步 GitHub（`KanNinChun/Thai-Learning`）；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。
+7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 4 個口語分類／43 張詞卡。
 
 ### 仍屬限制
 
@@ -478,10 +505,10 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - tools/run-validation.ps1：PASS / missing 0 / missingCourseWords 0
 - tools/validate-pwa.ps1：PWA PASS precache=...
 - tools/run-e2e.ps1：PASS（UI、CSS、a11y、PWA、視覺）
-- 頁尾：654 卡 / 179 句 / 25 對話 / 45 俚語
+- 頁尾：697 卡 / 179 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=17；course ?v=12；assets/tailwind.css?v=1；CACHE_NAME=thai-workshop-v1
+- index app.js?v=18；course ?v=14；assets/tailwind.css?v=2；CACHE_NAME=thai-workshop-v3
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

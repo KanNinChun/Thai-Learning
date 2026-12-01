@@ -1,5 +1,6 @@
 # Local editor/agent state
 .kilo/
+.vscode/
 
 # OS junk
 Thumbs.db
