@@ -864,6 +864,20 @@ courseCoreWords=60 missingCourseWords=0
 
 > 本機伺服器會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取。ES Module 子檔沒有逐一加 `?v=`。
 
+### 12.3 GitHub Release 自動化
+
+- 工作流程：`.github/workflows/release.yml`。
+- 觸發：推送 `v*` 或 `V*` 標籤（例如 `git push origin v5`）。
+- 動作：自動建立 GitHub Release、產生 release notes，並附上整包 `thai-workshop-<tag>.zip`（排除 `.git`、`.github` 與其他 zip）。
+- 手動發佈流程：
+
+  ```powershell
+  git tag v5
+  git push origin v5
+  ```
+
+- 遠端已有舊標籤 `V1`–`v4`；新版本請延續編號（`v5`、`v6`…）。
+
 ---
 
 ## 13. localStorage 狀態
