@@ -39,7 +39,7 @@
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
       <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">← 回主程式</a>
-      <a href="course.html?v=15" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
+      <a href="course.html?v=16" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
       <div class="min-w-0">
         <h1 class="text-base sm:text-lg font-bold">更新記錄</h1>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">新增、改寫與移除內容一覽 · 2026-12-02</p>
@@ -65,13 +65,13 @@
         </div>
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
           <p class="text-[11px] text-slate-500 dark:text-slate-400">主分類</p>
-          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">43</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">39</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">含「全部」；v6 前 36</p>
         </div>
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
           <p class="text-[11px] text-slate-500 dark:text-slate-400">口語實戰詞卡</p>
           <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">198</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">7 個分類</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">3 個分類</p>
         </div>
       </div>
     </section>
@@ -145,8 +145,21 @@
         <li class="update-path"><b>新增 14 個詞語</b> 在 <code>口語實戰</code> → <code>口語生活與地區</code> <span class="update-count">(14)</span></li>
         <li class="update-path"><b>新增 13 個詞語</b> 在 <code>口語實戰</code> → <code>口語社交與流行</code> <span class="update-count">(13)</span></li>
         <li class="update-path"><b>新增 4 個詞語</b> 在 <code>口語實戰</code> → <code>口語健康與緊急</code> <span class="update-count">(4)</span></li>
-        <li>新增課程附錄 B「口語實戰資源」：來源 308 列，顯示 230 列，自動略過 78 筆重複；英文欄轉中文、保留羅馬拼音。</li>
+        <li>新增課程附錄 B「口語實戰資源」：來源 308 列；經清理後顯示 214 列、自動略過 94 筆重複；英文欄轉中文、保留羅馬拼音。</li>
         <li>詞典補充 <b>64</b> 個詞段。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-cleanup">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-900">清理</span>
+        <h2 id="update-cleanup" class="text-lg sm:text-xl font-bold">分類與課程去重</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>把 7 個口語分類合併為 3 個：<code>口語語氣與稱呼</code>、<code>口語生活與社交</code>、<code>口語高頻與流行</code>。</li>
+        <li>移除 UNIT 12 重複的 30 句型表；句型仍保留在 UNIT 2–11。</li>
+        <li>課程附錄再依課程單元內容去重：顯示列 230 → 214，略過重複 78 → 94 筆。</li>
+        <li>主分類總數 43 → 39，減少分類列負擔。</li>
       </ul>
     </section>
 
@@ -169,7 +182,7 @@
     <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
       <a href="index.html" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">主程式</a>
       <span class="mx-2">·</span>
-      <a href="course.html?v=15" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
+      <a href="course.html?v=16" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
       <span class="mx-2">·</span>
       <a href="README.md" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">README</a>
     </div>

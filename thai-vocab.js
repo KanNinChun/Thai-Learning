@@ -7782,6 +7782,27 @@ const MASSAGE_VOCAB = [
     ดูหนัง: "情緒社交",
     ฟังเพลง: "情緒社交",
   });
+
+  // 清理：把 7 個口語分類合併成 3 個，減少分類列負擔。
+  // 口語卡會重新編號；非口語卡 id 不變。
+  const ORAL_CATEGORY_MERGE = {
+    "口語生活與地區": "口語生活與社交",
+    "口語健康與緊急": "口語生活與社交",
+    "口語社交與流行": "口語生活與社交",
+    "口語工作與服務": "口語生活與社交",
+    "口語高頻補充": "口語高頻與流行",
+    "口語進階補充": "口語高頻與流行",
+  };
+
+  for (const [oldCategory, newCategory] of Object.entries(ORAL_CATEGORY_MERGE)) {
+    const cards = BASE_VOCAB_BY_CATEGORY[oldCategory] || [];
+    if (cards.length) {
+      BASE_VOCAB_BY_CATEGORY[newCategory] = (
+        BASE_VOCAB_BY_CATEGORY[newCategory] || []
+      ).concat(cards);
+    }
+    delete BASE_VOCAB_BY_CATEGORY[oldCategory];
+  }
 export {
   MASSAGE_VOCAB,
   BODY_PARTS_VOCAB,

@@ -1,6 +1,6 @@
 # AGENTS.md — AI Agent／維護者工作手冊
 
-> 最後更新：2026-12-01  
+> 最後更新：2026-12-02  
 > **先讀 `README.md`** 了解功能與使用方式；本文件是「改哪裡、怎麼改、如何驗證、哪裡會壞」的 agent 規則。  
 > 若文件與程式碼衝突，以目前程式碼與驗證輸出為準。
 
@@ -17,23 +17,67 @@
 - 這是 git repo；remote 為 `https://github.com/KanNinChun/Thai-Learning.git`，主分支 `main` 追蹤 `origin/main`。
 - 若終端機找不到 `git`，代表 VS Code 在 Git 加入 PATH 前就啟動；重啟 VS Code，或暫用完整路徑 `C:\Program Files\Git\cmd\git.exe`。
 
-### 目前版本（2026-12-01）
+### 目前版本（2026-12-02）
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=19` |
-| 課程頁（含口語實戰附錄） | `course.html?v=15` |
+| 主程式入口 | `app.js?v=20` |
+| 課程頁（含口語實戰附錄） | `course.html?v=16` |
 | Tailwind CSS | `assets/tailwind.css?v=3` |
-| Service Worker 快取 | `thai-workshop-v5` |
+| Service Worker 快取 | `thai-workshop-v6` |
 | PWA 預快取 | 37 個檔案 |
 
 ### 目前規模
 
-- 852 張單字卡、43 個主分類（含全部）、8 個分類群組。
+- 852 張單字卡、39 個主分類（含全部）、8 個分類群組。
 - 1,501 個詞典詞段、待補詞段 0。
 - 179 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、1 首歌詞（49 行）。
-- 課程 12 單元、60 核心詞、30 救命句型、300+ TTS（目前 313）。
-- 口語資源 23 個分類、230 筆表格列；已自動略過 78 筆重複。
+- 課程 12 單元、60 核心詞、300+ TTS；30 救命句型分散在 UNIT 2–11，不再重複列表。
+- 口語資源 23 個分類、214 筆表格列；已自動略過 94 筆重複。
+
+---
+
+## 0.1 使用者的簡單指令 → 預期做法（重要）
+
+使用者通常只會給很短的指令，但期待 agent 自動補齊「內容品質、分類、去重、驗證、更新記錄、版本與 Git 流程」。不要只做字面上的最小改動。
+
+### 常見指令對照
+
+| 使用者說 | 真正要做的事 |
+| :--- | :--- |
+| 「新增單字／詞語」 | 新增一批實用單字卡；例句要自然、口語、禮貌；補 `rom/cn`；放進合適的分類／細分；補詞典；更新統計與 `updates.html` |
+| 「繼續增加」 | 再做一批（通常 50 張以上），品質一致，不要用低品質內容湊數；先檢查不重複 |
+| 「口語化」 | 把例句改成像泰國人日常會說的話；保留禮貌語尾（`ครับ/ค่ะ/นะ`），避免課本式直譯、過長或過度正式 |
+| 「越多越好」 | 做有意義的大批量（例如 50 張），不是重複或空洞的句子；每張都要有真實使用情境 |
+| 「不要重複」 | 先比對 `BASE_VOCAB_BY_CATEGORY` 的 `th`、`THAI_DICTIONARY`、課程內容；重複的卡／列要移除或自動略過 |
+| 「分類太多」 | 合併過細的分類；口語類建議最多 3–4 個大分類，用細分／子分類保留差異 |
+| 「清理」 | 合併分類、移除重複內容、刪除不再使用的程式／資料；說明 id 或收藏可能受影響 |
+| 「課程有些內容一樣」 | 比對課程單元與附錄 B；重複的表格列／句型表移除或自動略過，保留課程專用教學文案 |
+| 「修正第 X 句」 | 同時檢查 Thai、羅馬拼音、中文與來源；再掃描同類表格，修正所有相同錯誤 |
+| 「更新 .md」 | 同步 `README.md`、`AGENTS.md`；必要時 `ACCESSIBILITY.md`、`THAI-COLLOQUIAL-RESOURCE.md`；更新統計、日期與版本 |
+| 「合併／推送」 | 先跑完整驗證，合併到 `main` 並推送；不要未驗證就推 main |
+| 「v6／release」 | 建立並推送 `vN` 標籤，確認 GitHub Release 與 zip 附件完成 |
+| 「建立分支」 | 內容／清理工作先開新分支，完成後 commit + push；除非明確要求，不要直接合併 main |
+
+### 使用者重視的品質標準
+
+1. **自然口語**：以泰國人日常真的會說的句子為主，不要逐字直譯或課本例句。
+2. **禮貌但不死板**：依情境使用 `ครับ/ค่ะ/นะ/คะ`；不要每句都過度正式，也不要對長輩用太隨便的語氣。
+3. **分類清楚但不要爆炸**：優先沿用既有分類；口語分類不要太細，必要時用細分／子分類。
+4. **不重複**：新增前先查重；主程式、課程、附錄之間的重複要主動處理。
+5. **可驗證**：所有新泰文都要進詞典；`missingDictionaryCount=0`、`missingCourseWords=0`。
+6. **透明更新記錄**：內容變更要更新 `updates.html`，寫清楚「新增多少、在哪個分類、改了什麼、刪了什麼」。
+7. **版本與文件同步**：更新 `README.md`、`AGENTS.md` 統計與版本；必要時升 `app.js?v=`、課程 `?v=`、CSS `?v=`、`CACHE_NAME`。
+8. **Git 紀律**：內容變更用分支；推送前跑 `tools/run-all.ps1`；回報 commit、分支、PR 連結。
+
+### 過去協作經驗（避免重犯）
+
+- 口語資源不要另開獨立頁；應整合在 `course.html` 附錄 B，並依課程內容去重。
+- 不要把整份口語 Markdown 複製進 `thai-vocab.js`；單詞才補詞典，完整句子留在附錄。
+- 分類合併會讓口語卡 `vocab-N` 重新編號；要事先說明收藏可能重置。
+- UNIT 12 不要重複列 30 句型；句型留在 UNIT 2–11，UNIT 12 保留核心詞與測驗。
+- 新內容完成後，使用者會期待 `updates.html`、`README.md`、`AGENTS.md` 一起更新，而不是只改資料。
+- 使用者會用簡單一句話要求「繼續增加」；預期 agent 自動做完新增、分類、例句、詞典、驗證、更新記錄與推送分支。
 
 ---
 
@@ -48,6 +92,7 @@
    - 課程：`course.html`、`js/course-data.js`
    - 口語資源：`course.html`（附錄 B）、`js/colloquial.js`、`THAI-COLLOQUIAL-RESOURCE.md`
    - PWA：`manifest.webmanifest`、`sw.js`、`js/pwa-register.js`
+   - 更新記錄：`updates.html`
    - 樣式：`index.html`、`course.html`、`tailwind.config.js`、`assets/tailwind.input.css`
 
 ---
@@ -93,10 +138,10 @@
 
 ### 2.5 版本、快取與 PWA
 
-- 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 19）。
-- 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 15）。
+- 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 20）。
+- 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 16）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v5`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v6`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -178,7 +223,7 @@
 | 新增歌詞 | `thai-lyrics.js` | 每行 `th/rom/cn`、詞典 |
 | 新增詞典詞 | `thai-dictionary.js` | `missingDictionaryCount=0` |
 | 新單字進課程核心詞 | 卡片加 `courseCore: true` | `js/course-data.js`、`missingCourseWords=0` |
-| 改課程核心詞／句型 | `js/course-data.js` | `course.html`、課程版本、視覺基準 |
+| 改課程核心詞／拼音解析 | `js/course-data.js` | `course.html`、課程版本、視覺基準 |
 | 改主程式 UI | `index.html`、`js/render-*.js`、`js/filters.js` | Tailwind 重編、a11y、視覺基準 |
 | 改搜尋／篩選 | `js/filters.js`、`js/events.js` | `ui-check`、空狀態、手機寬度 |
 | 改 TTS | `js/audio.js` | 手動聽、按鈕名稱、離線限制 |
@@ -292,7 +337,7 @@
 | `js/events.js` | 事件綁定 | 不要在事件中硬編大量 HTML |
 | `js/self-intro.js` | 自我介紹產生器 | 不要放通用資料 |
 | `js/a11y.js` | 自動補泰文 `lang="th"` | 不要改內容文字 |
-| `js/course-data.js` | 課程核心詞／句型／fallback | 不要操作主程式 DOM |
+| `js/course-data.js` | 課程核心詞、拼音解析與 fallback | 不要操作主程式 DOM |
 | `js/colloquial.js` | 口語資源 Markdown 解析、搜尋、朗讀、重複標記 | 不要把資源複製進主資料層 |
 | `course.html`（附錄 B） | 口語實戰資源 | 不要把整份 Markdown 手動複製進 HTML |
 | `THAI-COLLOQUIAL-RESOURCE.md` | 口語資源單一來源 | 不要把重複列硬塞進主資料 |
@@ -438,7 +483,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 | 宣稱無障礙已完整通過 | 只跑了自動檢查 | 自動檢查 + `ACCESSIBILITY.md` 人工清單分開說明 |
 | 承諾離線 TTS | 裝置沒有泰語 voice 時做不到 | 說明需裝置語音或連線備援 |
 | 動態拼接 Tailwind class | Tailwind 掃不到，樣式消失 | 用完整 class 字串或 safelist |
-| 把課程教學文案硬說成共用資料 | 文件與事實不符 | 核心詞／句型共用；其餘文案仍課程專用 |
+| 把課程教學文案硬說成共用資料 | 文件與事實不符 | 核心詞與拼音共用；其餘文案仍課程專用 |
 | 在 `index.html` 手動加七個資料 script | 與 ESM import graph 衝突 | 只載入 `app.js`；資料由 `thai-data.js` import |
 
 ---
@@ -473,7 +518,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 
 1. 七個資料模組改 ES Modules，`thai-data.js` 組裝。
 2. `app.js` 拆成 `js/` 的 derived／dom／audio／dictionary／filters／controls／render-*／tabs／events／self-intro。
-3. 課程核心詞／句型由 `js/course-data.js` 解析共用資料；`courseCore: true` 可自動進課程。
+3. 課程核心詞由 `js/course-data.js` 解析共用資料；`courseCore: true` 可自動進課程。
 4. Tailwind 改編譯版 CSS，移除 CDN。
 
 ### 已完成（2026-12-01）：無障礙、視覺、啟動器、PWA
@@ -484,7 +529,8 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 4. PWA：manifest、Service Worker、註冊、圖示；`validate-pwa.ps1` 靜態驗證。
 5. `ACCESSIBILITY.md`：人工 WCAG／NVDA／VoiceOver 清單。
 6. Git 初始化並同步 GitHub（`KanNinChun/Thai-Learning`）；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。
-7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 7 個口語分類／198 張詞卡；155 張新卡附自然口語例句，另改寫 15 個偏書面例句。
+7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 3 個口語分類／198 張詞卡；155 張新卡附自然口語例句，另改寫 15 個偏書面例句。
+8. 清理：7 個口語分類合併為 3 個；UNIT 12 重複的 30 句型表移除；附錄再依課程內容去重（230 → 214 列）。
 
 ### 仍屬限制
 
@@ -509,7 +555,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - 頁尾：852 卡 / 179 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=19；course ?v=15；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v5
+- index app.js?v=20；course ?v=16；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v6
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

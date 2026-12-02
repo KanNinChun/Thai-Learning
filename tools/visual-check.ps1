@@ -95,8 +95,8 @@ function Get-Screenshot([string]$Name, [string]$Url, [int]$Width, [int]$Height) 
 $scenarios = @(
   @{ Name = "index-desktop"; Url = "$BaseUrl/index.html"; Width = 1280; Height = 900 },
   @{ Name = "index-mobile"; Url = "$BaseUrl/index.html"; Width = 600; Height = 1000 },
-  @{ Name = "course-desktop"; Url = "$BaseUrl/course.html?v=15"; Width = 1280; Height = 900 },
-  @{ Name = "course-mobile"; Url = "$BaseUrl/course.html?v=15"; Width = 600; Height = 1000 }
+  @{ Name = "course-desktop"; Url = "$BaseUrl/course.html?v=16"; Width = 1280; Height = 900 },
+  @{ Name = "course-mobile"; Url = "$BaseUrl/course.html?v=16"; Width = 600; Height = 1000 }
 )
 
 $failures = @()

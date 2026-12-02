@@ -184,6 +184,14 @@ function addExisting(th, type) {
   existing.get(key).add(type);
 }
 
+function addCourseExisting() {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll("main .thai").forEach((el) => {
+    if (el.closest("#colloquial-resource")) return;
+    addExisting(el.textContent, "課程");
+  });
+}
+
 for (const cards of Object.values(BASE_VOCAB_BY_CATEGORY)) {
   for (const card of cards) addExisting(card.th, "單字卡");
 }
@@ -659,6 +667,7 @@ export async function mountColloquialResource({
     throw new Error("mountColloquialResource missing required elements");
   }
 
+  addCourseExisting();
   statusEl.textContent = "載入口語實戰資源中…";
   const response = await fetch("./THAI-COLLOQUIAL-RESOURCE.md", {
     cache: "no-cache",
@@ -675,7 +684,7 @@ export async function mountColloquialResource({
   const tables = [...contentEl.querySelectorAll("[data-colloquial-table]")];
   const sectionEls = [...contentEl.querySelectorAll("[data-colloquial-section]")];
 
-  statusEl.innerHTML = `共 ${sections.length} 個分類、${rows.length} 筆表格資料；已自動略過 <strong>${stats.skipped}</strong> 筆重複或已在主程式收錄的內容。`;
+  statusEl.innerHTML = `共 ${sections.length} 個分類、${rows.length} 筆表格資料；已自動略過 <strong>${stats.skipped}</strong> 筆重複或已在主程式／課程收錄的內容。`;
   bindFilters(rows, tables, sectionEls, searchEl, countEl);
   if (tocEl) bindToc(tocEl, contentEl);
   if (bindTtsHandler) bindTts();

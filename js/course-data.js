@@ -123,50 +123,6 @@ export const COURSE_CORE_WORDS = [...CORE_WORD_TH, ...optInCoreWords]
   })
   .map(resolveCoreWord);
 
-const PHRASE_DEFINITIONS = [
-  ["ขอ...หน่อย", "請給我…", "khǎw ... nòi"],
-  ["ช่วย...หน่อย", "請幫忙…", "chûai ... nòi"],
-  ["...ได้ไหม", "可以…嗎", "... dâi mǎi"],
-  ["ไม่ใส่...", "不要加…", "mâi sài ..."],
-  ["ไม่ต้อง...", "不用…", "mâi tâwng ..."],
-  ["ขอโทษที่...", "抱歉…", "khǎw-thôot thîi ..."],
-  ["ไป...ยังไง", "去…怎麼走", "pai ... yang-ngai"],
-  ["อยู่ที่ไหน", "在哪裡", "yùu thîi-nǎi"],
-  ["เท่าไหร่", "多少錢", "thâo-rài"],
-  ["ลดได้ไหม", "可以便宜嗎", "lót dâi mǎi"],
-  ["จ่ายบัตรได้ไหม", "可以刷卡嗎", "jàai bàt dâi mǎi"],
-  ["ขอใบเสร็จ", "要收據", "khǎw bai-sèt"],
-  ["เช็กบิล", "買單", "chék bin"],
-  ["ห่อกลับบ้าน", "打包", "hàw glàp bâan"],
-  ["ไม่เผ็ด / เผ็ดน้อย", "不辣／小辣", "mâi phèt / phèt náwy"],
-  ["แพ้อาหารทะเล", "海鮮過敏", "phɛ́ɛ aa-hǎan thá-lee"],
-  ["ขอน้ำเปล่า", "要白開水", "khǎw náam plàao"],
-  ["ขอเมนู", "要菜單", "khǎw mee-nuu"],
-  ["เปิดมิเตอร์", "請跳表", "bpòet mí-dtôo"],
-  ["จอดตรงนี้", "停這裡", "jàawt trong níi"],
-  ["ลงป้ายหน้า", "下一站下", "long bpâai nâa"],
-  ["ใช้เวลากี่นาที", "要幾分鐘", "chái wee-laa gì naa-thii"],
-  ["ใกล้ไหม", "近嗎", "glâi mǎi"],
-  ["ขอเช็กอิน", "我要入住", "khǎw chék-in"],
-  ["มีห้องว่างไหม", "有空房嗎", "mii hâwng wâang mǎi"],
-  ["...หาย", "…不見了", "... hǎai"],
-  ["ช่วยด้วย", "幫幫忙", "chûai dûai"],
-  ["พูดช้าๆ หน่อย", "說慢一點", "phûut cháa-cháa nòi"],
-  ["พูดอีกครั้ง", "再說一次", "phûut ìik khráng"],
-  ["ไม่เข้าใจ", "不懂", "mâi khâo-jai"],
-];
-
-export const COURSE_PHRASES = PHRASE_DEFINITIONS.map(([th, cn, rom]) => {
-  const sentence = sentenceByTh.get(th);
-  const dict = THAI_DICTIONARY[th];
-  if (sentence && sentence.rom && sentence.cn) {
-    return { th, cn: sentence.cn, rom: sentence.rom };
-  }
-  if (dict && dict.rom && dict.cn && dict.cn !== "待補詞義") {
-    return { th, cn, rom: dict.rom };
-  }
-  return { th, cn, rom };
-});
 
 export const MISSING_COURSE_WORDS = COURSE_CORE_WORDS.filter(
   (word) => !word.rom || word.cn === "待補詞義",
@@ -184,25 +140,6 @@ export function renderCourseCoreWords(container) {
   ).join("");
 }
 
-export function renderCoursePhrases(table) {
-  if (!table) return;
-  const tbody = table.tBodies[0];
-  if (!tbody) return;
-  tbody.innerHTML = COURSE_PHRASES.map(
-    (phrase) => `
-      <tr>
-        <td class="thai">${phrase.th}</td>
-        <td class="cn-text">${phrase.cn}</td>
-        <td class="text-xs font-mono text-teal-600/90 dark:text-teal-300/90">${phrase.rom}</td>
-      </tr>`,
-  ).join("");
-  if (!table.tHead) {
-    const thead = document.createElement("thead");
-    thead.innerHTML =
-      '<tr><th scope="col">泰文</th><th scope="col">中文</th><th scope="col">羅馬拼音</th></tr>';
-    table.prepend(thead);
-  }
-}
 
 // Course-only text that has no exact shared dictionary/sentence match.
 // Shared data is preferred by resolveCourseRom() before this fallback.
