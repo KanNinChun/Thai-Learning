@@ -31,6 +31,8 @@
     .update-entry { scroll-margin-top: 96px; }
     .update-path { word-break: break-word; }
     .update-count { white-space: nowrap; }
+    .updates-filter-pill.is-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    html.dark .updates-filter-pill.is-active { background: #f1f5f9; color: #0f172a; border-color: #f1f5f9; }
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
@@ -74,6 +76,28 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400">3 個分類</p>
         </div>
       </div>
+    </section>
+
+    <section class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3" aria-label="更新記錄篩選">
+      <div id="updatesFilterBar" class="flex flex-wrap items-center gap-2" role="group" aria-label="依變更類型篩選">
+        <button type="button" data-update-filter="all" aria-pressed="true" class="updates-filter-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold border bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400 transition cursor-pointer">全部 <span data-filter-count class="tabular-nums"></span></button>
+        <button type="button" data-update-filter="added" aria-pressed="false" class="updates-filter-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold border bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400 transition cursor-pointer">新增 <span data-filter-count class="tabular-nums"></span></button>
+        <button type="button" data-update-filter="changed" aria-pressed="false" class="updates-filter-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold border bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400 transition cursor-pointer">修改 <span data-filter-count class="tabular-nums"></span></button>
+        <button type="button" data-update-filter="removed" aria-pressed="false" class="updates-filter-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] font-semibold border bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400 transition cursor-pointer">移除 <span data-filter-count class="tabular-nums"></span></button>
+      </div>
+      <p id="updatesFilterSummary" class="text-xs text-slate-500 dark:text-slate-400"></p>
+    </section>
+
+    <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-vocab-filters">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-900">改進</span>
+        <h2 id="update-vocab-filters" class="text-lg sm:text-xl font-bold">2026-12-02・單字卡篩選與收藏體驗</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>單字卡分類群組把「全部」移到第一個，方便一次瀏覽全部單字。</li>
+        <li>「只看收藏」改為不受目前分類限制，會顯示所有分類的收藏單字。</li>
+        <li>本頁新增依「新增／修改／移除」篩選，預設依日期由新到舊排列。</li>
+      </ul>
     </section>
 
     <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-tts-rate">
@@ -199,7 +223,7 @@
       </ul>
     </section>
 
-    <p class="text-xs text-slate-500 dark:text-slate-400">此頁只列主要內容變更；完整資料請以 <a class="text-teal-600 dark:text-teal-400 font-semibold hover:underline" href="tools/validate.html">tools/validate.html</a> 的驗證結果為準。</p>
+    <p id="updatesFootnote" class="text-xs text-slate-500 dark:text-slate-400">此頁只列主要內容變更；完整資料請以 <a class="text-teal-600 dark:text-teal-400 font-semibold hover:underline" href="tools/validate.html">tools/validate.html</a> 的驗證結果為準。</p>
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-8">
@@ -217,6 +241,73 @@
       const isDark = document.documentElement.classList.toggle("dark");
       try { localStorage.setItem("thai_workshop_theme_v1", isDark ? "dark" : "light"); } catch (e) {}
     });
+  </script>
+
+  <script>
+    (function () {
+      const entries = Array.from(document.querySelectorAll("[data-update-entry]"));
+      const container = document.getElementById("updatesMain");
+      const footnote = document.getElementById("updatesFootnote");
+      const dateById = {
+        "update-vocab-filters": "2026-12-02",
+        "update-tts-rate": "2026-12-02",
+        "update-colloquial-refactor": "2026-12-02",
+        "update-2026-12-02-c": "2026-12-02",
+        "update-2026-12-02-b": "2026-12-02",
+        "update-2026-12-02-a": "2026-12-02",
+        "update-examples": "2026-12-02",
+        "update-v6": "2026-12-01",
+        "update-cleanup": "2026-12-01",
+        "update-removed": "2026-12-01"
+      };
+      entries.forEach((el) => {
+        el.dataset.updateDate = dateById[el.getAttribute("aria-labelledby")] || "";
+      });
+      const sorted = entries.slice().sort((a, b) =>
+        String(b.dataset.updateDate || "").localeCompare(String(a.dataset.updateDate || "")),
+      );
+      if (footnote && container) {
+        sorted.forEach((el) => container.insertBefore(el, footnote));
+      }
+
+      const bar = document.getElementById("updatesFilterBar");
+      const summary = document.getElementById("updatesFilterSummary");
+      if (!bar) return;
+      const pills = Array.from(bar.querySelectorAll("[data-update-filter]"));
+      const typeOf = (el) => el.dataset.updateType || "changed";
+      let active = "all";
+
+      function apply() {
+        let shown = 0;
+        entries.forEach((el) => {
+          const visible = active === "all" || typeOf(el) === active;
+          el.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        pills.forEach((pill) => {
+          const on = pill.dataset.updateFilter === active;
+          pill.classList.toggle("is-active", on);
+          pill.setAttribute("aria-pressed", on ? "true" : "false");
+          const countEl = pill.querySelector("[data-filter-count]");
+          if (countEl) {
+            const type = pill.dataset.updateFilter;
+            const count = type === "all" ? entries.length : entries.filter((el) => typeOf(el) === type).length;
+            countEl.textContent = "(" + count + ")";
+          }
+        });
+        if (summary) {
+          summary.textContent = "顯示 " + shown + " / " + entries.length + " 筆更新（依日期由新到舊）";
+        }
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          active = pill.dataset.updateFilter;
+          apply();
+        });
+      });
+      apply();
+    })();
   </script>
 </body>
 </html>

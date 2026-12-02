@@ -228,6 +228,7 @@ const CHANGELOG_ENTRIES = [
    * app.js 會直接讀取，不需要再同步修改程式碼。
    */
   const CATEGORY_GROUPS = [
+    { name: "全部", categories: null },
     {
       name: "常用",
       categories: [
@@ -278,7 +279,6 @@ const CHANGELOG_ENTRIES = [
       name: "口語實戰",
       categories: ["口語語氣與稱呼", "口語生活與社交", "口語高頻與流行"],
     },
-    { name: "全部", categories: null },
   ];
 
   /**

@@ -546,19 +546,22 @@ import {
       if (state.favoritesOnly && !state.favorites.has(card.id)) {
         return false;
       }
-      if (state.categoryGroup !== "全部") {
-        const groupCats = getGroupCategories(state.categoryGroup);
-        if (!groupCats.includes(card.category)) {
+      // 只看收藏時忽略目前分類／細分，讓其他分類的收藏也能顯示。
+      if (!state.favoritesOnly) {
+        if (state.categoryGroup !== "全部") {
+          const groupCats = getGroupCategories(state.categoryGroup);
+          if (!groupCats.includes(card.category)) {
+            return false;
+          }
+        }
+        if (state.category !== "全部" && card.category !== state.category) {
           return false;
         }
-      }
-      if (state.category !== "全部" && card.category !== state.category) {
-        return false;
-      }
-      if (state.category !== "全部" && state.subCategory !== "全部") {
-        const subCat = getCardSubCategory(card);
-        if (subCat !== state.subCategory) {
-          return false;
+        if (state.category !== "全部" && state.subCategory !== "全部") {
+          const subCat = getCardSubCategory(card);
+          if (subCat !== state.subCategory) {
+            return false;
+          }
         }
       }
       return matchesSearch([
