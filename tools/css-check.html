@@ -4,7 +4,7 @@
 <body>
 <pre id="out">running…</pre>
 <iframe id="app" src="../index.html" style="width:1200px;height:900px"></iframe>
-<iframe id="course" src="../course.html?v=15" style="width:1200px;height:900px"></iframe>
+<iframe id="course" src="../course.html?v=16" style="width:1200px;height:900px"></iframe>
 <script>
   const lines = [];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,11 +30,10 @@
     const courseBg = cw.getComputedStyle(cd.body).backgroundColor;
     assert("course body background", courseBg === "rgb(2, 6, 23)" || courseBg === "rgb(248, 250, 252)", courseBg);
     assert("course core grid", cw.getComputedStyle(cd.getElementById("coreWordGrid")).display === "grid");
-    assert("course table width", cw.getComputedStyle(cd.getElementById("phraseTable")).width !== "auto");
+    assert("course table width", cw.getComputedStyle(cd.getElementById("mistakesTable")).width !== "auto");
     const lesson = cd.querySelector(".lesson-card");
     assert("course lesson rounded", lesson && cw.getComputedStyle(lesson).borderRadius !== "0px", lesson ? cw.getComputedStyle(lesson).borderRadius : "no lesson");
     assert("course core words present", cd.querySelectorAll("#coreWordGrid > div").length === 60, String(cd.querySelectorAll("#coreWordGrid > div").length));
-    assert("course phrases present", cd.querySelectorAll("#phraseTable tbody tr").length === 30, String(cd.querySelectorAll("#phraseTable tbody tr").length));
 
     document.getElementById("out").textContent = lines.join("\n");
   });

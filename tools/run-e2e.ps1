@@ -35,7 +35,7 @@ $failures = @()
 
 $index = Get-Dom "$BaseUrl/index.html"
 $indexChecks = @(
-  @{ Name = "index footer 752 cards"; Pattern = "852 張單字卡" },
+  @{ Name = "index footer 852 cards"; Pattern = "852 張單字卡" },
   @{ Name = "index footer 179 sentences"; Pattern = "179 句" },
   @{ Name = "index footer 25 dialogues"; Pattern = "25 篇" },
   @{ Name = "index footer 45 slang"; Pattern = "45 則" },
@@ -52,7 +52,7 @@ $course = Get-Dom "$BaseUrl/course.html"
 $courseChecks = @(
   @{ Name = "course title"; Pattern = "泰語 0 → 日常交流 新手完整課程" },
   @{ Name = "course quiz"; Pattern = "新手測驗" },
-  @{ Name = "course version v15"; Pattern = "v15（2026-12-01）" }
+  @{ Name = "course version v16"; Pattern = "v16（2026-12-02）" }
 )
 foreach ($check in $courseChecks) {
   if ($course -notmatch [regex]::Escape($check.Pattern)) { $failures += $check.Name }

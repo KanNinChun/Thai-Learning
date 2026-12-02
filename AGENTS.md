@@ -21,19 +21,19 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=19` |
-| 課程頁（含口語實戰附錄） | `course.html?v=15` |
+| 主程式入口 | `app.js?v=20` |
+| 課程頁（含口語實戰附錄） | `course.html?v=16` |
 | Tailwind CSS | `assets/tailwind.css?v=3` |
-| Service Worker 快取 | `thai-workshop-v5` |
+| Service Worker 快取 | `thai-workshop-v6` |
 | PWA 預快取 | 37 個檔案 |
 
 ### 目前規模
 
-- 852 張單字卡、43 個主分類（含全部）、8 個分類群組。
+- 852 張單字卡、39 個主分類（含全部）、8 個分類群組。
 - 1,501 個詞典詞段、待補詞段 0。
 - 179 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、1 首歌詞（49 行）。
-- 課程 12 單元、60 核心詞、30 救命句型、300+ TTS（目前 313）。
-- 口語資源 23 個分類、230 筆表格列；已自動略過 78 筆重複。
+- 課程 12 單元、60 核心詞、300+ TTS；30 救命句型分散在 UNIT 2–11，不再重複列表。
+- 口語資源 23 個分類、214 筆表格列；已自動略過 94 筆重複。
 
 ---
 
@@ -93,10 +93,10 @@
 
 ### 2.5 版本、快取與 PWA
 
-- 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 19）。
-- 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 15）。
+- 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 20）。
+- 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 16）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v5`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v6`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -178,7 +178,7 @@
 | 新增歌詞 | `thai-lyrics.js` | 每行 `th/rom/cn`、詞典 |
 | 新增詞典詞 | `thai-dictionary.js` | `missingDictionaryCount=0` |
 | 新單字進課程核心詞 | 卡片加 `courseCore: true` | `js/course-data.js`、`missingCourseWords=0` |
-| 改課程核心詞／句型 | `js/course-data.js` | `course.html`、課程版本、視覺基準 |
+| 改課程核心詞／拼音解析 | `js/course-data.js` | `course.html`、課程版本、視覺基準 |
 | 改主程式 UI | `index.html`、`js/render-*.js`、`js/filters.js` | Tailwind 重編、a11y、視覺基準 |
 | 改搜尋／篩選 | `js/filters.js`、`js/events.js` | `ui-check`、空狀態、手機寬度 |
 | 改 TTS | `js/audio.js` | 手動聽、按鈕名稱、離線限制 |
@@ -292,7 +292,7 @@
 | `js/events.js` | 事件綁定 | 不要在事件中硬編大量 HTML |
 | `js/self-intro.js` | 自我介紹產生器 | 不要放通用資料 |
 | `js/a11y.js` | 自動補泰文 `lang="th"` | 不要改內容文字 |
-| `js/course-data.js` | 課程核心詞／句型／fallback | 不要操作主程式 DOM |
+| `js/course-data.js` | 課程核心詞、拼音解析與 fallback | 不要操作主程式 DOM |
 | `js/colloquial.js` | 口語資源 Markdown 解析、搜尋、朗讀、重複標記 | 不要把資源複製進主資料層 |
 | `course.html`（附錄 B） | 口語實戰資源 | 不要把整份 Markdown 手動複製進 HTML |
 | `THAI-COLLOQUIAL-RESOURCE.md` | 口語資源單一來源 | 不要把重複列硬塞進主資料 |
@@ -438,7 +438,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 | 宣稱無障礙已完整通過 | 只跑了自動檢查 | 自動檢查 + `ACCESSIBILITY.md` 人工清單分開說明 |
 | 承諾離線 TTS | 裝置沒有泰語 voice 時做不到 | 說明需裝置語音或連線備援 |
 | 動態拼接 Tailwind class | Tailwind 掃不到，樣式消失 | 用完整 class 字串或 safelist |
-| 把課程教學文案硬說成共用資料 | 文件與事實不符 | 核心詞／句型共用；其餘文案仍課程專用 |
+| 把課程教學文案硬說成共用資料 | 文件與事實不符 | 核心詞與拼音共用；其餘文案仍課程專用 |
 | 在 `index.html` 手動加七個資料 script | 與 ESM import graph 衝突 | 只載入 `app.js`；資料由 `thai-data.js` import |
 
 ---
@@ -473,7 +473,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 
 1. 七個資料模組改 ES Modules，`thai-data.js` 組裝。
 2. `app.js` 拆成 `js/` 的 derived／dom／audio／dictionary／filters／controls／render-*／tabs／events／self-intro。
-3. 課程核心詞／句型由 `js/course-data.js` 解析共用資料；`courseCore: true` 可自動進課程。
+3. 課程核心詞由 `js/course-data.js` 解析共用資料；`courseCore: true` 可自動進課程。
 4. Tailwind 改編譯版 CSS，移除 CDN。
 
 ### 已完成（2026-12-01）：無障礙、視覺、啟動器、PWA
@@ -484,7 +484,8 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 4. PWA：manifest、Service Worker、註冊、圖示；`validate-pwa.ps1` 靜態驗證。
 5. `ACCESSIBILITY.md`：人工 WCAG／NVDA／VoiceOver 清單。
 6. Git 初始化並同步 GitHub（`KanNinChun/Thai-Learning`）；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。
-7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 7 個口語分類／198 張詞卡；155 張新卡附自然口語例句，另改寫 15 個偏書面例句。
+7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 3 個口語分類／198 張詞卡；155 張新卡附自然口語例句，另改寫 15 個偏書面例句。
+8. 清理：7 個口語分類合併為 3 個；UNIT 12 重複的 30 句型表移除；附錄再依課程內容去重（230 → 214 列）。
 
 ### 仍屬限制
 
@@ -509,7 +510,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - 頁尾：852 卡 / 179 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=19；course ?v=15；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v5
+- index app.js?v=20；course ?v=16；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v6
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

@@ -82,8 +82,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 頁面 | 網址 |
 | :--- | :--- |
 | 主程式 | `http://127.0.0.1:5500/index.html` |
-| 新手課程 | `http://127.0.0.1:5500/course.html?v=15` |
-| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=15#colloquial-resource` |
+| 新手課程 | `http://127.0.0.1:5500/course.html?v=16` |
+| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=16#colloquial-resource` |
 | 更新記錄 | `http://127.0.0.1:5500/updates.html` |
 | 資料驗證 | `http://127.0.0.1:5500/tools/validate.html` |
 | 無障礙檢查 | `http://127.0.0.1:5500/tools/a11y-check.html` |
@@ -110,7 +110,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=19`、課程連結 `course.html?v=15`、CSS `assets/tailwind.css?v=3`。
+- 確認主程式版本：`index.html` 的 `app.js?v=20`、課程連結 `course.html?v=16`、CSS `assets/tailwind.css?v=3`。
 
 ---
 
@@ -120,7 +120,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 | 內容 | 數量 | 說明 |
 | :--- | ---: | :--- |
-| 單字卡 | 852 張 | 43 個主分類（含「全部」）、零重複 |
+| 單字卡 | 852 張 | 39 個主分類（含「全部」）、零重複 |
 | 詞典詞段 | 1,501 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源補充詞） |
 | 實用句型 | 179 句 | 12 個主題，含情侶細分 |
 | 情景對話 | 25 篇 | 每篇 4–6 輪 |
@@ -130,7 +130,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 課程核心詞 | 60 個 | 由 `js/course-data.js` 產生 |
 | 救命句型 | 30 句 | 由 `js/course-data.js` 產生 |
 | 課程 TTS | 300+（目前 313） | 詞表、句型、測驗與附錄 |
-| 課程口語實戰（附錄 B） | 23 分類 / 230 列 | 由 `THAI-COLLOQUIAL-RESOURCE.md` 讀取；已自動略過 78 筆重複 |
+| 課程口語實戰（附錄 B） | 23 分類 / 214 列 | 由 `THAI-COLLOQUIAL-RESOURCE.md` 讀取；已自動略過 94 筆重複 |
 | PWA 預快取 | 37 個檔案 | 由 `sw.js` 定義 |
 
 ### 3.2 單字分類群組
@@ -143,7 +143,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 出行 | 交通旅遊、問路與乘車 |
 | 人際 | 感情社交、情緒狀態、情侶用語、按摩用語、身體部位 |
 | 工作 | 工作生活、職業、語言 |
-| 口語實戰 | 口語語氣與稱呼、口語生活與地區、口語社交與流行、口語健康與緊急、口語工作與服務、口語高頻補充、口語進階補充 |
+| 口語實戰 | 口語語氣與稱呼、口語生活與社交、口語高頻與流行 |
 | 全部 | 所有分類 |
 
 ### 3.3 句型主題
@@ -172,7 +172,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 #### 單字卡（`#panel-vocab`）
 
 - **三層篩選**：分類群組 → 主分類 → 細分面向。
-- **口語實戰群組**：語氣與稱呼、生活與地區、社交與流行、健康與緊急、工作與服務、高頻補充、進階補充 7 個分類，共 198 張口語詞卡。
+- **口語實戰群組**：語氣與稱呼、生活與社交、高頻與流行 3 個分類，共 198 張口語詞卡；原本 7 個分類已合併。
 - **搜尋**：支援泰文、羅馬拼音、中文與例句；輸入後 90ms debounce。
 - **收藏**：只存在瀏覽器，可只看收藏；卡片 id 為 `vocab-N`。
 - **隱藏中文**：滑鼠移入或觸控按住可暫時顯示中文。
@@ -244,7 +244,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | UNIT 09 | 動詞、時態與句子擴充 |
 | UNIT 10 | 問句、連接詞與長句 |
 | UNIT 11 | 日常聊天、朋友與情侶 |
-| UNIT 12 | 60 核心詞、30 句型與結業測驗 |
+| UNIT 12 | 60 核心詞與結業測驗 |
 
 課程功能：
 
@@ -254,7 +254,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - 10 題新手選擇測驗：題目中文，選項只顯示泰文＋羅馬拼音，可即時批改與重設。
 - 單元進度存於 `localStorage`（`thai_course_progress_v1`）。
 - 附錄：44 輔音、聲調規則、分類詞、新手常見錯誤、12 週計畫。
-- 60 核心詞與 30 救命句型由 `js/course-data.js` 產生；新增單字卡加 `courseCore: true` 會自動納入核心詞。
+- 60 核心詞由 `js/course-data.js` 產生；新增單字卡加 `courseCore: true` 會自動納入核心詞。30 個救命句型已分散在 UNIT 2–11，不再於 UNIT 12 重複列表。
 - 課程內文若與共用詞典／句型完全相符，拼音會優先使用共用資料；課程專用句子的 fallback 集中在 `js/course-data.js`。
 
 ### 4.4 PWA 與離線
@@ -276,7 +276,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 - 內容已整合在 `course.html` 的「口語實戰資源」附錄，不是獨立頁面。
 - `js/colloquial.js` 會讀取 `THAI-COLLOQUIAL-RESOURCE.md`，依 `##` 章節分成 23 個可展開分類，將表格渲染成可搜尋、可朗讀的內容。
-- 加入方式不是把全部內容複製進主資料層，而是保留 Markdown 為單一來源；主程式資料不會因此增加重複卡片或句型。渲染時會自動略過重複列，目前顯示 230 列（20 句速查表、地區對照與敬語變體保留）。
+- 加入方式不是把全部內容複製進主資料層，而是保留 Markdown 為單一來源；主程式資料不會因此增加重複卡片或句型。渲染時會自動略過重複列，目前顯示 214 列（20 句速查表、地區對照與敬語變體保留）。
 - 資源中的單詞已補進 `THAI_DICTIONARY`（1,329 → 1,501），待補詞段仍為 0；完整句子／句型留在附錄，避免重複建立單字卡。
 - `tools/colloquial-audit.html` 會檢查資源分詞；目前只剩 1 個聲調／元音殘段，依詞典規則不加入。
 - 與主程式（單字卡／句型／對話／俚語／歌詞）完全相同的泰文列會自動略過，不重複顯示。
@@ -320,7 +320,7 @@ test/
 │  ├─ events.js                  事件綁定
 │  ├─ self-intro.js              自我介紹產生器
 │  ├─ a11y.js                    自動補泰文 lang
-│  ├─ course-data.js             課程核心詞／句型與課程 fallback
+│  ├─ course-data.js             課程核心詞、拼音解析與 fallback
 │  ├─ colloquial.js              課程附錄 B：口語資源 Markdown 解析、搜尋、朗讀、重複標記
 │  ├─ pwa-register.js            Service Worker 註冊
 │  └─ file-protocol-guard.js     file:// 提示
@@ -377,7 +377,7 @@ test/
 | 渲染 | `js/render-*.js` | 各分頁 HTML 產生 |
 | 分頁 | `js/tabs.js` | `renderCurrentTab`、`applyActiveTab`、`resetAllFilters` |
 | 事件 | `js/events.js` | `bindEvents` |
-| 課程 | `js/course-data.js` | 核心詞／句型解析、課程 fallback、課程渲染 |
+| 課程 | `js/course-data.js` | 核心詞、拼音解析、課程 fallback 與渲染 |
 | 口語 | `course.html`（附錄 B）、`js/colloquial.js` | 讀取 Markdown、分類、搜尋、朗讀、重複標記 |
 | 口語 | `THAI-COLLOQUIAL-RESOURCE.md` | 口語資源原始內容（單一來源） |
 | 更新 | `updates.html` | 新增／改寫／移除內容與目前總數 |
@@ -395,7 +395,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=19">
+  └─ <script type="module" src="app.js?v=20">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -428,12 +428,11 @@ course.html
        │    └─ import thai-sentences.js
        ├─ import js/a11y.js
        ├─ renderCourseCoreWords()
-       ├─ renderCoursePhrases()
        ├─ 課程 TTS／進度／測驗／目錄
        └─ applyThaiLanguageTags()
 ```
 
-- 課程核心詞與句型優先使用共用資料。
+- 課程核心詞與拼音優先使用共用資料。
 - 課程專用句子的拼音 fallback 在 `js/course-data.js` 的 `COURSE_TEXT_FALLBACK`。
 - 課程頁不載入主程式 `js/` 的 render 模組，避免把主程式 UI 邏輯複製進來。
 
@@ -572,12 +571,10 @@ course.html（附錄 B：口語實戰資源）
 | 名稱 | 用途 |
 | :--- | :--- |
 | `COURSE_CORE_WORDS` | 60 個核心詞（含 `courseCore` 自動加入者） |
-| `COURSE_PHRASES` | 30 個救命句型 |
 | `MISSING_COURSE_WORDS` | 缺拼音／中文的核心詞；驗證須為 0 |
 | `COURSE_TEXT_FALLBACK` | 課程專用句子的拼音 fallback |
 | `resolveCourseRom(th)` | 先查詞典／句型，再查 fallback |
 | `renderCourseCoreWords(container)` | 產生核心詞格 |
-| `renderCoursePhrases(table)` | 產生句型表 |
 
 核心詞解析順序：
 
@@ -627,7 +624,7 @@ course.html（附錄 B：口語實戰資源）
 | 新增歌詞 | `thai-lyrics.js` | 每行 `th/rom/cn`、詞典 |
 | 新增詞典詞 | `thai-dictionary.js` | `missingDictionaryCount=0` |
 | 讓新單字進課程核心詞 | 卡片加 `courseCore: true` | `missingCourseWords=0` |
-| 改課程核心詞／句型 | `js/course-data.js` | 課程頁、驗證 |
+| 改課程核心詞／拼音解析 | `js/course-data.js` | 課程頁、驗證 |
 | 改主程式 UI | `index.html`＋`js/render-*.js`／`js/filters.js` | 重新編譯 CSS、視覺基準 |
 | 改 TTS | `js/audio.js` | 手動聽、無障礙名稱 |
 | 改搜尋／篩選 | `js/filters.js`、`js/events.js` | `ui-check` |
@@ -717,7 +714,7 @@ course.html（附錄 B：口語實戰資源）
 ### 8.10 修改 PWA
 
 - 新增／移除預快取檔案：更新 `sw.js` 的 `PRECACHE`。
-- 修改任何預快取檔案後：把 `sw.js` 的 `CACHE_NAME` 升版（例如 `thai-workshop-v5`）。
+- 修改任何預快取檔案後：把 `sw.js` 的 `CACHE_NAME` 升版（例如 `thai-workshop-v6`）。
 - 修改 manifest 或圖示：跑 `tools/validate-pwa.ps1`。
 - 修改註冊邏輯：改 `js/pwa-register.js`，不要在 `file://` 註冊。
 - 更新圖示：改 `tools/build-icons.ps1` 後執行。
@@ -759,10 +756,10 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 
 每次變更完成前：
 
-- [ ] 更新 `index.html` 的 `app.js?v=N`（目前 19）。
-- [ ] 更新課程連結與課程頁版本（目前 15）。
+- [ ] 更新 `index.html` 的 `app.js?v=N`（目前 20）。
+- [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 3）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v5`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v6`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -812,7 +809,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 ### 10.3 更新 PWA
 
 1. 修改任何預快取檔案。
-2. 把 `sw.js` 的 `CACHE_NAME` 升版（例：`thai-workshop-v5`）。
+2. 把 `sw.js` 的 `CACHE_NAME` 升版（例：`thai-workshop-v6`）。
 3. 若有版本查詢字串，升 `app.js?v=N`／`course.html?v=N`／CSS `?v=N`。
 4. 跑：
    ```powershell
@@ -913,10 +910,10 @@ courseCoreWords=60 missingCourseWords=0
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=19` | `index.html` |
-| 課程頁（含口語實戰附錄） | `course.html?v=15` | `index.html` 連結、`course.html` 頁首 |
+| 主程式模組 | `app.js?v=20` | `index.html` |
+| 課程頁（含口語實戰附錄） | `course.html?v=16` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=3` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v5` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v6` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 
@@ -1044,7 +1041,7 @@ courseCoreWords=60 missingCourseWords=0
 - **離線 TTS**：PWA 可離線閱讀，但 TTS 仍需裝置泰語語音；沒有裝置語音時，線上備援需要網路。
 - **無障礙人工稽核**：自動檢查已涵蓋可規則化項目；NVDA／VoiceOver 實測與完整 WCAG 2.1 AA 稽核仍待人工執行，清單見 `ACCESSIBILITY.md`。
 - **`file://` 限制**：ES Modules 需 HTTP 伺服器；已提供 `start.bat` 與提示，但不支援直接雙擊 `index.html`。
-- **課程教學文案**：單元例句、對話、測驗仍是課程專用；詞彙拼音優先取自共用詞典，核心詞與句型完全共用。
+- **課程教學文案**：單元例句、對話、測驗仍是課程專用；詞彙拼音優先取自共用詞典，核心詞完全共用，其他句型拼音優先取自共用資料。
 - **Google Fonts**：離線若未快取會退回系統字型，不影響功能。
 - **PWA runtime 驗證**：E2E 驗證 manifest 與預快取清單；Service Worker runtime 快取需用 `tools/pwa-check.html` 在真實瀏覽器確認。
 - **視覺基準**：與字型／作業系統有關，換機器需重新產生。
@@ -1056,8 +1053,8 @@ courseCoreWords=60 missingCourseWords=0
 
 ### 2026-12-01
 
-- 課程：新增附錄 B「口語實戰資源」，由 `THAI-COLLOQUIAL-RESOURCE.md` 讀取，分成 23 個可展開分類；英文欄位轉為中文、重複列自動略過（308 → 230 列）。
-- 詞彙：新增「口語實戰」分類群組、7 個口語分類與 198 張口語詞卡（654 → 852）。
+- 課程：新增附錄 B「口語實戰資源」，由 `THAI-COLLOQUIAL-RESOURCE.md` 讀取，分成 23 個可展開分類；英文欄位轉為中文、重複列自動略過（308 → 214 列）。
+- 詞彙：新增「口語實戰」分類群組、3 個口語分類與 198 張口語詞卡（654 → 852）。
 - 例句：全面檢查單字例句，改寫 15 個仍偏書面的例句為日常口語；155 張新卡全部附自然口語例句（含口語高頻補充與進階補充各 50 張）。
 - 詞典：補齊 172 個口語、地區用語與生活詞典詞段（1,329 → 1,501），待補詞段仍為 0。
 - PWA：新增 `manifest.webmanifest`、`sw.js`、`js/pwa-register.js`、192／512 圖示與 `tools/validate-pwa.ps1`。
