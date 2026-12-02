@@ -759,7 +759,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 20）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 3）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v6`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v7`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -913,7 +913,7 @@ courseCoreWords=60 missingCourseWords=0
 | 主程式模組 | `app.js?v=20` | `index.html` |
 | 課程頁（含口語實戰附錄） | `course.html?v=16` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=3` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v6` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v7` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 
@@ -931,7 +931,7 @@ courseCoreWords=60 missingCourseWords=0
 
 - 工作流程：`.github/workflows/release.yml`。
 - 觸發：推送 `v*` 或 `V*` 標籤（例如 `git push origin v6`）。
-- 動作：自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、`.kilo`、`.vscode`、`tools/`、`start.bat`、`*.zip`、`*.md`；同一標籤重複推送會覆蓋既有 Release，只保留一份 zip）。
+- 動作：自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、`.kilo`、`.vscode`、`tools/`、`start.bat`、`*.zip` 及文件類 `.md`（`README.md`、`AGENTS.md`、`ACCESSIBILITY.md`）；`THAI-COLLOQUIAL-RESOURCE.md` 是課程附錄的執行期資料，會保留；同一標籤重複推送會覆蓋既有 Release，只保留一份 zip）。
 - 手動發佈流程：
 
   ```powershell

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           zip -r "thai-workshop-${GITHUB_REF_NAME}.zip" . \
-            -x ".git/*" ".github/*" ".kilo/*" ".vscode/*" "tools/*" "start.bat" "*.zip" "*.md"
+            -x ".git/*" ".github/*" ".kilo/*" ".vscode/*" "tools/*" "start.bat" "*.zip" "README.md" "AGENTS.md" "ACCESSIBILITY.md"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

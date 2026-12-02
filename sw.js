@@ -1,4 +1,4 @@
-const CACHE_NAME = "thai-workshop-v6";
+const CACHE_NAME = "thai-workshop-v7";
 const FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
 
 const PRECACHE = [
@@ -45,7 +45,9 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE))
+      .then((cache) =>
+        Promise.allSettled(PRECACHE.map((entry) => cache.add(entry))),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -108,7 +110,14 @@ self.addEventListener("fetch", (event) => {
             const fallback = url.pathname.endsWith("/course.html")
               ? "./course.html"
               : "./index.html";
-            return caches.match(fallback, { ignoreSearch: true });
+            return caches.match(fallback, { ignoreSearch: true }).then(
+              (cachedFallback) =>
+                cachedFallback ||
+                new Response("目前離線，請稍後再試。", {
+                  status: 503,
+                  headers: { "Content-Type": "text/plain; charset=utf-8" },
+                }),
+            );
           }
           return Response.error();
         });
