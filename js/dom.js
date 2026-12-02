@@ -289,10 +289,10 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
     if (els.rateToggle) {
       els.rateToggle.setAttribute(
         "aria-pressed",
-        rate <= 0.8 ? "true" : "false",
+        rate < 0.8 ? "true" : "false",
       );
-      els.rateToggle.classList.toggle("ring-2", rate <= 0.8);
-      els.rateToggle.classList.toggle("ring-teal-400", rate <= 0.8);
+      els.rateToggle.classList.toggle("ring-2", rate < 0.8);
+      els.rateToggle.classList.toggle("ring-teal-400", rate < 0.8);
     }
     setSpeechRate(rate);
   }

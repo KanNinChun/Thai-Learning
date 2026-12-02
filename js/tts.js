@@ -1,4 +1,4 @@
-export const SPEECH_RATES = [0.6, 0.7, 0.8, 0.9, 1.0];
+export const SPEECH_RATES = [0.65, 0.7, 0.8];
 export const DEFAULT_SPEECH_RATE = 0.8;
 const STORAGE_KEY = "thai_workshop_speech_rate_v2";
 
