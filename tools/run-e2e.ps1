@@ -35,7 +35,7 @@ $failures = @()
 
 $index = Get-Dom "$BaseUrl/index.html"
 $indexChecks = @(
-  @{ Name = "index footer 752 cards"; Pattern = "802 張單字卡" },
+  @{ Name = "index footer 752 cards"; Pattern = "852 張單字卡" },
   @{ Name = "index footer 179 sentences"; Pattern = "179 句" },
   @{ Name = "index footer 25 dialogues"; Pattern = "25 篇" },
   @{ Name = "index footer 45 slang"; Pattern = "45 則" },
@@ -80,7 +80,7 @@ $updates = Get-Dom "$BaseUrl/updates.html" 10000
 $updateEntries = [regex]::Matches($updates, "data-update-entry").Count
 if ($updates -notmatch "更新記錄") { $failures += "updates page title" }
 if ($updateEntries -lt 4) { $failures += "updates page entries ($updateEntries < 4)" }
-if ($updates -notmatch "802") { $failures += "updates page totals" }
+if ($updates -notmatch "852") { $failures += "updates page totals" }
 
 $uiOut = Get-PreText (Get-Dom "$BaseUrl/tools/ui-check.html" 15000)
 if (-not $uiOut -or $uiOut -match '(?m)^FAIL ' -or $uiOut -notmatch 'OK lyrics cards') {

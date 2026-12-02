@@ -29,8 +29,8 @@
 
 ### 目前規模
 
-- 802 張單字卡、42 個主分類（含全部）、8 個分類群組。
-- 1,457 個詞典詞段、待補詞段 0。
+- 852 張單字卡、43 個主分類（含全部）、8 個分類群組。
+- 1,501 個詞典詞段、待補詞段 0。
 - 179 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、1 首歌詞（49 行）。
 - 課程 12 單元、60 核心詞、30 救命句型、300+ TTS（目前 313）。
 - 口語資源 23 個分類、230 筆表格列；已自動略過 78 筆重複。
@@ -117,7 +117,7 @@
 ### 2.7 口語資源
 
 - `THAI-COLLOQUIAL-RESOURCE.md` 是 `course.html` 附錄 B 的單一來源；不要把整份資源複製進 `thai-vocab.js` 或 `thai-sentences.js`。
-- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,457 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
+- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,501 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
 - `tools/colloquial-audit.html` 只剩非詞殘段（聲調／元音符號）；不要把它們加入詞典。
 - 與主程式重複的資料列由附錄自動略過；不要因此新增重複卡片／句型。
 - 若要把個別口語條目升級成正式卡片或句型，先確認 `th` 不存在，再走第 3 節的資料流程與詞典覆蓋檢查。
@@ -484,7 +484,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 4. PWA：manifest、Service Worker、註冊、圖示；`validate-pwa.ps1` 靜態驗證。
 5. `ACCESSIBILITY.md`：人工 WCAG／NVDA／VoiceOver 清單。
 6. Git 初始化並同步 GitHub（`KanNinChun/Thai-Learning`）；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。
-7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 6 個口語分類／148 張詞卡；105 張新卡附自然口語例句，另改寫 15 個偏書面例句。
+7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 7 個口語分類／198 張詞卡；155 張新卡附自然口語例句，另改寫 15 個偏書面例句。
 
 ### 仍屬限制
 
@@ -506,7 +506,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - tools/run-validation.ps1：PASS / missing 0 / missingCourseWords 0
 - tools/validate-pwa.ps1：PWA PASS precache=...
 - tools/run-e2e.ps1：PASS（UI、CSS、a11y、PWA、更新記錄、視覺）
-- 頁尾：802 卡 / 179 句 / 25 對話 / 45 俚語
+- 頁尾：852 卡 / 179 句 / 25 對話 / 45 俚語
 
 版本：
 - index app.js?v=19；course ?v=15；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v5
