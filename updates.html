@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="泰語工坊更新記錄：新增詞語、分類、例句改寫、移除項目與目前總數。" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>更新記錄｜泰語工坊</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <script src="js/file-protocol-guard.js"></script>
+  <script src="js/pwa-register.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=3" />
+  <script>
+    try {
+      const saved = localStorage.getItem("thai_workshop_theme_v1") || "dark";
+      if (saved === "dark") document.documentElement.classList.add("dark");
+    } catch (e) {}
+  </script>
+  <style>
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 9999;
+      padding: 10px 16px; border-radius: 0 0 12px 0;
+      background: #0d9488; color: #fff; font-size: 14px; font-weight: 700;
+    }
+    .skip-link:focus { left: 0; }
+    .thai, [lang="th"] { font-family: "Noto Sans Thai", "Noto Sans TC", sans-serif; }
+    .update-entry { scroll-margin-top: 96px; }
+    .update-path { word-break: break-word; }
+    .update-count { white-space: nowrap; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+  <a class="skip-link" href="#updatesMain">跳到主要內容</a>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">← 回主程式</a>
+      <a href="course.html?v=15" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-bold">更新記錄</h1>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">新增、改寫與移除內容一覽 · 2026-12-02</p>
+      </div>
+      <div class="flex-1"></div>
+      <button id="themeToggle" type="button" aria-label="切換深淺色" class="px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">🌓</button>
+    </div>
+  </header>
+
+  <main id="updatesMain" class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <section class="rounded-3xl border border-teal-200/80 dark:border-teal-900 bg-teal-50/70 dark:bg-teal-950/40 p-6 sm:p-8 shadow-sm space-y-3" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle" class="text-xl sm:text-2xl font-bold">目前總數</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">單字卡</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">802</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">v6 前 654 → +148</p>
+        </div>
+        <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">詞典詞段</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">1,457</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">v6 前 1,329 → +128</p>
+        </div>
+        <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">主分類</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">42</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">含「全部」；v6 前 36</p>
+        </div>
+        <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">口語實戰詞卡</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">148</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">6 個分類</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-update-entry data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-02-b">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
+        <h2 id="update-2026-12-02-b" class="text-lg sm:text-xl font-bold">2026-12-02・口語高頻補充（第二批）</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li class="update-path"><b>新增 18 個詞語</b> 在 <code>口語實戰</code> → <code>口語高頻補充</code> → <code>日常反應</code> <span class="update-count">(18)</span></li>
+        <li class="update-path"><b>新增 12 個詞語</b> 在 <code>口語實戰</code> → <code>口語高頻補充</code> → <code>程度語氣</code> <span class="update-count">(12)</span></li>
+        <li class="update-path"><b>新增 10 個詞語</b> 在 <code>口語實戰</code> → <code>口語高頻補充</code> → <code>情緒感受</code> <span class="update-count">(10)</span></li>
+        <li class="update-path"><b>新增 10 個詞語</b> 在 <code>口語實戰</code> → <code>口語高頻補充</code> → <code>工作生活</code> <span class="update-count">(10)</span></li>
+        <li>新增 50 張單字卡；每張都有泰文、羅馬拼音、中文與自然口語例句。</li>
+        <li>詞典補充 <b>57</b> 個詞段（含新卡詞彙與例句用詞）。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-02-a">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
+        <h2 id="update-2026-12-02-a" class="text-lg sm:text-xl font-bold">2026-12-02・口語實戰第一批</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li class="update-path"><b>新增 14 個詞語</b> 在 <code>口語實戰</code> → <code>口語語氣與稱呼</code> <span class="update-count">(14)</span></li>
+        <li class="update-path"><b>新增 14 個詞語</b> 在 <code>口語實戰</code> → <code>口語生活與地區</code> <span class="update-count">(14)</span></li>
+        <li class="update-path"><b>新增 14 個詞語</b> 在 <code>口語實戰</code> → <code>口語社交與流行</code> <span class="update-count">(14)</span></li>
+        <li class="update-path"><b>新增 13 個詞語</b> 在 <code>口語實戰</code> → <code>口語工作與服務</code> <span class="update-count">(13)</span></li>
+        <li>共新增 55 張口語詞卡，全部使用自然、禮貌的日常例句。</li>
+        <li>詞典補充 <b>7</b> 個詞段。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-examples">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">改寫</span>
+        <h2 id="update-examples" class="text-lg sm:text-xl font-bold">例句口語化</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>全面檢查 802 張單字卡的例句；改寫 15 個仍偏書面的舊例句。</li>
+        <li>例：<span lang="th">วันนี้ฝนตกดังนั้นนั่งรถดีกว่า</span> → <span lang="th">วันนี้ฝนตก นั่งรถดีกว่า</span>（移除書面連接詞）。</li>
+        <li>例：<span lang="th">ชอบกินชาไทยและข้าวเหนียวมะม่วง</span> → <span lang="th">ชอบชาไทยกับข้าวเหนียวมะม่วง</span>（改成日常說法）。</li>
+        <li>新卡例句全部加上 <span lang="th">ครับ/ค่ะ/นะ</span> 等自然語尾，保持禮貌但不死板。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-v6">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">v6</span>
+        <h2 id="update-v6" class="text-lg sm:text-xl font-bold">2026-12-01・口語資源與第一批口語卡</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li class="update-path"><b>新增 12 個詞語</b> 在 <code>口語實戰</code> → <code>口語語氣與稱呼</code> <span class="update-count">(12)</span></li>
+        <li class="update-path"><b>新增 14 個詞語</b> 在 <code>口語實戰</code> → <code>口語生活與地區</code> <span class="update-count">(14)</span></li>
+        <li class="update-path"><b>新增 13 個詞語</b> 在 <code>口語實戰</code> → <code>口語社交與流行</code> <span class="update-count">(13)</span></li>
+        <li class="update-path"><b>新增 4 個詞語</b> 在 <code>口語實戰</code> → <code>口語健康與緊急</code> <span class="update-count">(4)</span></li>
+        <li>新增課程附錄 B「口語實戰資源」：來源 308 列，顯示 230 列，自動略過 78 筆重複；英文欄轉中文、保留羅馬拼音。</li>
+        <li>詞典補充 <b>64</b> 個詞段。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-type="removed" class="update-entry rounded-3xl border border-rose-200/80 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/30 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-removed">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-900">移除</span>
+        <h2 id="update-removed" class="text-lg sm:text-xl font-bold">移除與合併</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>移除 2 張重複單字卡：<span lang="th">แพ้ยา</span>、<span lang="th">ท้องเสีย</span>（原本已有相同詞卡）。</li>
+        <li>移除獨立頁面 <code>colloquial.html</code>，內容合併到 <code>course.html</code> 的附錄 B「口語實戰資源」。</li>
+        <li>口語資源的重複列不再重複顯示，改由渲染時自動略過。</li>
+      </ul>
+    </section>
+
+    <p class="text-xs text-slate-500 dark:text-slate-400">此頁只列主要內容變更；完整資料請以 <a class="text-teal-600 dark:text-teal-400 font-semibold hover:underline" href="tools/validate.html">tools/validate.html</a> 的驗證結果為準。</p>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+      <a href="index.html" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">主程式</a>
+      <span class="mx-2">·</span>
+      <a href="course.html?v=15" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
+      <span class="mx-2">·</span>
+      <a href="README.md" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">README</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("thai_workshop_theme_v1", isDark ? "dark" : "light"); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

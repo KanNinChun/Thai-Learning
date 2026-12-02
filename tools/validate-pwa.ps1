@@ -9,6 +9,7 @@ $manifestPath = Join-Path $Root "manifest.webmanifest"
 $swPath = Join-Path $Root "sw.js"
 $indexPath = Join-Path $Root "index.html"
 $coursePath = Join-Path $Root "course.html"
+$updatesPath = Join-Path $Root "updates.html"
 
 if (-not (Test-Path -LiteralPath $manifestPath)) {
   $failures += "manifest.webmanifest missing"
@@ -80,7 +81,7 @@ if (-not (Test-Path -LiteralPath $swPath)) {
   }
 }
 
-foreach ($page in @($indexPath, $coursePath)) {
+foreach ($page in @($indexPath, $coursePath, $updatesPath)) {
   if (-not (Test-Path -LiteralPath $page)) {
     $failures += "page missing: $page"
     continue

@@ -23,14 +23,14 @@
 | :--- | :--- |
 | 主程式入口 | `app.js?v=19` |
 | 課程頁（含口語實戰附錄） | `course.html?v=15` |
-| Tailwind CSS | `assets/tailwind.css?v=2` |
-| Service Worker 快取 | `thai-workshop-v4` |
-| PWA 預快取 | 36 個檔案 |
+| Tailwind CSS | `assets/tailwind.css?v=3` |
+| Service Worker 快取 | `thai-workshop-v5` |
+| PWA 預快取 | 37 個檔案 |
 
 ### 目前規模
 
-- 752 張單字卡、41 個主分類（含全部）、8 個分類群組。
-- 1,400 個詞典詞段、待補詞段 0。
+- 802 張單字卡、42 個主分類（含全部）、8 個分類群組。
+- 1,457 個詞典詞段、待補詞段 0。
 - 179 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、1 首歌詞（49 行）。
 - 課程 12 單元、60 核心詞、30 救命句型、300+ TTS（目前 313）。
 - 口語資源 23 個分類、230 筆表格列；已自動略過 78 筆重複。
@@ -95,8 +95,8 @@
 
 - 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 19）。
 - 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 15）。
-- 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 2）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v4`）。
+- 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v5`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -117,7 +117,7 @@
 ### 2.7 口語資源
 
 - `THAI-COLLOQUIAL-RESOURCE.md` 是 `course.html` 附錄 B 的單一來源；不要把整份資源複製進 `thai-vocab.js` 或 `thai-sentences.js`。
-- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,400 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
+- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,457 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
 - `tools/colloquial-audit.html` 只剩非詞殘段（聲調／元音符號）；不要把它們加入詞典。
 - 與主程式重複的資料列由附錄自動略過；不要因此新增重複卡片／句型。
 - 若要把個別口語條目升級成正式卡片或句型，先確認 `th` 不存在，再走第 3 節的資料流程與詞典覆蓋檢查。
@@ -252,8 +252,8 @@
 ### Step 5：驗證
 
 1. `tools/run-validation.ps1`：PASS、missing 0、`missingCourseWords=0`。
-2. `tools/validate-pwa.ps1`：`PWA PASS precache=36`（數字可能隨檔案增加）。
-3. `tools/run-e2e.ps1`：PASS（含 UI、CSS、a11y、PWA、視覺）。
+2. `tools/validate-pwa.ps1`：`PWA PASS precache=37`（數字可能隨檔案增加）。
+3. `tools/run-e2e.ps1`：PASS（含 UI、CSS、a11y、PWA、更新記錄頁、視覺）。
 4. 手動開 index／course／colloquial 檢查新內容可顯示、朗讀、收藏與篩選。
 5. 手機 600px（或 DevTools 模擬 390px）無水平溢出。
 6. 課程對話有中文、泰文有拼音、測驗選項只有泰文＋拼音。
@@ -306,6 +306,7 @@
 | `manifest.webmanifest` | PWA manifest | 不要移除 icons／start_url |
 | `sw.js` | Service Worker、預快取 | 改預快取檔案要升 `CACHE_NAME` |
 | `tools/*.ps1` | 驗證、伺服器、build | 不要略過失敗項目 |
+| `updates.html` | 更新記錄頁（新增／改寫／移除與總數） | 不要與實際資料脫節 |
 | `tools/*.html` | 驗證頁 | 不要依賴人工操作 |
 | `tools/colloquial-check.html` | 口語資源搜尋／隱藏重複／TTS 檢查 | 不要當成資料驗證 |
 | `tools/colloquial-audit.html` | 口語資源重複與分類統計診斷 | 不要當成正式驗證 |
@@ -331,10 +332,10 @@ powershell -ExecutionPolicy Bypass -File "tools\run-all.ps1"
 ```text
 PASS
 Thai Workshop data validation passed.
-PWA PASS precache=36
+PWA PASS precache=37
 Visual regression passed.
 PASS
-E2E smoke test passed: index + course + colloquial + UI + CSS + accessibility + PWA + visual.
+E2E smoke test passed: index + course (incl. colloquial appendix) + updates + UI + CSS + accessibility + PWA + visual.
 ```
 
 ### 6.2 資料驗證
@@ -364,7 +365,7 @@ courseCoreWords=60 missingCourseWords=0
 powershell -ExecutionPolicy Bypass -File "tools\validate-pwa.ps1"
 ```
 
-預期 `PWA PASS precache=36`。這會檢查：
+預期 `PWA PASS precache=37`。這會檢查：
 
 - manifest JSON、icons、start_url、display。
 - `sw.js` 的 `PRECACHE` 是否包含所有 `js/*.js`、`thai-*.js`、`app.js` 與 `THAI-COLLOQUIAL-RESOURCE.md`。
@@ -447,7 +448,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 一個變更完成前，必須全部成立：
 
 - [ ] `tools/run-validation.ps1` PASS。
-- [ ] `tools/run-e2e.ps1` PASS（主程式＋課程＋互動＋CSS＋無障礙＋PWA＋視覺）。
+- [ ] `tools/run-e2e.ps1` PASS（主程式＋課程＋更新記錄＋互動＋CSS＋無障礙＋PWA＋視覺）。
 - [ ] `tools/a11y-check.html` 的 `a11yErrors=0`。
 - [ ] `tools/validate-pwa.ps1` 輸出 `PWA PASS`。
 - [ ] 視覺回歸無 FAIL（或已確認畫面並更新基準）。
@@ -483,7 +484,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 4. PWA：manifest、Service Worker、註冊、圖示；`validate-pwa.ps1` 靜態驗證。
 5. `ACCESSIBILITY.md`：人工 WCAG／NVDA／VoiceOver 清單。
 6. Git 初始化並同步 GitHub（`KanNinChun/Thai-Learning`）；`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 Release（含 `thai-workshop-<tag>.zip`）。
-7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 5 個口語分類／98 張詞卡；55 張新卡附自然口語例句，另改寫 15 個偏書面例句。
+7. 口語實戰：課程附錄 B（英文欄轉中文、保留羅馬拼音、重複列自動略過）與 6 個口語分類／148 張詞卡；105 張新卡附自然口語例句，另改寫 15 個偏書面例句。
 
 ### 仍屬限制
 
@@ -504,11 +505,11 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 驗證：
 - tools/run-validation.ps1：PASS / missing 0 / missingCourseWords 0
 - tools/validate-pwa.ps1：PWA PASS precache=...
-- tools/run-e2e.ps1：PASS（UI、CSS、a11y、PWA、視覺）
-- 頁尾：752 卡 / 179 句 / 25 對話 / 45 俚語
+- tools/run-e2e.ps1：PASS（UI、CSS、a11y、PWA、更新記錄、視覺）
+- 頁尾：802 卡 / 179 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=19；course ?v=15；assets/tailwind.css?v=2；CACHE_NAME=thai-workshop-v4
+- index app.js?v=19；course ?v=15；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v5
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

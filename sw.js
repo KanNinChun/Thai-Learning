@@ -1,10 +1,11 @@
-const CACHE_NAME = "thai-workshop-v4";
+const CACHE_NAME = "thai-workshop-v5";
 const FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
 
 const PRECACHE = [
   "./",
   "./index.html",
   "./course.html",
+  "./updates.html",
   "./THAI-COLLOQUIAL-RESOURCE.md",
   "./manifest.webmanifest",
   "./assets/tailwind.css",
