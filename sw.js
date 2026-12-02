@@ -1,4 +1,4 @@
-const CACHE_NAME = "thai-workshop-v9";
+const CACHE_NAME = "thai-workshop-v10";
 const FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
 
 const PRECACHE = [
@@ -67,6 +67,19 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
+function isOfflineResponse() {
+  return new Response("目前離線，請稍後再試。", {
+    status: 503,
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -91,6 +104,34 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const copy = response.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(request, copy))
+              .catch(() => {});
+          }
+          return response;
+        })
+        .catch(() =>
+          caches
+            .match(request, { ignoreSearch: true })
+            .then(
+              (cached) =>
+                cached ||
+                caches
+                  .match("./", { ignoreSearch: true })
+                  .then((home) => home || isOfflineResponse()),
+            ),
+        ),
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
@@ -105,22 +146,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => {
-          if (request.mode === "navigate") {
-            const fallback = url.pathname.endsWith("/course.html")
-              ? "./course.html"
-              : "./index.html";
-            return caches.match(fallback, { ignoreSearch: true }).then(
-              (cachedFallback) =>
-                cachedFallback ||
-                new Response("目前離線，請稍後再試。", {
-                  status: 503,
-                  headers: { "Content-Type": "text/plain; charset=utf-8" },
-                }),
-            );
-          }
-          return Response.error();
-        });
+        .catch(() => Response.error());
     }),
   );
 });
