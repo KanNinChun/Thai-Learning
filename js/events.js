@@ -229,11 +229,9 @@ import { generateSelfIntro } from "./self-intro.js";
       });
     }
 
-    if (els.searchScopeBar) {
-      els.searchScopeBar.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-search-scope]");
-        if (!btn) return;
-        state.searchScope = btn.dataset.searchScope;
+    if (els.searchScopeSelect) {
+      els.searchScopeSelect.addEventListener("change", () => {
+        state.searchScope = els.searchScopeSelect.value;
         applySearchScope();
         resetPaginationCounts();
         renderCurrentTab();

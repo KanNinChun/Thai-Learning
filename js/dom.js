@@ -159,7 +159,7 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       document.getElementById("toneDrawerBody");
     els.closeToneDrawer = document.getElementById("closeToneDrawer");
     els.searchInput = document.getElementById("searchInput");
-    els.searchScopeBar = document.getElementById("searchScopeBar");
+    els.searchScopeSelect = document.getElementById("searchScopeSelect");
     els.clearSearchBtn = document.getElementById("clearSearchBtn");
     els.favoritesOnlyBtn = document.getElementById("favoritesOnlyBtn");
     els.favoritesCount =
@@ -305,14 +305,8 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       ? state.searchScope
       : "all";
     state.searchScope = scope;
-    if (els.searchScopeBar) {
-      els.searchScopeBar
-        .querySelectorAll("[data-search-scope]")
-        .forEach((btn) => {
-          const on = btn.dataset.searchScope === scope;
-          btn.classList.toggle("is-active", on);
-          btn.setAttribute("aria-pressed", on ? "true" : "false");
-        });
+    if (els.searchScopeSelect) {
+      els.searchScopeSelect.value = scope;
     }
     safeStorage.set(STORAGE_KEYS.searchScope, scope);
   }

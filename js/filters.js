@@ -24,18 +24,21 @@ import {
    * 取得目前主題、搜尋與收藏條件篩選後的實用句型清單。
    */
   function getFilteredSentences() {
+    const hasSearch = state.searchQuery.trim().length > 0;
     return PRACTICAL_SENTENCES.filter((sen) => {
       if (state.favoritesOnly && !state.favorites.has(sen.id)) {
         return false;
       }
-      if (state.sentenceTopic !== "全部" && sen.topic !== state.sentenceTopic) {
-        return false;
-      }
-      if (
-        state.sentenceSubTopic !== "全部" &&
-        sen.subTopic !== state.sentenceSubTopic
-      ) {
-        return false;
+      if (!hasSearch) {
+        if (state.sentenceTopic !== "全部" && sen.topic !== state.sentenceTopic) {
+          return false;
+        }
+        if (
+          state.sentenceSubTopic !== "全部" &&
+          sen.subTopic !== state.sentenceSubTopic
+        ) {
+          return false;
+        }
       }
       return matchesSearch({
         meta: [sen.topic],
@@ -69,11 +72,13 @@ import {
    * 取得目前嚴重程度、搜尋與收藏條件篩選後的俚語／粗口解析清單。
    */
   function getFilteredSlang() {
+    const hasSearch = state.searchQuery.trim().length > 0;
     return SLANG_ENTRIES.filter((item) => {
       if (state.favoritesOnly && !state.favorites.has(item.id)) {
         return false;
       }
       if (
+        !hasSearch &&
         state.slangSeverity !== "全部" &&
         item.severity !== state.slangSeverity
       ) {
@@ -435,12 +440,13 @@ import {
    * 取得目前主分類、細分面向、搜尋與收藏條件篩選後的單字卡清單。
    */
   function getFilteredVocab() {
+    const hasSearch = state.searchQuery.trim().length > 0;
     return VOCAB_CARDS.filter((card) => {
       if (state.favoritesOnly && !state.favorites.has(card.id)) {
         return false;
       }
-      // 只看收藏時忽略目前分類／細分，讓其他分類的收藏也能顯示。
-      if (!state.favoritesOnly) {
+      // 只看收藏或搜尋時忽略目前分類／細分，讓其他分類的內容也能顯示。
+      if (!state.favoritesOnly && !hasSearch) {
         if (state.categoryGroup !== "全部") {
           const groupCats = getGroupCategories(state.categoryGroup);
           if (!groupCats.includes(card.category)) {
@@ -459,9 +465,9 @@ import {
       }
       return matchesSearch({
         meta: [card.category, getCardSubCategory(card)],
-        th: [card.th, card.exTh],
-        rom: [card.rom, card.exRom],
-        cn: [card.cn, card.exCn],
+        th: [card.th],
+        rom: [card.rom],
+        cn: [card.cn],
       });
     });
   }
