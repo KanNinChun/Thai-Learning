@@ -931,7 +931,7 @@ courseCoreWords=60 missingCourseWords=0
 
 - 工作流程：`.github/workflows/release.yml`。
 - 觸發：推送 `v*` 或 `V*` 標籤（例如 `git push origin v6`）。
-- 動作：自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、`.kilo`、`.vscode`、`tools/`、`start.bat` 與其他 zip；同一標籤重複推送會覆蓋既有 Release，只保留一份 zip）。
+- 動作：自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、`.kilo`、`.vscode`、`tools/`、`start.bat`、`*.zip`、`*.md`；同一標籤重複推送會覆蓋既有 Release，只保留一份 zip）。
 - 手動發佈流程：
 
   ```powershell
