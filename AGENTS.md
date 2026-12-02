@@ -161,7 +161,7 @@
 
 ### 2.7 口語資源
 
-- 口語資源集中於 `js/colloquial-data.js`（`COLLOQUIAL_RESOURCE_MARKDOWN` 常數，ES Module），是 `course.html` 附錄 B 的單一來源；不要把整份資源複製進 `thai-vocab.js` 或 `thai-sentences.js`。網站執行期不抓取任何 `.md` 檔。
+- 口語資源集中於 `js/colloquial-data.js`（`COLLOQUIAL_RESOURCE_SECTIONS` 結構化資料，ES Module），是 `course.html` 附錄 B 的單一來源；不要把整份資源複製進 `thai-vocab.js` 或 `thai-sentences.js`。網站執行期不抓取、也不解析任何 `.md` 檔。
 - 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,501 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
 - `tools/colloquial-audit.html` 只剩非詞殘段（聲調／元音符號）；不要把它們加入詞典。
 - 與主程式重複的資料列由附錄自動略過；不要因此新增重複卡片／句型。
@@ -276,7 +276,7 @@
 - 新詞典：`thai-dictionary.js` 的 `THAI_DICTIONARY`／`Object.assign` 區塊。
 - 新資料模組：由 `thai-data.js` `import`；`index.html` 只載入 `app.js`。
 - 想讓新單字進課程：卡片加 `courseCore: true`。
-- 口語例子：預設只加到 `js/colloquial-data.js` 的 `COLLOQUIAL_RESOURCE_MARKDOWN`，不要複製進主資料層；頁面會自動標記重複。
+- 口語例子：預設只加到 `js/colloquial-data.js` 的 `COLLOQUIAL_RESOURCE_SECTIONS`，不要複製進主資料層；頁面會自動標記重複。
 - 同步 README 統計與 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 
 ### Step 3：UI 修改

@@ -3,7 +3,7 @@ import { PRACTICAL_SENTENCES } from "../thai-sentences.js";
 import { SITUATIONAL_DIALOGUES } from "../thai-dialogues.js";
 import { SLANG_ENTRIES } from "../thai-slang.js";
 import { SONG_LYRICS } from "../thai-lyrics.js";
-import { COLLOQUIAL_RESOURCE_MARKDOWN } from "./colloquial-data.js";
+import { COLLOQUIAL_RESOURCE_SECTIONS } from "./colloquial-data.js";
 
 const THAI_RANGE = /[\u0E00-\u0E7F]/;
 const THAI_RUN = /[\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*[\u0E00-\u0E7F]?/g;
@@ -263,145 +263,6 @@ function formatInline(text) {
 
 function speakButton(text) {
   return `<button type="button" class="speak" data-text="${escapeAttr(text)}" aria-label="朗讀：${escapeAttr(text)}">🔊</button>`;
-}
-
-function isTableSeparator(line) {
-  return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
-}
-
-function parseTableRow(line) {
-  return line
-    .trim()
-    .replace(/^\|/, "")
-    .replace(/\|$/, "")
-    .split("|")
-    .map((cell) => cell.trim());
-}
-
-function parseTable(tableLines) {
-  const header = parseTableRow(tableLines[0]);
-  const rows = tableLines.slice(2).map(parseTableRow);
-  return { type: "table", header, rows };
-}
-
-function parseMarkdown(markdown) {
-  const lines = markdown.split(/\r?\n/);
-  const sections = [];
-  let current = null;
-  let skip = false;
-  let i = 0;
-
-  const ensureSection = () => {
-    if (!current) {
-      current = { heading: "口語資源", blocks: [] };
-      sections.push(current);
-    }
-    return current;
-  };
-
-  while (i < lines.length) {
-    const line = lines[i].trim();
-
-    if (!line) {
-      i += 1;
-      continue;
-    }
-
-    if (line.startsWith("# ")) {
-      i += 1;
-      continue;
-    }
-
-    if (line.startsWith("## ")) {
-      const title = line.slice(3).trim();
-      skip = title === "目錄";
-      if (!skip) {
-        current = { heading: title, blocks: [] };
-        sections.push(current);
-      }
-      i += 1;
-      continue;
-    }
-
-    if (skip) {
-      i += 1;
-      continue;
-    }
-
-    if (line.startsWith("### ")) {
-      ensureSection().blocks.push({ type: "h3", text: line.slice(4).trim() });
-      i += 1;
-      continue;
-    }
-
-    if (line === "---") {
-      i += 1;
-      continue;
-    }
-
-    if (line.startsWith("|")) {
-      const tableLines = [];
-      while (i < lines.length && lines[i].trim().startsWith("|")) {
-        tableLines.push(lines[i]);
-        i += 1;
-      }
-      if (tableLines.length >= 3 && isTableSeparator(tableLines[1])) {
-        ensureSection().blocks.push(parseTable(tableLines));
-      }
-      continue;
-    }
-
-    if (line.startsWith(">")) {
-      const quote = [];
-      while (i < lines.length && lines[i].trim().startsWith(">")) {
-        quote.push(lines[i].trim().replace(/^>\s?/, ""));
-        i += 1;
-      }
-      ensureSection().blocks.push({ type: "blockquote", text: quote.join(" ") });
-      continue;
-    }
-
-    if (/^[-*]\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
-        i += 1;
-      }
-      ensureSection().blocks.push({ type: "ul", items });
-      continue;
-    }
-
-    if (/^\d+\.\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
-        i += 1;
-      }
-      ensureSection().blocks.push({ type: "ol", items });
-      continue;
-    }
-
-    const paragraph = [];
-    while (i < lines.length) {
-      const next = lines[i].trim();
-      if (
-        !next ||
-        next.startsWith("#") ||
-        next.startsWith("|") ||
-        next.startsWith(">") ||
-        /^[-*]\s+/.test(next) ||
-        /^\d+\.\s+/.test(next) ||
-        next === "---"
-      ) {
-        break;
-      }
-      paragraph.push(next);
-      i += 1;
-    }
-    ensureSection().blocks.push({ type: "p", text: paragraph.join(" ") });
-  }
-
-  return sections;
 }
 
 function transformTable(block) {
@@ -671,7 +532,7 @@ export async function mountColloquialResource({
 
   addCourseExisting();
   statusEl.textContent = "載入口語實戰資源中…";
-  const sections = parseMarkdown(COLLOQUIAL_RESOURCE_MARKDOWN);
+  const sections = COLLOQUIAL_RESOURCE_SECTIONS;
   const stats = { skipped: 0, seen: new Set() };
   contentEl.innerHTML = renderSections(sections, collapsibleSections, stats);
   if (tocEl) buildToc(tocEl, sections);

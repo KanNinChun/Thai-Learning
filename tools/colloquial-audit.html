@@ -9,7 +9,7 @@
 <script type="module">
   import { THAI_WORKSHOP_DATA as d } from "../thai-data.js";
   import { segmentThaiText } from "../js/dictionary.js";
-  import { COLLOQUIAL_RESOURCE_MARKDOWN } from "../js/colloquial-data.js";
+  import { COLLOQUIAL_RESOURCE_SECTIONS } from "../js/colloquial-data.js";
 
   const out = document.getElementById("out");
   const vocabTh = new Set();
@@ -31,44 +31,27 @@
   }
   const dictionaryTh = new Set(Object.keys(d.THAI_DICTIONARY));
 
-  const lines = COLLOQUIAL_RESOURCE_MARKDOWN.split(/\r?\n/);
-
-  let section = "";
   const entries = [];
   const sectionCounts = new Map();
-
-  const isSeparator = (line) => /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line);
   const cleanCell = (cell) =>
-    cell
+    String(cell || "")
       .replace(/\*\*/g, "")
       .replace(/`/g, "")
       .replace(/<[^>]+>/g, "")
       .trim();
 
-  for (let i = 0; i < lines.length; i += 1) {
-    const line = lines[i].trim();
-    if (line.startsWith("## ")) {
-      section = line.replace(/^##\s+/, "").trim();
-      continue;
-    }
-    if (!line.startsWith("|") || !isSeparator(lines[i + 1] || "")) continue;
-
-    const rows = [];
-    let j = i + 2;
-    while (j < lines.length && lines[j].trim().startsWith("|")) {
-      rows.push(lines[j]);
-      j += 1;
-    }
-    i = j - 1;
-
-    for (const row of rows) {
-      const cells = row.split("|").slice(1, -1).map(cleanCell);
-      const thaiCells = cells.filter((cell) => /[\u0E00-\u0E7F]/.test(cell));
-      for (const cell of thaiCells) {
-        const text = cell.trim();
-        if (!text) continue;
-        entries.push({ section, thai: text });
-        sectionCounts.set(section, (sectionCounts.get(section) || 0) + 1);
+  for (const section of COLLOQUIAL_RESOURCE_SECTIONS) {
+    for (const block of section.blocks || []) {
+      if (block.type !== "table") continue;
+      for (const row of block.rows || []) {
+        const cells = row.map(cleanCell);
+        const thaiCells = cells.filter((cell) => /[\u0E00-\u0E7F]/.test(cell));
+        for (const cell of thaiCells) {
+          const text = cell.trim();
+          if (!text) continue;
+          entries.push({ section: section.heading, thai: text });
+          sectionCounts.set(section.heading, (sectionCounts.get(section.heading) || 0) + 1);
+        }
       }
     }
   }

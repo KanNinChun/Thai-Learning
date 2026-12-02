@@ -275,7 +275,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 ### 4.6 課程附錄 B：口語實戰資源
 
 - 內容已整合在 `course.html` 的「口語實戰資源」附錄，不是獨立頁面。
-- 口語資料集中在 `js/colloquial-data.js`（ES Module 常數），由 `js/colloquial.js` 依 `##` 章節分成 23 個可展開分類，將表格渲染成可搜尋、可朗讀的內容；執行期不需抓取任何 Markdown 檔案。
+- 口語資料集中在 `js/colloquial-data.js`（ES Module 常數），已預先整理成 23 個可展開分類（sections → blocks），由 `js/colloquial.js` 直接渲染成可搜尋、可朗讀的內容；執行期不抓取也不解析任何 Markdown。
 - 加入方式不是把全部內容複製進主資料層，而是集中在 `js/colloquial-data.js` 單一來源；主程式資料不會因此增加重複卡片或句型。渲染時會自動略過重複列，目前顯示 214 列（20 句速查表、地區對照與敬語變體保留）。
 - 資源中的單詞已補進 `THAI_DICTIONARY`（1,329 → 1,501），待補詞段仍為 0；完整句子／句型留在附錄，避免重複建立單字卡。
 - `tools/colloquial-audit.html` 會檢查資源分詞；目前只剩 1 個聲調／元音殘段，依詞典規則不加入。
@@ -472,8 +472,8 @@ course.html（附錄 B：口語實戰資源）
   └─ js/colloquial.js
        ├─ import thai-vocab.js / thai-sentences.js / thai-dialogues.js
        ├─ import thai-slang.js / thai-lyrics.js（只用來建重複比對集合）
-       ├─ import js/colloquial-data.js（口語資源資料常數）
-       ├─ 解析資料內的 Markdown 標題／表格／段落
+       ├─ import js/colloquial-data.js（結構化 sections／blocks）
+       ├─ 直接渲染章節、表格與段落（不再解析 Markdown）
        ├─ 表格列加 lang="th"、🔊 朗讀、重複標記
        └─ 搜尋、隱藏已收錄、目錄 scroll spy
 ```
@@ -740,9 +740,9 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 
 ### 8.12 新增口語資源條目
 
-1. 編輯 `js/colloquial-data.js` 內的 `COLLOQUIAL_RESOURCE_MARKDOWN` 常數，在對應的 `##` 情境章節加入 Markdown 表格列。
-2. 表格欄位盡量沿用該章節格式（Thai／Romanization／Literal／Natural English／Context 或 Thai／拼音／中文／備註）。
-3. `course.html` 的附錄 B 會自動重新解析；不需要把內容複製到 `thai-vocab.js` 或 `thai-sentences.js`。
+1. 編輯 `js/colloquial-data.js` 的 `COLLOQUIAL_RESOURCE_SECTIONS`：找到對應章節（`heading`）的 `blocks`，新增 `table` 區塊與 `rows` 陣列列。
+2. 表格 `header` 沿用既有欄位（Thai／Romanization／Literal／Natural English／Context 或 泰文／拼音／中文／備註）；渲染時會把英文欄轉中文並隱藏 Literal。
+3. `course.html` 的附錄 B 會自動重新渲染；不需要把內容複製到 `thai-vocab.js` 或 `thai-sentences.js`。
 4. 若該泰文已存在主程式（單字卡／句型／對話／俚語／歌詞），頁面會自動略過，不重複顯示。
 5. 執行：
    ```powershell
