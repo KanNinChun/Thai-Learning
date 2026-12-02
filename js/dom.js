@@ -1,3 +1,5 @@
+import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
+
   const DEBUG_PREFIX = "[ThaiWorkshop]";
   function dbgLog(...args) {
     try {
@@ -44,7 +46,6 @@
     tab: "thai_workshop_tab_v1",
     favorites: "thai_workshop_favorites_v1",
     hideCn: "thai_workshop_hide_cn_v1",
-    slowRate: "thai_workshop_slow_rate_v1",
     speakerGender: "thai_workshop_speaker_gender_v1",
     category: "thai_workshop_category_v1",
     categoryGroup: "thai_workshop_category_group_v1",
@@ -72,7 +73,7 @@
     searchQuery: "",
     favoritesOnly: false,
     hideChinese: safeStorage.get(STORAGE_KEYS.hideCn) === "1",
-    slowRate: safeStorage.get(STORAGE_KEYS.slowRate) === "1",
+    speechRate: getSpeechRate(),
     speakerGender:
       safeStorage.get(STORAGE_KEYS.speakerGender) === "female"
         ? "female"
@@ -281,20 +282,19 @@
   }
 
   function applyRateToggle() {
+    const rate = state.speechRate;
     if (els.rateLabel) {
-      els.rateLabel.textContent = state.slowRate
-        ? "語速：慢速 (0.68x)"
-        : "語速：正常 (0.92x)";
+      els.rateLabel.textContent = "語速：" + formatSpeechRate(rate);
     }
     if (els.rateToggle) {
       els.rateToggle.setAttribute(
         "aria-pressed",
-        state.slowRate ? "true" : "false",
+        rate <= 0.8 ? "true" : "false",
       );
-      els.rateToggle.classList.toggle("ring-2", state.slowRate);
-      els.rateToggle.classList.toggle("ring-teal-400", state.slowRate);
+      els.rateToggle.classList.toggle("ring-2", rate <= 0.8);
+      els.rateToggle.classList.toggle("ring-teal-400", rate <= 0.8);
     }
-    safeStorage.set(STORAGE_KEYS.slowRate, state.slowRate ? "1" : "0");
+    setSpeechRate(rate);
   }
 
   function applyGenderToggle() {

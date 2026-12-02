@@ -82,8 +82,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 頁面 | 網址 |
 | :--- | :--- |
 | 主程式 | `http://127.0.0.1:5500/index.html` |
-| 新手課程 | `http://127.0.0.1:5500/course.html?v=17` |
-| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=17#colloquial-resource` |
+| 新手課程 | `http://127.0.0.1:5500/course.html?v=18` |
+| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=18#colloquial-resource` |
 | 更新記錄 | `http://127.0.0.1:5500/updates.html` |
 | 資料驗證 | `http://127.0.0.1:5500/tools/validate.html` |
 | 無障礙檢查 | `http://127.0.0.1:5500/tools/a11y-check.html` |
@@ -110,7 +110,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=20`、課程連結 `course.html?v=17`、CSS `assets/tailwind.css?v=3`。
+- 確認主程式版本：`index.html` 的 `app.js?v=21`、課程連結 `course.html?v=18`、CSS `assets/tailwind.css?v=3`。
 
 ---
 
@@ -131,7 +131,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 救命句型 | 30 句 | 由 `js/course-data.js` 產生 |
 | 課程 TTS | 300+（目前 313） | 詞表、句型、測驗與附錄 |
 | 課程口語實戰（附錄 B） | 23 分類 / 214 列 | 由 `js/colloquial-data.js` 讀取；已自動略過 94 筆重複 |
-| PWA 預快取 | 37 個檔案 | 由 `sw.js` 定義 |
+| PWA 預快取 | 38 個檔案 | 由 `sw.js` 定義 |
 
 ### 3.2 單字分類群組
 
@@ -307,6 +307,7 @@ test/
 │  ├─ derived.js                 由資料建構 VOCAB_CARDS、計數、排序
 │  ├─ dom.js                     狀態、DOM 快取、storage、Toast、主題
 │  ├─ audio.js                   TTS 與備援音訊
+│  ├─ tts.js                     朗讀語速設定（主程式與課程共用）
 │  ├─ dictionary.js              分詞、逐詞拆解、待補詞段
 │  ├─ filters.js                 三層篩選、篩選列、統計、聲調指南
 │  ├─ controls.js                載入更多、全部顯示、無障礙補強
@@ -371,6 +372,7 @@ test/
 | 衍生 | `js/derived.js` | `VOCAB_CARDS`、`CATEGORY_COUNTS`、`VOCAB_BY_CATEGORY`、排序 |
 | 狀態 | `js/dom.js` | `state`、`els`、storage、Toast、主題／語速／語尾 |
 | 音訊 | `js/audio.js` | `audioController`、泰語 voice、Google TTS 備援 |
+| 語速 | `js/tts.js` | 跨主程式／課程的朗讀語速設定與儲存 |
 | 詞典 | `js/dictionary.js` | `segmentThaiText`、`renderWordBreakdownHtml`、待補詞段 |
 | 篩選 | `js/filters.js` | `getFiltered*`、分類列、統計、聲調指南 |
 | 控制 | `js/controls.js` | `renderLoadMoreControls`、`enhanceRenderedControls` |
@@ -395,7 +397,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=20">
+  └─ <script type="module" src="app.js?v=21">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -759,7 +761,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 20）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 3）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v10`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v11`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -804,7 +806,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - 同源 GET：cache-first；若快取沒有，向網路要，成功後回填。
 - 導覽請求：快取優先；失敗時回退 `index.html` 或 `course.html`；口語實戰 Markdown 也在預快取中。
 - Google Fonts：cache-first runtime 快取；離線時若沒快取，使用系統字型。
-- `sw.js` 目前預快取 37 個檔案；`validate-pwa.ps1` 會檢查所有 `js/*.js`、`thai-*.js`、`app.js` 是否都在清單中。
+- `sw.js` 目前預快取 38 個檔案；`validate-pwa.ps1` 會檢查所有 `js/*.js`、`thai-*.js`、`app.js` 是否都在清單中。
 
 ### 10.3 更新 PWA
 
@@ -838,7 +840,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 | 命令 | 用途 | 成功輸出 |
 | :--- | :--- | :--- |
 | `powershell -ExecutionPolicy Bypass -File "tools\run-validation.ps1"` | 資料驗證 | `PASS` |
-| `powershell -ExecutionPolicy Bypass -File "tools\validate-pwa.ps1"` | PWA 靜態驗證 | `PWA PASS precache=37` |
+| `powershell -ExecutionPolicy Bypass -File "tools\validate-pwa.ps1"` | PWA 靜態驗證 | `PWA PASS precache=38` |
 | `powershell -ExecutionPolicy Bypass -File "tools\run-e2e.ps1"` | E2E：頁面／課程／互動／CSS／a11y／PWA／視覺 | `PASS` |
 | `powershell -ExecutionPolicy Bypass -File "tools\run-all.ps1"` | 資料驗證＋E2E | 全部 `PASS` |
 | `powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"` | 只跑視覺比對 | `Visual regression passed.` |
@@ -868,7 +870,7 @@ categoryGroups=8 unknownGroupCats=0 ungroupedCats=0
 courseCoreWords=60 missingCourseWords=0
 ```
 
-> 目前基準是 60 個核心詞、37 個預快取檔案；若你新增 `courseCore: true` 或新的預快取檔案，數字會增加，只要 `missingCourseWords=0` 且 `PWA PASS` 即可。
+> 目前基準是 60 個核心詞、38 個預快取檔案；若你新增 `courseCore: true` 或新的預快取檔案，數字會增加，只要 `missingCourseWords=0` 且 `PWA PASS` 即可。
 
 ### 11.4 E2E 內容
 
@@ -910,10 +912,10 @@ courseCoreWords=60 missingCourseWords=0
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=20` | `index.html` |
-| 課程頁（含口語實戰附錄） | `course.html?v=17` | `index.html` 連結、`course.html` 頁首 |
+| 主程式模組 | `app.js?v=21` | `index.html` |
+| 課程頁（含口語實戰附錄） | `course.html?v=18` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=3` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v10` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v11` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 

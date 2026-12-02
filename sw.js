@@ -1,4 +1,4 @@
-const CACHE_NAME = "thai-workshop-v10";
+const CACHE_NAME = "thai-workshop-v11";
 const FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
 
 const PRECACHE = [
@@ -39,6 +39,7 @@ const PRECACHE = [
   "./js/render-vocab.js",
   "./js/self-intro.js",
   "./js/tabs.js",
+  "./js/tts.js",
 ];
 
 self.addEventListener("install", (event) => {

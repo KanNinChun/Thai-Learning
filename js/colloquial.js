@@ -4,6 +4,7 @@ import { SITUATIONAL_DIALOGUES } from "../thai-dialogues.js";
 import { SLANG_ENTRIES } from "../thai-slang.js";
 import { SONG_LYRICS } from "../thai-lyrics.js";
 import { COLLOQUIAL_RESOURCE_SECTIONS } from "./colloquial-data.js";
+import { getSpeechRate } from "./tts.js";
 
 const THAI_RANGE = /[\u0E00-\u0E7F]/;
 const THAI_RUN = /[\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*[\u0E00-\u0E7F]?/g;
@@ -506,7 +507,7 @@ function bindTts() {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "th-TH";
     if (thaiVoice) utterance.voice = thaiVoice;
-    utterance.rate = 0.85;
+    utterance.rate = getSpeechRate();
     window.speechSynthesis.speak(utterance);
   });
 }

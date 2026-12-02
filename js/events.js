@@ -18,6 +18,7 @@ import {
   LYRICS_PAGE_SIZE,
 } from "./dom.js";
 import { audioController } from "./audio.js";
+import { cycleSpeechRate, formatSpeechRate } from "./tts.js";
 import {
   getGroupCategories,
   renderCategoryGroupBar,
@@ -91,8 +92,9 @@ import { generateSelfIntro } from "./self-intro.js";
 
     if (els.rateToggle) {
       els.rateToggle.addEventListener("click", () => {
-        state.slowRate = !state.slowRate;
+        state.speechRate = cycleSpeechRate(state.speechRate);
         applyRateToggle();
+        showToast("語速已設為 " + formatSpeechRate(state.speechRate));
       });
     }
 

@@ -92,7 +92,7 @@ import { state, showToast } from "./dom.js";
       this.stop();
       if (wasSameBtn) return;
 
-      const rate = state.slowRate ? 0.68 : 0.92;
+      const rate = state.speechRate || 0.8;
       if (btn) {
         btn.classList.add("is-speaking");
         this.activeBtn = btn;

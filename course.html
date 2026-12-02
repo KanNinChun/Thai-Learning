@@ -76,7 +76,7 @@
       <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">← 回主程式</a>
       <div class="min-w-0">
         <h1 class="text-base sm:text-lg font-bold">泰語 0 → 日常交流 新手完整課程</h1>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400">12 單元 · 發音到對話 · 泰文下方附羅馬拼音 · v17（2026-12-02）</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">12 單元 · 發音到對話 · 泰文下方附羅馬拼音 · v18（2026-12-02）</p>
       </div>
       <div class="flex-1"></div>
       <div class="flex items-center gap-2">
@@ -84,6 +84,7 @@
           <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="progressBar" class="h-full w-0 bg-teal-500 transition-all"></div></div>
           <div id="progressText" class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 text-right">0 / 12 單元</div>
         </div>
+        <button id="courseRateToggle" type="button" aria-label="切換朗讀語速" class="px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition"><span id="courseRateLabel">語速：0.8x</span></button>
         <button id="themeToggle" type="button" aria-label="切換深淺色" class="px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">🌓</button>
       </div>
     </div>
@@ -113,7 +114,7 @@
 
     <article class="space-y-6 min-w-0 max-w-full">
       <section id="start" class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">0 基礎 → 日常交流 · 課程版本 v17</span>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">0 基礎 → 日常交流 · 課程版本 v18</span>
         <h2 class="text-2xl sm:text-3xl font-bold mt-3">先讀這一頁，再開始 12 個單元</h2>
         <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">這份課程假設你完全沒學過泰文。目標不是背完整本字典，而是讓你能聽懂日常高頻句、用簡單但自然的泰語完成問候、自我介紹、點餐、購物、問路、住宿與看醫生。課程以「聽與說」為主，閱讀與書寫放在附錄，不影響你開口。</p>
         <div class="grid sm:grid-cols-3 gap-3 mt-5 text-sm">
@@ -634,6 +635,7 @@
     } from "./js/course-data.js";
     import { applyThaiLanguageTags } from "./js/a11y.js";
     import { mountColloquialResource } from "./js/colloquial.js";
+    import { getSpeechRate, cycleSpeechRate, formatSpeechRate } from "./js/tts.js";
 
     renderCourseCoreWords(document.getElementById("coreWordGrid"));
 
@@ -666,6 +668,19 @@
       localStorage.setItem("thai_workshop_theme_v1", document.documentElement.classList.contains("dark") ? "dark" : "light");
     });
 
+    const courseRateToggle = document.getElementById("courseRateToggle");
+    const courseRateLabel = document.getElementById("courseRateLabel");
+    function updateCourseRateLabel() {
+      if (courseRateLabel) courseRateLabel.textContent = "語速：" + formatSpeechRate(getSpeechRate());
+    }
+    updateCourseRateLabel();
+    if (courseRateToggle) {
+      courseRateToggle.addEventListener("click", () => {
+        cycleSpeechRate(getSpeechRate());
+        updateCourseRateLabel();
+      });
+    }
+
     let thaiVoice = null;
     function pickVoice() {
       const voices = speechSynthesis.getVoices();
@@ -682,7 +697,7 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "th-TH";
       if (thaiVoice) u.voice = thaiVoice;
-      u.rate = 0.85;
+      u.rate = getSpeechRate();
       speechSynthesis.speak(u);
     });
 

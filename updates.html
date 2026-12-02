@@ -39,7 +39,7 @@
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
       <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">← 回主程式</a>
-      <a href="course.html?v=17" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
+      <a href="course.html?v=18" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
       <div class="min-w-0">
         <h1 class="text-base sm:text-lg font-bold">更新記錄</h1>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">新增、改寫與移除內容一覽 · 2026-12-02</p>
@@ -74,6 +74,18 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400">3 個分類</p>
         </div>
       </div>
+    </section>
+
+    <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-tts-rate">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
+        <h2 id="update-tts-rate" class="text-lg sm:text-xl font-bold">朗讀語速可調整、預設放慢</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>新增共用的語速設定 <code>js/tts.js</code>，主程式、課程與口語實戰附錄的 🔊 朗讀都套用同一語速。</li>
+        <li>語速按鈕可循環 <code>0.6x → 0.7x → 0.8x → 0.9x → 1.0x</code>，選擇會存在瀏覽器；預設由原本偏快改為 <b>0.8x</b>。</li>
+        <li>課程頁表頭新增「語速」按鈕，修正原本課程朗讀固定 0.85x、無法調整的問題。課程版本升至 v18、Service Worker 快取升至 v11。</li>
+      </ul>
     </section>
 
     <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-colloquial-refactor">
@@ -194,7 +206,7 @@
     <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
       <a href="index.html" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">主程式</a>
       <span class="mx-2">·</span>
-      <a href="course.html?v=17" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
+      <a href="course.html?v=18" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
       <span class="mx-2">·</span>
       <a href="README.md" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">README</a>
     </div>

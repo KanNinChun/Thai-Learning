@@ -21,11 +21,11 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=20` |
-| 課程頁（含口語實戰附錄） | `course.html?v=17` |
+| 主程式入口 | `app.js?v=21` |
+| 課程頁（含口語實戰附錄） | `course.html?v=18` |
 | Tailwind CSS | `assets/tailwind.css?v=3` |
-| Service Worker 快取 | `thai-workshop-v10` |
-| PWA 預快取 | 37 個檔案 |
+| Service Worker 快取 | `thai-workshop-v11` |
+| PWA 預快取 | 38 個檔案 |
 
 ### 目前規模
 
@@ -141,7 +141,7 @@
 - 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 20）。
 - 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 16）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v10`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v11`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -297,7 +297,7 @@
 ### Step 5：驗證
 
 1. `tools/run-validation.ps1`：PASS、missing 0、`missingCourseWords=0`。
-2. `tools/validate-pwa.ps1`：`PWA PASS precache=37`（數字可能隨檔案增加）。
+2. `tools/validate-pwa.ps1`：`PWA PASS precache=38`（數字可能隨檔案增加）。
 3. `tools/run-e2e.ps1`：PASS（含 UI、CSS、a11y、PWA、更新記錄頁、視覺）。
 4. 手動開 index／course／colloquial 檢查新內容可顯示、朗讀、收藏與篩選。
 5. 手機 600px（或 DevTools 模擬 390px）無水平溢出。
@@ -329,6 +329,7 @@
 | `js/derived.js` | `VOCAB_CARDS`、分類計數、排序 | 不要操作 DOM |
 | `js/dom.js` | `state`、`els`、storage、Toast、主題／語速／語尾 | 不要放資料 |
 | `js/audio.js` | TTS 與備援音訊 | 不要放 UI 渲染 |
+| `js/tts.js` | 朗讀語速設定（主程式／課程共用） | 不要放播放邏輯 |
 | `js/dictionary.js` | 分詞、拆詞、待補詞段 | 不要放卡片資料 |
 | `js/filters.js` | 三層篩選、篩選列、統計、聲調指南 | 不要直接操作音訊 |
 | `js/controls.js` | 載入更多、全部顯示、無障礙補強 | 不要放篩選規則 |
@@ -378,7 +379,7 @@ powershell -ExecutionPolicy Bypass -File "tools\run-all.ps1"
 ```text
 PASS
 Thai Workshop data validation passed.
-PWA PASS precache=37
+PWA PASS precache=38
 Visual regression passed.
 PASS
 E2E smoke test passed: index + course (incl. colloquial appendix) + updates + UI + CSS + accessibility + PWA + visual.
@@ -411,7 +412,7 @@ courseCoreWords=60 missingCourseWords=0
 powershell -ExecutionPolicy Bypass -File "tools\validate-pwa.ps1"
 ```
 
-預期 `PWA PASS precache=37`。這會檢查：
+預期 `PWA PASS precache=38`。這會檢查：
 
 - manifest JSON、icons、start_url、display。
 - `sw.js` 的 `PRECACHE` 是否包含所有 `js/*.js`、`thai-*.js`、`app.js` 與 `js/colloquial-data.js`。
@@ -556,7 +557,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - 頁尾：852 卡 / 179 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=20；course ?v=17；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v10
+- index app.js?v=21；course ?v=18；assets/tailwind.css?v=3；CACHE_NAME=thai-workshop-v11
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。
