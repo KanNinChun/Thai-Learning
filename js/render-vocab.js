@@ -13,6 +13,13 @@ import { renderLoadMoreControls } from "./controls.js";
   function renderVocabSection() {
     const filtered = getFilteredVocab();
     const shown = filtered.slice(0, state.visibleCounts.vocab);
+    const searching = state.searchQuery.trim().length > 0;
+    if (els.vocabFilterPills) {
+      els.vocabFilterPills.classList.toggle("hidden", searching);
+    }
+    if (els.selfIntroCard) {
+      els.selfIntroCard.classList.toggle("hidden", searching);
+    }
 
     if (els.resultSummary && state.activeTab === "vocab") {
       const catText = state.category === "全部" ? "全部分類" : state.category;

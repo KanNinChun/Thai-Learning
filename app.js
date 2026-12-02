@@ -33,6 +33,15 @@ import { ensureMissingDetectorButton, collectMissingSegments } from "./js/dictio
 import { bindEvents } from "./js/events.js";
 import { applyActiveTab } from "./js/tabs.js";
 
+function syncHeaderHeight() {
+  const header = document.querySelector("header");
+  if (!header) return;
+  document.documentElement.style.setProperty(
+    "--app-header-h",
+    header.offsetHeight + "px",
+  );
+}
+
 function init() {
   dbgLog("init() 開始執行");
   loadFavorites();
@@ -58,6 +67,9 @@ function init() {
   );
   applyActiveTab();
   ensureMissingDetectorButton();
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight, { passive: true });
+  window.addEventListener("load", syncHeaderHeight);
   dbgLog("init() 完成", {
     vocabCount: VOCAB_CARDS.length,
     sentenceCount: PRACTICAL_SENTENCES.length,

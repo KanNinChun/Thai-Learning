@@ -197,6 +197,8 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       document.getElementById("panel-vocab") ||
       document.getElementById("vocabSection");
     els.vocabGrid = document.getElementById("vocabGrid");
+    els.vocabFilterPills = document.getElementById("vocabFilterPills");
+    els.selfIntroCard = document.getElementById("selfIntroCard");
     els.vocabLoadMoreWrap = document.getElementById("vocabLoadMoreWrap");
     els.sentencesSection =
       document.getElementById("panel-sentences") ||

@@ -27,7 +27,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/tailwind.css?v=7" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=8" />
   <style>
     body.hide-chinese .cn-text {
       opacity: 0;
@@ -265,7 +265,7 @@
   <!-- 主內容區 -->
   <main id="main-content" class="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-6 min-h-screen">
     <!-- 搜尋、收藏與隱藏中文控制列 -->
-    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-4">
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-4 md:sticky md:z-20" style="top: var(--app-header-h, 64px)">
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-1.5 w-full pl-3 pr-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 focus-within:ring-2 focus-within:ring-teal-500/40 focus-within:border-teal-500 transition">
@@ -355,13 +355,15 @@
         <div id="selfIntroOutput" class="mt-4 space-y-2"></div>
       </details>
 
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3">
+      <div id="vocabFilterCard" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3">
+        <div id="vocabFilterPills" class="space-y-3">
         <div id="categoryGroupBar" class="pill-scroll flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible pb-2 border-b border-slate-100 dark:border-slate-800"></div>
         <div id="categoryBar" class="pill-scroll flex flex-nowrap sm:flex-wrap items-center gap-2 min-h-[42px] overflow-x-auto sm:overflow-visible pb-1 sm:pb-0"></div>
 
         <div id="subCategoryRow" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
           <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1 shrink-0">細分面向：</span>
           <div id="subCategoryBar" class="pill-scroll flex flex-nowrap sm:flex-wrap items-center gap-1.5 min-w-0 flex-1 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0"></div>
+        </div>
         </div>
 
         <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -474,6 +476,6 @@
     class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-teal-600 text-white shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
   ></div>
 
-  <script type="module" src="app.js?v=27"></script>
+  <script type="module" src="app.js?v=28"></script>
 </body>
 </html>
