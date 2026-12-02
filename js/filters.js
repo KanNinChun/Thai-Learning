@@ -160,7 +160,12 @@ import {
   function renderCategoryBar() {
     if (!els.categoryBar) return;
     const showCounts = !state.searchQuery.trim();
-    const groupCats = getGroupCategories(state.categoryGroup);
+    const groupCats = getGroupCategories(state.categoryGroup)
+      .slice()
+      .sort(
+        (a, b) =>
+          (CATEGORY_COUNTS.get(b) || 0) - (CATEGORY_COUNTS.get(a) || 0),
+      );
     const visibleCats = ["全部", ...groupCats];
     if (!visibleCats.includes(state.category)) {
       state.category = "全部";
