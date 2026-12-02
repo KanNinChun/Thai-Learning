@@ -197,8 +197,8 @@
 
    在 GitHub 開 PR 合併；之後 `git switch main`、`git pull`。
 
-6. Release 由標籤觸發：`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、其他 zip）。
-7. 既有標籤 `V1`–`v5`；新版本延續編號（`v6`、`v7`…）。只 push commit 不會觸發 Release，必須 push 標籤：
+6. Release 由標籤觸發：`.github/workflows/release.yml` 在推送 `v*`／`V*` 標籤時自動建立 GitHub Release、產生 release notes，並附上 `thai-workshop-<tag>.zip`（排除 `.git`、`.github`、`.kilo`、`.vscode`、`tools/`、`start.bat`、其他 zip；同一標籤重複推送會覆蓋既有 Release，只保留一份 zip）。
+7. 既有標籤 `V1`–`v7`；新版本延續編號（`v7`、`v8`…）。只 push commit 不會觸發 Release，必須 push 標籤：
 
    ```powershell
    git tag v6
