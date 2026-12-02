@@ -7,6 +7,7 @@ import {
   applyTheme,
   applyHideChinese,
   applyRateToggle,
+  applySearchScope,
   applyGenderToggle,
   resetPaginationCounts,
   saveFavorites,
@@ -223,6 +224,17 @@ import { generateSelfIntro } from "./self-intro.js";
         state.searchQuery = "";
         els.searchInput.value = "";
         els.clearSearchBtn.classList.add("hidden");
+        resetPaginationCounts();
+        renderCurrentTab();
+      });
+    }
+
+    if (els.searchScopeBar) {
+      els.searchScopeBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-search-scope]");
+        if (!btn) return;
+        state.searchScope = btn.dataset.searchScope;
+        applySearchScope();
         resetPaginationCounts();
         renderCurrentTab();
       });

@@ -11,6 +11,7 @@ import {
   applyTheme,
   applyHideChinese,
   applyRateToggle,
+  applySearchScope,
   applyGenderToggle,
   updateFavoritesBadge,
   showToast,
@@ -40,6 +41,7 @@ function init() {
   applyTheme();
   applyHideChinese();
   applyRateToggle();
+  applySearchScope();
   applyGenderToggle();
   populateSelfIntroSelects();
   generateSelfIntro();

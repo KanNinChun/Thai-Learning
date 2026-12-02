@@ -53,6 +53,7 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
     sentenceTopic: "thai_workshop_sentence_topic_v1",
     sentenceSubTopic: "thai_workshop_sentence_subtopic_v1",
     slangSeverity: "thai_workshop_slang_severity_v1",
+    searchScope: "thai_workshop_search_scope_v1",
   };
   const PAGE_SIZE = 12;
   const SENTENCE_PAGE_SIZE = 10;
@@ -71,6 +72,7 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       safeStorage.get(STORAGE_KEYS.sentenceSubTopic) || "全部",
     slangSeverity: safeStorage.get(STORAGE_KEYS.slangSeverity) || "全部",
     searchQuery: "",
+    searchScope: safeStorage.get(STORAGE_KEYS.searchScope) || "all",
     favoritesOnly: false,
     hideChinese: safeStorage.get(STORAGE_KEYS.hideCn) === "1",
     speechRate: getSpeechRate(),
@@ -157,6 +159,7 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       document.getElementById("toneDrawerBody");
     els.closeToneDrawer = document.getElementById("closeToneDrawer");
     els.searchInput = document.getElementById("searchInput");
+    els.searchScopeBar = document.getElementById("searchScopeBar");
     els.clearSearchBtn = document.getElementById("clearSearchBtn");
     els.favoritesOnlyBtn = document.getElementById("favoritesOnlyBtn");
     els.favoritesCount =
@@ -297,6 +300,23 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
     setSpeechRate(rate);
   }
 
+  function applySearchScope() {
+    const scope = ["all", "th", "rom", "cn"].includes(state.searchScope)
+      ? state.searchScope
+      : "all";
+    state.searchScope = scope;
+    if (els.searchScopeBar) {
+      els.searchScopeBar
+        .querySelectorAll("[data-search-scope]")
+        .forEach((btn) => {
+          const on = btn.dataset.searchScope === scope;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+    }
+    safeStorage.set(STORAGE_KEYS.searchScope, scope);
+  }
+
   function applyGenderToggle() {
     const female = state.speakerGender === "female";
     if (els.genderLabel) {
@@ -335,10 +355,19 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       .replace(/khráp/g, "khâ");
     return { th: femaleTh, rom: femaleRom };
   }
-  function matchesSearch(parts) {
+  function matchesSearch(fields) {
     const q = state.searchQuery.trim().toLowerCase();
     if (!q) return true;
-    return parts.some((p) =>
+    const scope = ["all", "th", "rom", "cn"].includes(state.searchScope)
+      ? state.searchScope
+      : "all";
+    const pick = (key) =>
+      Array.isArray(fields && fields[key]) ? fields[key] : [];
+    const pools =
+      scope === "all"
+        ? [...pick("meta"), ...pick("th"), ...pick("rom"), ...pick("cn")]
+        : pick(scope);
+    return pools.some((p) =>
       String(p || "")
         .toLowerCase()
         .includes(q),
@@ -377,6 +406,7 @@ export {
   applyTheme,
   applyHideChinese,
   applyRateToggle,
+  applySearchScope,
   applyGenderToggle,
   convertGenderExample,
   matchesSearch,

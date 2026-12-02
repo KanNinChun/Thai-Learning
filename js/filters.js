@@ -37,7 +37,12 @@ import {
       ) {
         return false;
       }
-      return matchesSearch([sen.topic, sen.th, sen.rom, sen.cn]);
+      return matchesSearch({
+        meta: [sen.topic],
+        th: [sen.th],
+        rom: [sen.rom],
+        cn: [sen.cn],
+      });
     });
   }
   window.getFilteredSentences = getFilteredSentences;
@@ -51,13 +56,12 @@ import {
         );
         if (!hasFavLine) return false;
       }
-      const lineTexts = lines.flatMap((line) => [
-        line.speaker,
-        line.th,
-        line.rom,
-        line.cn,
-      ]);
-      return matchesSearch([dlg.title, dlg.scene, ...lineTexts]);
+      return matchesSearch({
+        meta: [dlg.title, dlg.scene, ...lines.map((line) => line.speaker)],
+        th: lines.map((line) => line.th),
+        rom: lines.map((line) => line.rom),
+        cn: lines.map((line) => line.cn),
+      });
     });
   }
 
@@ -75,17 +79,12 @@ import {
       ) {
         return false;
       }
-      return matchesSearch([
-        item.severity,
-        item.th,
-        item.rom,
-        item.cn,
-        item.literal,
-        item.usage,
-        item.exTh,
-        item.exRom,
-        item.exCn,
-      ]);
+      return matchesSearch({
+        meta: [item.severity],
+        th: [item.th, item.exTh],
+        rom: [item.rom, item.exRom],
+        cn: [item.cn, item.literal, item.usage, item.exCn],
+      });
     });
   }
   /**
@@ -100,8 +99,12 @@ import {
         );
         if (!hasFavLine) return false;
       }
-      const lineTexts = lines.flatMap((line) => [line.th, line.rom, line.cn]);
-      return matchesSearch([song.title, song.artist, song.url, ...lineTexts]);
+      return matchesSearch({
+        meta: [song.title, song.artist, song.url],
+        th: lines.map((line) => line.th),
+        rom: lines.map((line) => line.rom),
+        cn: lines.map((line) => line.cn),
+      });
     });
   }
 
@@ -350,124 +353,9 @@ import {
       counts.set(sub, (counts.get(sub) || 0) + 1);
     }
 
-    const preferredOrder = [
-      "食物名字 -> 肉類",
-      "食物名字 -> 蛋類",
-      "食物名字 -> 麵條",
-      "食物名字 -> 水果",
-      "街頭小吃與烤串",
-      "單點飯麵與湯品",
-      "餐廳點餐與甜點",
-      "水溫與冰塊",
-      "茶類與奶茶",
-      "咖啡飲品",
-      "果汁與冰沙",
-      "氣泡與酒精",
-      "奶類飲品",
-      "飲品總稱",
-      "辣度與重口",
-      "甜度調整",
-      "鹹淡程度",
-      "忌口不加料",
-      "餐具與器皿",
-      "紙巾與用餐協助",
-      "方向與路線",
-      "站點與路況",
-      "搭車與下車溝通",
-      "價格與議價",
-      "看款與試穿",
-      "伴手禮",
-      "付款方式",
-      "收據與裝袋",
-      "結帳買單",
-      "撩妹與誇獎",
-      "加聯絡方式與邀約",
-      "情感與人際互動",
-      "正向與鼓勵",
-      "疲憊／壓力／情緒起伏",
-      "力道與痠痛",
-      "按摩項目",
-      "臉部與神情",
-      "頭頸肩背腰",
-      "手腳與心",
-      "基礎數字",
-      "時段與時間點",
-      "幾點與鐘點",
-      "鐘點讀法",
-      "日期與週期",
-      "月份",
-      "年份與週期",
-      "星期",
-      "季節與天氣",
-      "基本顏色",
-      "核心家庭",
-      "親戚",
-      "國家",
-      "國籍",
-      "基本資料",
-      "常見職業",
-      "語言名稱",
-      "常見症狀",
-      "手機網路",
-      "銀行金錢",
-      "天氣現象",
-      "動物",
-      "自然景觀",
-      "食材",
-      "調味料",
-      "問候與感謝",
-      "道歉與請求",
-      "應對與確認",
-      "正向情緒",
-      "負向情緒",
-      "壓力與疲憊",
-      "安撫與鼓勵",
-      "工作任務",
-      "時間與安排",
-      "溝通與應對",
-      "日常動作",
-      "溝通與理解",
-      "外觀與大小",
-      "狀態與速度",
-      "程度",
-      "用餐狀態",
-      "行程與行李",
-      "並列與遞進",
-      "轉折與對比",
-      "因果與推論",
-      "條件與假設",
-      "時間與選擇",
-      "拒絕與有無",
-      "理解與狀態",
-      "購物餐飲感受",
-      "家事清潔",
-      "手機網路",
-      "金錢銀行",
-      "租屋生活",
-      "甜蜜暱稱",
-      "讚美外貌",
-      "讚美性格",
-      "撒嬌關心",
-      "約會互動",
-      "溝通磨合",
-      "禮貌與語氣",
-      "疑問與程度",
-      "時間與狀態",
-      "連接與指向",
-      "基本動作",
-      "一般常用",
-    ];
-
-    const orderedSubs = [];
-    for (const name of preferredOrder) {
-      if (counts.has(name)) {
-        orderedSubs.push({ name, count: counts.get(name) });
-        counts.delete(name);
-      }
-    }
-    for (const [name, count] of counts.entries()) {
-      orderedSubs.push({ name, count });
-    }
+    const orderedSubs = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, count]) => ({ name, count }));
 
     return [{ name: "全部", count: cardsInCat.length }, ...orderedSubs];
   }
@@ -569,16 +457,12 @@ import {
           }
         }
       }
-      return matchesSearch([
-        card.category,
-        getCardSubCategory(card),
-        card.th,
-        card.rom,
-        card.cn,
-        card.exTh,
-        card.exRom,
-        card.exCn,
-      ]);
+      return matchesSearch({
+        meta: [card.category, getCardSubCategory(card)],
+        th: [card.th, card.exTh],
+        rom: [card.rom, card.exRom],
+        cn: [card.cn, card.exCn],
+      });
     });
   }
 export {
