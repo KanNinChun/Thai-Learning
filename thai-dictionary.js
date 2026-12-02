@@ -1443,5 +1443,12 @@ Object.assign(THAI_DICTIONARY, {
   ทามมาย: { rom: "thaam-maai", cn: "為什麼（ทำไม 的裝可愛拼寫）" },
   สักครู่: { rom: "sàk khrûu", cn: "一下、片刻" },
   ถั่วลิสง: { rom: "thùa lí-sǒng", cn: "花生" },
+  ปัญหา: { rom: "pan-hǎa", cn: "問題" },
+  เถอะ: { rom: "thə̀", cn: "吧（口語勸誘句尾）" },
+  ร้าย: { rom: "ráai", cn: "壞、嚴重" },
+  เล่า: { rom: "lâo", cn: "說、講述" },
+  โกหก: { rom: "ko-hòk", cn: "說謊、騙人" },
+  เต้น: { rom: "tên", cn: "跳、心跳" },
+  อาทิตย์: { rom: "aa-thít", cn: "星期、週；星期日" },
 });
 export { THAI_DICTIONARY };

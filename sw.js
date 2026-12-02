@@ -1,4 +1,4 @@
-const CACHE_NAME = "thai-workshop-v3";
+const CACHE_NAME = "thai-workshop-v4";
 const FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
 
 const PRECACHE = [
