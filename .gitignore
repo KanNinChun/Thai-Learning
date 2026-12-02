@@ -9,3 +9,6 @@ desktop.ini
 
 # Archives
 *.zip
+
+# Build tooling cache (downloaded Tailwind CLI)
+tools/.cache/
