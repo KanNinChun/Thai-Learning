@@ -6056,7 +6056,7 @@ const MASSAGE_VOCAB = [
     BASE_VOCAB_BY_CATEGORY[cat].push(...EXTRA_VOCAB_BY_CATEGORY[cat]);
   });
 
-  // 從 THAI-COLLOQUIAL-RESOURCE.md 整理出的高頻口語詞卡。
+  // 從 js/colloquial-data.js 整理出的高頻口語詞卡。
   // 放在最後，避免既有 vocab-N id 位移。
   BASE_VOCAB_BY_CATEGORY["口語語氣與稱呼"] = [
     {

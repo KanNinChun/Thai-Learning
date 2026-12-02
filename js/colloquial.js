@@ -3,6 +3,7 @@ import { PRACTICAL_SENTENCES } from "../thai-sentences.js";
 import { SITUATIONAL_DIALOGUES } from "../thai-dialogues.js";
 import { SLANG_ENTRIES } from "../thai-slang.js";
 import { SONG_LYRICS } from "../thai-lyrics.js";
+import { COLLOQUIAL_RESOURCE_MARKDOWN } from "./colloquial-data.js";
 
 const THAI_RANGE = /[\u0E00-\u0E7F]/;
 const THAI_RUN = /[\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*[\u0E00-\u0E7F]?/g;
@@ -650,9 +651,10 @@ function bindTts() {
 }
 
 /**
- * Render THAI-COLLOQUIAL-RESOURCE.md into the course appendix.
- * English "Natural English" is translated to Chinese at render time,
- * the English "Literal" column is hidden, and duplicate rows are skipped.
+ * Render the colloquial resource data (bundled in js/colloquial-data.js)
+ * into the course appendix. The English "Natural English" column is
+ * translated to Chinese at render time, the English "Literal" column is
+ * hidden, and duplicate rows are skipped.
  */
 export async function mountColloquialResource({
   contentEl,
@@ -669,13 +671,7 @@ export async function mountColloquialResource({
 
   addCourseExisting();
   statusEl.textContent = "載入口語實戰資源中…";
-  const response = await fetch("./THAI-COLLOQUIAL-RESOURCE.md", {
-    cache: "no-cache",
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-  const markdown = await response.text();
-  const sections = parseMarkdown(markdown);
+  const sections = parseMarkdown(COLLOQUIAL_RESOURCE_MARKDOWN);
   const stats = { skipped: 0, seen: new Set() };
   contentEl.innerHTML = renderSections(sections, collapsibleSections, stats);
   if (tocEl) buildToc(tocEl, sections);

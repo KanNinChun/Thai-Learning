@@ -9,6 +9,7 @@
 <script type="module">
   import { THAI_WORKSHOP_DATA as d } from "../thai-data.js";
   import { segmentThaiText } from "../js/dictionary.js";
+  import { COLLOQUIAL_RESOURCE_MARKDOWN } from "../js/colloquial-data.js";
 
   const out = document.getElementById("out");
   const vocabTh = new Set();
@@ -30,9 +31,7 @@
   }
   const dictionaryTh = new Set(Object.keys(d.THAI_DICTIONARY));
 
-  const response = await fetch("../THAI-COLLOQUIAL-RESOURCE.md");
-  const markdown = await response.text();
-  const lines = markdown.split(/\r?\n/);
+  const lines = COLLOQUIAL_RESOURCE_MARKDOWN.split(/\r?\n/);
 
   let section = "";
   const entries = [];
