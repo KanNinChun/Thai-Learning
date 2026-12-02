@@ -257,8 +257,12 @@ import { getSpeechRate, setSpeechRate, formatSpeechRate } from "./tts.js";
       root.classList.remove("dark");
       if (els.themeLabel) els.themeLabel.textContent = "淺色模式";
     }
-    if (els.themeIconMoon) els.themeIconMoon.classList.toggle("hidden", isDark);
-    if (els.themeIconSun) els.themeIconSun.classList.toggle("hidden", !isDark);
+    document
+      .querySelectorAll('[data-theme-icon="moon"]')
+      .forEach((el) => el.classList.toggle("hidden", isDark));
+    document
+      .querySelectorAll('[data-theme-icon="sun"]')
+      .forEach((el) => el.classList.toggle("hidden", !isDark));
     safeStorage.set(STORAGE_KEYS.theme, state.theme);
   }
 

@@ -65,12 +65,12 @@ import { generateSelfIntro } from "./self-intro.js";
       });
     }
 
-    if (els.themeToggle) {
-      els.themeToggle.addEventListener("click", () => {
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
         applyTheme();
       });
-    }
+    });
 
     if (els.favoritesOnlyBtn) {
       els.favoritesOnlyBtn.addEventListener("click", () => {

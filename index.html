@@ -27,7 +27,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/tailwind.css?v=6" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=7" />
   <style>
     body.hide-chinese .cn-text {
       opacity: 0;
@@ -117,13 +117,14 @@
           </p>
         </div>
         <button
-          id="themeToggle"
+          id="themeToggleMobile"
           type="button"
+          data-theme-toggle
           aria-label="切換深色或淺色主題"
-          class="shrink-0 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
+          class="sm:hidden shrink-0 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
         >
-          <span id="themeIconMoon" aria-hidden="true">🌙</span>
-          <span id="themeIconSun" class="hidden" aria-hidden="true">☀️</span>
+          <span data-theme-icon="moon" aria-hidden="true">🌙</span>
+          <span data-theme-icon="sun" class="hidden" aria-hidden="true">☀️</span>
         </button>
       </div>
 
@@ -155,6 +156,17 @@
           class="shrink-0 inline-flex items-center justify-center min-h-10 whitespace-nowrap px-3.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
         >
           五聲調參考
+        </button>
+
+        <button
+          id="themeToggle"
+          type="button"
+          data-theme-toggle
+          aria-label="切換深色或淺色主題"
+          class="hidden sm:inline-flex shrink-0 items-center justify-center p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 transition cursor-pointer"
+        >
+          <span id="themeIconMoon" data-theme-icon="moon" aria-hidden="true">🌙</span>
+          <span id="themeIconSun" data-theme-icon="sun" class="hidden" aria-hidden="true">☀️</span>
         </button>
       </div>
     </div>
@@ -462,6 +474,6 @@
     class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-teal-600 text-white shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
   ></div>
 
-  <script type="module" src="app.js?v=26"></script>
+  <script type="module" src="app.js?v=27"></script>
 </body>
 </html>
