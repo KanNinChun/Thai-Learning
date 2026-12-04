@@ -21,10 +21,10 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=40` |
+| 主程式入口 | `app.js?v=41` |
 | 課程頁（含口語實戰附錄） | `course.html?v=19` |
 | Tailwind CSS | `assets/tailwind.css?v=8` |
-| Service Worker 快取 | `thai-workshop-v32` |
+| Service Worker 快取 | `thai-workshop-v33` |
 | PWA 預快取 | 38 個檔案 |
 
 ### 目前規模
@@ -138,7 +138,7 @@
 8. **中文翻譯要自然口語、意思對得上**：先理解泰文原意，再用台灣／香港人日常會講的中文改寫，不要逐字直譯或課本腔。名詞、動作、語氣（禮貌／撒嬌／抱怨）都要與原文一致。例如 `非常好吃`→`超好吃`、`您是否要一起前往`→`要不要一起去`；避免「非常、十分、您、是否、因此、然而、予以、進行」等書面腔，除非情境真的需要正式語氣。
 9. **不可重複**：新增句型前，先確認不是既有句型或單字例句的翻版；驗證會檢查 `dupeSentences=0`、`sentenceVocabOverlap=0`。要表達同一個意思時，改用不同的自然說法，不要複製貼上。
 10. **同一中文釋義不可對應多張不同泰文卡**：近義詞要用括號區分（例：`เริ่ม`「開始（做某事）」、`เริ่มต้น`「開始、起步」；`วิงเวียน`「頭暈（書面）」、`เวียนหัว`「頭暈（口語）」）。驗證會檢查 `dupeMeanings=0`。
-11. **分類不要重疊**：新詞優先放進既有分類；不要一直新增混合分類。像「日常必備」「旅遊生存」這種跨類型分類，必須用 `SUBCATEGORY_BY_TH` 細分（動詞／形容詞／家居用品、求助／方向／問句）。
+11. **分類不要重疊**：新詞優先放進既有分類；不要一直新增混合分類，也不要用與上層分類同名的細分（例如上層已有「常用形容詞」，就不要在別的混合分類再放一個「常用形容詞」細分）。每個詞只放在一個正確分類，動詞歸動詞、形容詞歸形容詞、用品歸用品。
 12. **以短期旅遊／日常聊天為主**：優先能直接用於點餐、問路、購物、住宿、求助、寒暄的句子；不要加入長期定居、辦公、開戶、繳費等對旅客用處低的內容。
 13. **句子要完整可學**：實用句型以當地人真的會說的完整句為主（可含 `ครับ/ค่ะ/นะ`），不要只寫關鍵詞或半句；新增後要能同時學到單詞與整句用法。
 14. **交付前全量檢查**：不只看新加的句型，單字例句、對話、俚語、歌詞與口語附錄的中文也要用同一標準掃一遍；發現直譯、死板、重複或意思對不上就改。
@@ -148,7 +148,7 @@
 - 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 20）。
 - 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 16）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v32`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v33`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -565,7 +565,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - 頁尾：962 卡 / 265 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=40；course ?v=18；assets/tailwind.css?v=8；CACHE_NAME=thai-workshop-v32
+- index app.js?v=41；course ?v=18；assets/tailwind.css?v=8；CACHE_NAME=thai-workshop-v33
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。
