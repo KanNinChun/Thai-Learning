@@ -72,8 +72,24 @@
     .update-entry { scroll-margin-top: 96px; }
     .update-path { word-break: break-word; }
     .update-count { white-space: nowrap; }
-    .updates-filter-pill.is-active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    html.dark .updates-filter-pill.is-active { background: #f1f5f9; color: #0f172a; border-color: #f1f5f9; }
+    .updates-filter-pill.is-active {
+      background: #0d9488;
+      color: #fff;
+      border-color: #0d9488;
+    }
+    html.dark .updates-filter-pill.is-active {
+      background: #14b8a6;
+      color: #042f2e;
+      border-color: #14b8a6;
+    }
+    .updates-filter-pill.is-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
@@ -146,7 +162,10 @@
       <ul class="space-y-2 text-sm leading-6">
         <li>移除「ๆ（疊字號）」單字卡；疊字仍會正常拆解與朗讀，但不會再出現在單字卡列表。</li>
         <li>「餐具與用餐」併入「家居用品」；「付款與找零」併入「購物議價」；子分類「工作生活」改名為「工作與通訊」，避免與上層分類同名。</li>
+        <li>「語言」分類移到「生活日常」群組，不再放在「工作」。</li>
+        <li>篩選切換改為先更新篩選列、延後單字卡渲染，降低 Interaction to Next Paint（INP）。</li>
         <li>更新紀錄頁新增：日期下拉篩選（含每日筆數）、可點擊日期標題只看當天、類型＋日期可組合、清除篩選、回到頂部按鈕。</li>
+        <li>篩選在該日期沒有資料時會自動停用該類型並回到「全部」；完全沒有結果時顯示提示；選中樣式改為一致的 teal，回到頂部按鈕改為高對比。</li>
       </ul>
     </section>
 
@@ -447,6 +466,7 @@
       </ul>
     </section>
 
+      <p id="updatesEmptyState" hidden class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">這個日期沒有符合條件的更新。</p>
     <p id="updatesFootnote" class="text-xs text-slate-500 dark:text-slate-400">此頁只列主要內容變更；完整資料請以 <a class="text-teal-600 dark:text-teal-400 font-semibold hover:underline" href="tools/validate.html">tools/validate.html</a> 的驗證結果為準。</p>
   </main>
 
@@ -460,7 +480,7 @@
     </div>
   </footer>
 
-  <button id="backToTopBtn" type="button" aria-label="回到頂部" class="hidden fixed bottom-20 right-5 z-50 w-11 h-11 rounded-full border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 text-slate-600 dark:text-slate-200 shadow-lg backdrop-blur hover:border-teal-400 hover:text-teal-600 dark:hover:text-teal-300 transition">↑</button>
+  <button id="backToTopBtn" type="button" aria-label="回到頂部" class="hidden fixed bottom-20 right-5 z-50 w-12 h-12 rounded-full border border-teal-500/30 bg-teal-600 text-white shadow-lg shadow-teal-900/30 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-400/70 transition text-xl font-bold">↑</button>
 
   <script>
     document.getElementById("themeToggle")?.addEventListener("click", () => {
@@ -519,6 +539,7 @@
       const summary = document.getElementById("updatesFilterSummary");
       const dateSelect = document.getElementById("updatesDateFilter");
       const clearBtn = document.getElementById("updatesClearFilter");
+      const emptyState = document.getElementById("updatesEmptyState");
       if (!bar) return;
       const pills = Array.from(bar.querySelectorAll("[data-update-filter]"));
       let active = "all";
@@ -548,6 +569,19 @@
       }
 
       function apply() {
+        const base = entries.filter(
+          (el) => activeDate === "all" || dateOf(el) === activeDate,
+        );
+        const countFor = (type) =>
+          type === "all"
+            ? base.length
+            : base.filter((el) => typeOf(el) === type).length;
+
+        // 若目前選取的類型在這個日期沒有資料，自動回到「全部」。
+        if (active !== "all" && countFor(active) === 0) {
+          active = "all";
+        }
+
         let shown = 0;
         entries.forEach((el) => {
           const typeOk = active === "all" || typeOf(el) === active;
@@ -562,22 +596,17 @@
           ).some((el) => !el.hidden);
           group.hidden = !hasVisible;
         });
-        const base = entries.filter(
-          (el) => activeDate === "all" || dateOf(el) === activeDate,
-        );
         pills.forEach((pill) => {
-          const on = pill.dataset.updateFilter === active;
+          const type = pill.dataset.updateFilter;
+          const count = countFor(type);
+          const on = type === active;
+          const disabled = type !== "all" && count === 0;
           pill.classList.toggle("is-active", on);
+          pill.classList.toggle("is-disabled", disabled);
+          pill.disabled = disabled;
           pill.setAttribute("aria-pressed", on ? "true" : "false");
           const countEl = pill.querySelector("[data-filter-count]");
-          if (countEl) {
-            const type = pill.dataset.updateFilter;
-            const count =
-              type === "all"
-                ? base.length
-                : base.filter((el) => typeOf(el) === type).length;
-            countEl.textContent = "(" + count + ")";
-          }
+          if (countEl) countEl.textContent = "(" + count + ")";
         });
         if (summary) {
           const dateLabel = activeDate === "all" ? "全部日期" : activeDate;
@@ -590,6 +619,7 @@
             dateLabel +
             "，依日期由新到舊、同日依類型排序）";
         }
+        if (emptyState) emptyState.hidden = shown !== 0;
       }
 
       pills.forEach((pill) => {

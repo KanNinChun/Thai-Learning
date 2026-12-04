@@ -249,6 +249,11 @@ const CHANGELOG_ENTRIES = [
       summary:
         "移除不應出現在單字卡的「ๆ」疊字號卡；將「餐具與用餐」併入「家居用品」、「付款與找零」併入「購物議價」，並把子分類「工作生活」改名為「工作與通訊」；更新紀錄頁新增日期篩選、可點日期標題與回到頂部按鈕。",
     },
+    {
+      date: "2026-12-04",
+      summary:
+        "把「語言」分類移到「生活日常」群組；篩選切換改為先更新篩選列、延後單字卡渲染，降低 Interaction to Next Paint（INP）。",
+    },
   ];
 
   const CATEGORIES = [
@@ -338,6 +343,7 @@ const CHANGELOG_ENTRIES = [
         "天氣",
         "自然與動物",
         "家居用品",
+        "語言",
       ],
     },
     { name: "出行", categories: ["交通旅遊", "問路與乘車", "緊急求助"] },
@@ -345,7 +351,7 @@ const CHANGELOG_ENTRIES = [
       name: "人際",
       categories: ["感情社交", "情緒狀態", "情侶用語", "按摩用語", "身體部位"],
     },
-    { name: "工作", categories: ["工作生活", "職業", "語言"] },
+    { name: "工作", categories: ["工作生活", "職業"] },
     {
       name: "口語實戰",
       categories: ["口語語氣與稱呼", "口語生活與社交", "口語高頻與流行"],

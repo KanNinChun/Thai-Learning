@@ -41,6 +41,20 @@ import { renderSlangSection } from "./render-slang.js";
 import { renderLyricsSection } from "./render-lyrics.js";
 import { applyActiveTab, resetAllFilters, renderCurrentTab } from "./tabs.js";
 import { generateSelfIntro } from "./self-intro.js";
+  let pendingVocabRender = 0;
+
+  /**
+   * 篩選變更時先更新篩選列，讓畫面立即回應，
+   * 再把較重的單字卡渲染延後到下一次繪製後，避免 Interaction to Next Paint 過高。
+   */
+  function scheduleVocabRender() {
+    if (pendingVocabRender) return;
+    pendingVocabRender = window.requestAnimationFrame(() => {
+      pendingVocabRender = 0;
+      window.setTimeout(() => renderVocabSection(), 0);
+    });
+  }
+
   function bindEvents() {
     if (els.backToTopBtn) {
       const updateBackToTop = () => {
@@ -162,7 +176,7 @@ import { generateSelfIntro } from "./self-intro.js";
         renderCategoryGroupBar();
         renderCategoryBar();
         renderSubCategoryBar();
-        renderVocabSection();
+        scheduleVocabRender();
       });
     }
 
@@ -177,7 +191,7 @@ import { generateSelfIntro } from "./self-intro.js";
         resetPaginationCounts();
         renderCategoryBar();
         renderSubCategoryBar();
-        renderVocabSection();
+        scheduleVocabRender();
       });
     }
 
@@ -276,7 +290,7 @@ import { generateSelfIntro } from "./self-intro.js";
         safeStorage.set(STORAGE_KEYS.subCategory, state.subCategory);
         resetPaginationCounts();
         renderSubCategoryBar();
-        renderVocabSection();
+        scheduleVocabRender();
       });
     }
 
