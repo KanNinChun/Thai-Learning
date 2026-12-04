@@ -762,9 +762,9 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 
 每次變更完成前：
 
-- [ ] 更新 `index.html` 的 `app.js?v=N`（目前 44）。
-- [ ] 更新課程連結與課程頁版本（目前 16）。
-- [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 8）。
+- [ ] 更新 `index.html` 的 `app.js?v=N`（目前 45；modulepreload 也要同步）。
+- [ ] 更新課程連結與課程頁版本（目前 22）。
+- [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 9）。
 - [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v40`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
