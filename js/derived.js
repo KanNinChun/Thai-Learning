@@ -582,6 +582,27 @@ const THAI_DATA = THAI_WORKSHOP_DATA;
   /**
    * 整合各分類單字卡並去除重複泰文／羅馬拼音＋中文組合。
    */
+  /**
+   * 以泰文單字產生穩定、可重現的卡片 ID（cyrb53，64-bit）。
+   * 分類或陣列順序改變時，收藏不會再錯位。
+   */
+  function stableVocabId(th) {
+    let h1 = 0xdeadbeef;
+    let h2 = 0x41c6ce57;
+    for (let i = 0; i < th.length; i += 1) {
+      const ch = th.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 =
+      Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+      Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 =
+      Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+      Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+  }
+
   function buildAllVocabCards() {
     const cards = [];
     const seenTh = new Set();
@@ -606,9 +627,12 @@ const THAI_DATA = THAI_WORKSHOP_DATA;
       }
 
       const refinedCategory = REFINED_CATEGORY_BY_TH[cleanTh] || cat;
+      const order = idCounter++;
 
       const cardObj = {
-        id: `vocab-${idCounter++}`,
+        id: `vocab-${stableVocabId(cleanTh)}`,
+        legacyId: `vocab-${order}`,
+        order,
         category: refinedCategory,
         subCategory: "一般常用",
         th: cleanTh,
@@ -650,9 +674,7 @@ const THAI_DATA = THAI_WORKSHOP_DATA;
     numberCards.sort((a, b) => {
       const rankDiff = getNumberSortRank(a) - getNumberSortRank(b);
       if (rankDiff !== 0) return rankDiff;
-      return (
-        Number(a.id.replace("vocab-", "")) - Number(b.id.replace("vocab-", ""))
-      );
+      return a.order - b.order;
     });
 
     const merged = [...numberCards, ...otherCards];
@@ -660,10 +682,7 @@ const THAI_DATA = THAI_WORKSHOP_DATA;
       if (a.category === "數字時間" && b.category === "數字時間") {
         const rankDiff = getNumberSortRank(a) - getNumberSortRank(b);
         if (rankDiff !== 0) return rankDiff;
-        return (
-          Number(a.id.replace("vocab-", "")) -
-          Number(b.id.replace("vocab-", ""))
-        );
+        return a.order - b.order;
       }
 
       const attrA = getAttributeSortKey(a);
@@ -679,9 +698,7 @@ const THAI_DATA = THAI_WORKSHOP_DATA;
       const catB = targetCats.indexOf(b.category);
       if (catA !== catB) return catA - catB;
 
-      return (
-        Number(a.id.replace("vocab-", "")) - Number(b.id.replace("vocab-", ""))
-      );
+      return a.order - b.order;
     });
 
     return merged;

@@ -18,6 +18,7 @@
   <pre id="out">執行中…</pre>
   <script type="module">
     import { THAI_WORKSHOP_DATA as d } from "../thai-data.js";
+    import { VOCAB_CARDS } from "../js/derived.js";
     import {
       COURSE_CORE_WORDS,
       MISSING_COURSE_WORDS,
@@ -54,6 +55,7 @@
     d.SITUATIONAL_DIALOGUES.forEach((s) => ids.push(s.id));
     d.SLANG_ENTRIES.forEach((s) => ids.push(s.id));
     d.SONG_LYRICS.forEach((s) => ids.push(s.id));
+    VOCAB_CARDS.forEach((c) => ids.push(c.id));
     const dupeIds = ids.length - new Set(ids).size;
 
     const texts = [];

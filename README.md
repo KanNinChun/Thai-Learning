@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=44`、課程連結 `course.html?v=20`、CSS `assets/tailwind.css?v=8`。
+- 確認主程式版本：`index.html` 的 `app.js?v=45`、課程連結 `course.html?v=20`、CSS `assets/tailwind.css?v=8`。
 
 ---
 
@@ -176,7 +176,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - **三層篩選**：分類群組 → 主分類 → 細分面向。
 - **口語實戰群組**：語氣與稱呼、生活與社交、高頻與流行 3 個分類，共 198 張口語詞卡；原本 7 個分類已合併。
 - **搜尋**：支援泰文、羅馬拼音、中文與例句；輸入後 90ms debounce。
-- **收藏**：只存在瀏覽器，可只看收藏；卡片 id 為 `vocab-N`。
+- **收藏**：只存在瀏覽器，可只看收藏；單字卡 id 為穩定 `vocab-<hash>`（由泰文生成），舊 `vocab-N` 收藏會自動遷移。
 - **隱藏中文**：滑鼠移入或觸控按住可暫時顯示中文。
 - **慢速語音**：TTS 語速切換，設定會記住。
 - **語尾切換**：男 `ครับ/ผม`、女 `ค่ะ/ฉัน`；套用到單字例句與句型。
@@ -399,7 +399,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=44">
+  └─ <script type="module" src="app.js?v=45">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -444,7 +444,7 @@ course.html
 
 - `js/dom.js` 的 `state` 保存目前分頁、篩選、搜尋、收藏、主題、語速、語尾等。
 - 需要跨重新整理保存的值寫入 `localStorage`。
-- 收藏用 id 儲存，因此 **id 穩定性很重要**，不要在中間插入單字卡。
+- 收藏用 id 儲存；單字卡 id 已改為泰文 hash 的穩定 id，分類調整不再錯位，舊 `vocab-N` 會自動遷移。
 
 ### 6.4 TTS 流程
 
@@ -482,7 +482,7 @@ course.html（附錄 B：口語實戰資源）
        └─ 搜尋、隱藏已收錄、目錄 scroll spy
 ```
 
-- 口語資源 **不寫入** `THAI_WORKSHOP_DATA`，也不新增 `vocab-N` 或句型 id；Markdown 是唯一來源。
+- 口語資源 **不寫入** `THAI_WORKSHOP_DATA`，也不新增單字卡或句型 id；Markdown 是唯一來源。
 - 若某個口語項目要升級成正式單字卡／句型，才依第 8 節流程加入資料層，並先確認不重複。
 - 課程頁與 `.md` 都列入 `sw.js` 預快取，離線可用。
 
@@ -590,8 +590,9 @@ course.html（附錄 B：口語實戰資源）
 
 ### 7.7 ID 穩定性（重要）
 
-- 單字卡 id 由 `CATEGORIES` 順序＋陣列順序生成（`vocab-N`）。
-- **不要在既有分類陣列中間插入新卡**；會讓後續 id 位移，收藏對應錯亂。
+- 單字卡 id 由泰文 hash 生成（`vocab-<hash>`），分類／順序改變不影響收藏。
+- 每張卡另有 `legacyId`（舊 `vocab-N`），只用於載入時遷移舊收藏。
+- 仍避免在既有分類中間插入，以維持顯示順序與 `legacyId` 對應。
 - 新增分類請加在 `CATEGORIES` 與 `BASE_VOCAB_BY_CATEGORY` 的**末端**。
 - 若一定要在既有分類新增卡片，請預期該分類之後的 id 會位移；發佈後避免這樣做。
 - 句型／對話／俚語／歌詞的 `id` 必須唯一；新增請用未使用過的 id。
@@ -611,7 +612,7 @@ course.html（附錄 B：口語實戰資源）
 
 ### 修改前必讀
 
-- 不要在中間插入單字卡；id 會位移，收藏會錯亂。
+- 不要在既有分類中間插入單字卡；會影響顯示順序（收藏已用穩定 id，不會錯位）。
 - 新增泰文一定要補 `THAI_DICTIONARY`，`missingDictionaryCount` 必須為 0。
 - 不要用單字母殘段補詞典（`ย`、`ง`、`ก`、`ป` 等）。
 - 改 JS／課程／CSS／PWA 預快取檔案時，要升對應版本。
@@ -764,7 +765,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 44）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 8）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v37`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v38`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -916,10 +917,10 @@ courseCoreWords=60 missingCourseWords=0
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=44` | `index.html` |
+| 主程式模組 | `app.js?v=45` | `index.html` |
 | 課程頁（含口語實戰附錄） | `course.html?v=20` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=8` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v37` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v38` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 
@@ -1018,7 +1019,7 @@ courseCoreWords=60 missingCourseWords=0
 | `thai_course_progress_v1` | 課程單元進度 | `[]` |
 
 - 清除瀏覽器網站資料會重設所有狀態。
-- 收藏依 id 儲存；id 位移會讓收藏對應錯誤，請遵守 ID 規則。
+- 收藏依 id 儲存；單字卡使用穩定 hash id，分類合併不會再讓收藏錯位。
 
 ---
 

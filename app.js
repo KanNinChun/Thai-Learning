@@ -13,6 +13,8 @@ import {
   applyRateToggle,
   applySearchScope,
   applyGenderToggle,
+  state,
+  saveFavorites,
   updateFavoritesBadge,
   showToast,
   dbgLog,
@@ -67,9 +69,36 @@ function revealApp() {
   });
 }
 
+/**
+ * 舊版單字卡使用 `vocab-N`，分類調整後會位移。
+ * 新卡片改用泰文 hash 的穩定 ID；這裡把舊收藏一次性轉換過去。
+ */
+function migrateLegacyFavorites() {
+  const legacyMap = new Map();
+  for (const card of VOCAB_CARDS) {
+    if (card.legacyId) legacyMap.set(card.legacyId, card.id);
+  }
+  let changed = false;
+  const next = new Set();
+  for (const id of state.favorites) {
+    if (/^vocab-\d+$/.test(id)) {
+      const stable = legacyMap.get(id);
+      if (stable) next.add(stable);
+      changed = true;
+    } else {
+      next.add(id);
+    }
+  }
+  if (changed) {
+    state.favorites = next;
+    saveFavorites();
+  }
+}
+
 function init() {
   dbgLog("init() 開始執行");
   loadFavorites();
+  migrateLegacyFavorites();
   cacheElements();
   updateStatsTexts();
   applyTheme();
