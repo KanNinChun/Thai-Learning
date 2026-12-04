@@ -84,8 +84,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 頁面 | 網址 |
 | :--- | :--- |
 | 主程式 | `http://127.0.0.1:5500/index.html` |
-| 新手課程 | `http://127.0.0.1:5500/course.html?v=20` |
-| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=20#colloquial-resource` |
+| 新手課程 | `http://127.0.0.1:5500/course.html?v=22` |
+| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=22#colloquial-resource` |
 | 更新記錄 | `http://127.0.0.1:5500/updates.html` |
 | 資料驗證 | `http://127.0.0.1:5500/tools/validate.html` |
 | 無障礙檢查 | `http://127.0.0.1:5500/tools/a11y-check.html` |
@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=45`、課程連結 `course.html?v=20`、CSS `assets/tailwind.css?v=8`。
+- 確認主程式版本：`index.html` 的 `app.js?v=45`、課程連結 `course.html?v=22`、CSS `assets/tailwind.css?v=9`。
 
 ---
 
@@ -713,7 +713,7 @@ course.html（附錄 B：口語實戰資源）
    ```powershell
    powershell -ExecutionPolicy Bypass -File "tools\build-css.ps1"
    ```
-7. 把 `assets/tailwind.css?v=8` 升版。
+7. 把 `assets/tailwind.css?v=9` 升版。
 8. 跑 `tools/css-check.html`、`tools/ui-check.html`、`tools/a11y-check.html`。
 9. 確認畫面後更新視覺基準（見 8.11）。
 
@@ -765,7 +765,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 44）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 8）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v38`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v40`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -775,7 +775,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 
 ## 9. 樣式與 Tailwind
 
-- 正式頁面只載入 `assets/tailwind.css?v=8`，不再使用 CDN。
+- 正式頁面只載入 `assets/tailwind.css?v=9`，不再使用 CDN。
 - Tailwind 設定在 `tailwind.config.js`：
   - `darkMode: "class"`
   - content：`index.html`、`course.html`、`app.js`、`js/**/*.js`
@@ -918,9 +918,9 @@ courseCoreWords=60 missingCourseWords=0
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
 | 主程式模組 | `app.js?v=45` | `index.html` |
-| 課程頁（含口語實戰附錄） | `course.html?v=20` | `index.html` 連結、`course.html` 頁首 |
-| Tailwind CSS | `assets/tailwind.css?v=8` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v38` | `sw.js` |
+| 課程頁（含口語實戰附錄） | `course.html?v=22` | `index.html` 連結、`course.html` 頁首 |
+| Tailwind CSS | `assets/tailwind.css?v=9` | `index.html`、`course.html` |
+| Service Worker 快取 | `thai-workshop-v40` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 

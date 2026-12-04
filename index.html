@@ -41,7 +41,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/tailwind.css?v=8" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=9" />
   <style>
     body.hide-chinese .cn-text {
       opacity: 0;
@@ -61,6 +61,21 @@
       scrollbar-width: none;
     }
     .pill-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--app-header-h, 96px);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    body {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      width: 0;
+      height: 0;
       display: none;
     }
     :focus-visible {
@@ -267,7 +282,7 @@
       </div>
 
       <div class="pill-scroll w-full sm:w-auto -mx-3 px-3 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center gap-2 justify-start sm:justify-end overflow-x-auto sm:overflow-visible pb-1 sm:pb-0">
-        <a href="course.html?v=20" class="shrink-0 inline-flex items-center justify-center min-h-10 whitespace-nowrap px-3.5 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">🎓 新手課程</a>
+        <a href="course.html?v=22" class="shrink-0 inline-flex items-center justify-center min-h-10 whitespace-nowrap px-3.5 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">🎓 新手課程</a>
         <a href="updates.html" class="shrink-0 inline-flex items-center justify-center min-h-10 whitespace-nowrap px-3.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">📝 更新記錄</a>
         <button
           id="rateToggle"
@@ -311,7 +326,7 @@
 
     <!-- 主分頁導覽列 -->
     <div class="max-w-6xl mx-auto px-4">
-      <nav role="tablist" aria-label="學習模式分頁" class="flex items-center gap-5 sm:gap-6 overflow-x-auto border-t border-slate-100 dark:border-slate-800/70">
+      <nav role="tablist" aria-label="學習模式分頁" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-0.5 sm:gap-x-6 border-t border-slate-100 dark:border-slate-800/70">
         <button
           id="tab-vocab"
           type="button"
@@ -590,7 +605,7 @@
     <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
       <span id="footerStatsText">泰語單字與會話學習工坊</span>
       <span class="mx-2">·</span>
-      <a href="course.html?v=20" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">0 基礎完整課程</a>
+      <a href="course.html?v=22" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">0 基礎完整課程</a>
       <span class="mx-2">·</span>
       <a href="updates.html" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">更新記錄</a>
     </div>
