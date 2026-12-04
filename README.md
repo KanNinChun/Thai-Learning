@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=32`、課程連結 `course.html?v=19`、CSS `assets/tailwind.css?v=8`。
+- 確認主程式版本：`index.html` 的 `app.js?v=33`、課程連結 `course.html?v=19`、CSS `assets/tailwind.css?v=8`。
 
 ---
 
@@ -123,8 +123,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 內容 | 數量 | 說明 |
 | :--- | ---: | :--- |
 | 單字卡 | 855 張 | 39 個主分類（含「全部」）、零重複 |
-| 詞典詞段 | 1,507 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源補充詞） |
-| 實用句型 | 185 句 | 13 個主題，含情侶細分 |
+| 詞典詞段 | 1,546 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源補充詞） |
+| 實用句型 | 207 句 | 13 個主題，含情侶細分 |
 | 情景對話 | 25 篇 | 每篇 4–6 輪 |
 | 俚語／粗口 | 45 則 | 俚語 25、粗口 20 |
 | 歌曲歌詞 | 2 首 / 90 行 | 〈ดอกไม้ที่รอฝน (spring)〉、〈ยิ้มอันตราย (Dangerous Smile)〉 |
@@ -188,7 +188,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 #### 實用句型（`#panel-sentences`）
 
-- 185 句，依主題與細分面向篩選。
+- 207 句，依主題與細分面向篩選。
 - 情侶互動另有細分：讚美外貌、晚安好夢、關心照顧、親親撒嬌、溝通磨合、約會互動、甜言蜜語。
 - 每句含泰文、拼音、中文、整句朗讀、收藏、逐詞拆解。
 - 語尾切換會套用到句型。
@@ -399,7 +399,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=32">
+  └─ <script type="module" src="app.js?v=33">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -763,7 +763,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 20）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 3）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v24`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v25`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -914,10 +914,10 @@ courseCoreWords=60 missingCourseWords=0
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=32` | `index.html` |
+| 主程式模組 | `app.js?v=33` | `index.html` |
 | 課程頁（含口語實戰附錄） | `course.html?v=19` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=8` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v24` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v25` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 

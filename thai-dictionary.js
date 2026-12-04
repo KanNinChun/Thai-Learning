@@ -1613,5 +1613,9 @@ Object.assign(THAI_DICTIONARY, {
   ปลาย: { rom: "bplaai", cn: "末端、尾端" },
   ตาย: { rom: "dtaai", cn: "死" },
   ตลอด: { rom: "dtà-làwt", cn: "一直、始終" },
+  แสดง: { rom: "sà-dɛɛng", cn: "表演、顯示" },
+  แสดงว่า: { rom: "sà-dɛɛng wâa", cn: "表示、代表" },
+  เผื่อ: { rom: "pʉ̀ea", cn: "為了、預留、萬一" },
+  แย่: { rom: "yɛ̂ɛ", cn: "糟、差" },
 });
 export { THAI_DICTIONARY };
