@@ -129,6 +129,18 @@
       <p id="updatesFilterSummary" class="text-xs text-slate-500 dark:text-slate-400"></p>
     </section>
 
+    <section data-update-entry data-update-date="2026-12-04" data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-vocab-dedupe">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
+        <h2 id="update-2026-12-04-vocab-dedupe" class="text-lg sm:text-xl font-bold">2026-12-04・單字卡去重與分類整理</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>消除 8 組「同一中文、不同泰文」的重複釋義，例如 <code>เริ่ม</code>「開始（做某事）」／<code>เริ่มต้น</code>「開始、起步」、<code>บ่าย</code>／<code>บ่ายๆ</code>、<code>วิงเวียน</code>「頭暈（書面）」／<code>เวียนหัว</code>「頭暈（口語）」。</li>
+        <li>「日常必備」加上細分：日常動詞、常用形容詞、家居用品；「旅遊生存」加上細分：求助與應急、方向與位置、基本問句、旅遊基本。</li>
+        <li>新增驗證 <code>dupeMeanings=0</code>，之後同一中文釋義不能對應多張不同泰文卡；新詞也會優先放進既有分類，避免分類重疊。</li>
+      </ul>
+    </section>
+
     <section data-update-entry data-update-date="2026-12-04" data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-daily-sentences">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>

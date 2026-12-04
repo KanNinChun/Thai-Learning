@@ -78,13 +78,23 @@
       for (const c of cards) vocabExKeys.add(sentKey(c.exTh));
     }
     const sentVocabOverlap = sentKeys.filter((k) => vocabExKeys.has(k)).length;
+    const cnMap = new Map();
+    for (const cards of Object.values(d.BASE_VOCAB_BY_CATEGORY)) {
+      for (const c of cards) {
+        const key = String(c.cn || "").trim();
+        if (!key) continue;
+        if (!cnMap.has(key)) cnMap.set(key, new Set());
+        cnMap.get(key).add(c.th);
+      }
+    }
+    const dupeMeanings = [...cnMap.values()].filter((set) => set.size > 1).length;
     const groups = d.CATEGORY_GROUPS || [];
     const groupedCats = new Set(groups.flatMap((g) => g.categories || []));
     const unknownGroupCats = [...groupedCats].filter((c) => !d.CATEGORIES.includes(c));
     const ungroupedCats = d.CATEGORIES.filter(
       (c) => c !== "全部" && !groupedCats.has(c),
     );
-    const ok = missing.size === 0 && badCards.length === 0 && badSentences.length === 0 && badDialogues.length === 0 && badSlang.length === 0 && dupeCards === 0 && dupeIds === 0 && dupeSentences === 0 && sentVocabOverlap === 0 && unknownGroupCats.length === 0 && ungroupedCats.length === 0 && MISSING_COURSE_WORDS.length === 0;
+    const ok = missing.size === 0 && badCards.length === 0 && badSentences.length === 0 && badDialogues.length === 0 && badSlang.length === 0 && dupeCards === 0 && dupeIds === 0 && dupeSentences === 0 && sentVocabOverlap === 0 && dupeMeanings === 0 && unknownGroupCats.length === 0 && ungroupedCats.length === 0 && MISSING_COURSE_WORDS.length === 0;
 
     document.getElementById("out").innerHTML = [
       `<span class="${ok ? "pass" : "fail"}">${ok ? "PASS" : "FAIL"}</span>`,
@@ -97,7 +107,7 @@
       `categoryGroups=${groups.length} unknownGroupCats=${unknownGroupCats.length} ungroupedCats=${ungroupedCats.length}`,
       `badCards=${badCards.length} badSentences=${badSentences.length} badDialogues=${badDialogues.length} badSlang=${badSlang.length}`,
       `duplicateIds=${dupeIds}`,
-      `dupeSentences=${dupeSentences} sentenceVocabOverlap=${sentVocabOverlap}`,
+      `dupeSentences=${dupeSentences} sentenceVocabOverlap=${sentVocabOverlap} dupeMeanings=${dupeMeanings}`,
       `missingDictionaryCount=${missing.size}`,
       missing.size ? "missing: " + [...missing.entries()].map(([k, v]) => `${k} x${v}`).join(", ") : "missing: (none)",
       `courseCoreWords=${COURSE_CORE_WORDS.length} missingCourseWords=${MISSING_COURSE_WORDS.length}`,
