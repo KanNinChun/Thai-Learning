@@ -1,4 +1,4 @@
-﻿const EXTRA_PRACTICAL_SENTENCES = [];
+const EXTRA_PRACTICAL_SENTENCES = [];
   const PRACTICAL_SENTENCES = [
     // ── 點餐飲食（25 句）──
     {
@@ -174,7 +174,7 @@
       topic: "點餐飲食",
       th: "อร่อยมากครับ ขอบคุณครับ",
       rom: "à-ràwy mâak khráp · khàwp-khun khráp",
-      cn: "非常好吃，謝謝。",
+      cn: "超好吃，謝謝。",
     },
 
     // ── 日常交流（41 句）──
@@ -295,7 +295,7 @@
       topic: "日常交流",
       th: "ขอบคุณมากๆ เลยนะ",
       rom: "khàwp-khun mâak-mâak loei ná",
-      cn: "非常謝謝你。",
+      cn: "真的很謝謝你。",
     },
     {
       id: "sen-43",
@@ -1469,6 +1469,132 @@
       th: "ขอจับมือหน่อยนะ อยากอุ่นมือ",
       rom: "khǎw jàp mʉʉ nòi ná · yàak ùn mʉʉ",
       cn: "牽一下手好嗎？想暖暖手。",
+    },
+    {
+      id: "sen-more-1",
+      topic: "日常交流",
+      th: "วันนี้เป็นไงบ้าง",
+      rom: "wan níi pen ngai bâang",
+      cn: "今天過得怎樣？",
+    },
+    {
+      id: "sen-more-2",
+      topic: "日常交流",
+      th: "ไม่ได้เจอกันนานเลย คิดถึงนะ",
+      rom: "mâi dâai joer gan naan loei · khít-thʉ̌ng ná",
+      cn: "好久不見，想你了。",
+    },
+    {
+      id: "sen-more-3",
+      topic: "日常交流",
+      th: "ว่างวันไหนบอกนะ",
+      rom: "wâang wan nǎi bàwk ná",
+      cn: "哪天有空跟我說一聲。",
+    },
+    {
+      id: "sen-more-4",
+      topic: "日常交流",
+      th: "เดี๋ยวโทรกลับนะ",
+      rom: "dǐao thoo glàp ná",
+      cn: "我等下回你電話。",
+    },
+    {
+      id: "sen-more-5",
+      topic: "日常交流",
+      th: "ขอโทษที่ตอบช้า",
+      rom: "khǎw-thôot thîi dtàwp cháa",
+      cn: "抱歉，回晚了。",
+    },
+    {
+      id: "sen-more-6",
+      topic: "日常交流",
+      th: "ฝากบอกเขาด้วยนะ",
+      rom: "fàak bàwk khǎo dûai ná",
+      cn: "幫我跟他講一聲。",
+    },
+    {
+      id: "sen-more-7",
+      topic: "購物議價",
+      th: "ลดได้อีกไหมครับ",
+      rom: "lót dâai ìik mǎi khráp",
+      cn: "還能再便宜一點嗎？",
+    },
+    {
+      id: "sen-more-8",
+      topic: "購物議價",
+      th: "ซื้อสองแถมหนึ่งไหม",
+      rom: "sʉ́ʉ sǎawng thɛ̌ɛm nùeng mǎi",
+      cn: "買二送一嗎？",
+    },
+    {
+      id: "sen-more-9",
+      topic: "購物議價",
+      th: "มีไซซ์อื่นไหม",
+      rom: "mii sai ʉ̀n mǎi",
+      cn: "有別的尺寸嗎？",
+    },
+    {
+      id: "sen-more-10",
+      topic: "購物議價",
+      th: "ขอเปลี่ยนอันใหม่ได้ไหม",
+      rom: "khǎw blìan an mài dâai mǎi",
+      cn: "可以換一個新的嗎？",
+    },
+    {
+      id: "sen-more-11",
+      topic: "交通旅遊",
+      th: "ไปยังไงสะดวกที่สุด",
+      rom: "pai yang-ngai sà-dùak thîi-sùt",
+      cn: "怎樣去最方便？",
+    },
+    {
+      id: "sen-more-12",
+      topic: "交通旅遊",
+      th: "ถึงแล้วโทรหาหน่อยนะ",
+      rom: "thʉ̌ng lɛ́ɛw thoo hǎa nòi ná",
+      cn: "到了打給我一下。",
+    },
+    {
+      id: "sen-more-13",
+      topic: "交通旅遊",
+      th: "ขอลงตรงนี้ครับ",
+      rom: "khǎw long dtrong níi khráp",
+      cn: "我在這裡下車。",
+    },
+    {
+      id: "sen-more-14",
+      topic: "點餐飲食",
+      th: "ขอเมนูแนะนำหน่อยครับ",
+      rom: "khǎw mee-nuu náe-nam nòi khráp",
+      cn: "請推薦一下招牌菜。",
+    },
+    {
+      id: "sen-more-15",
+      topic: "點餐飲食",
+      th: "แยกจานให้หน่อยครับ",
+      rom: "yɛ̂ɛk jaan hâi nòi khráp",
+      cn: "麻煩幫我分盤。",
+    },
+    {
+      id: "sen-more-16",
+      topic: "點餐飲食",
+      th: "หวานน้อยนะครับ",
+      rom: "wǎan náwy ná khráp",
+      cn: "少甜喔。",
+    },
+    {
+      id: "sen-more-17",
+      topic: "醫療健康",
+      th: "ปวดหัวมาสองวันแล้ว",
+      rom: "bpùat hǔa maa sǎawng wan lɛ́ɛw",
+      cn: "頭痛兩天了。",
+    },
+    {
+      id: "sen-more-18",
+      topic: "醫療健康",
+      th: "กินยานี้ก่อนอาหารนะ",
+      rom: "gin yaa níi gàwn aa-hǎan ná",
+      cn: "這個藥飯前吃。",
     },
   ];
 

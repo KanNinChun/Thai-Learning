@@ -36,7 +36,7 @@ $failures = @()
 $index = Get-Dom "$BaseUrl/index.html"
 $indexChecks = @(
   @{ Name = "index footer 855 cards"; Pattern = "855 張單字卡" },
-  @{ Name = "index footer 207 sentences"; Pattern = "207 句" },
+  @{ Name = "index footer 225 sentences"; Pattern = "225 句" },
   @{ Name = "index footer 25 dialogues"; Pattern = "25 篇" },
   @{ Name = "index footer 45 slang"; Pattern = "45 則" },
   @{ Name = "index self-intro"; Pattern = "自我介紹產生器" },

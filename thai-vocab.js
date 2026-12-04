@@ -5,7 +5,7 @@ const MASSAGE_VOCAB = [
       cn: "力道、手勁",
       exTh: "น้ำหนักมือกำลังดีเลยครับ สบายมาก",
       exRom: "nám-nàk muue gam-lang dee loei khráp · sà-baai mâak",
-      exCn: "力道剛剛好，非常舒服。",
+      exCn: "力道剛剛好，超舒服。",
     },
     {
       th: "เบาๆ",
@@ -45,7 +45,7 @@ const MASSAGE_VOCAB = [
       cn: "非常痠、痠痛",
       exTh: "นั่งทำงานนาน เมื่อยมากเลยครับ",
       exRom: "nâng tham-ngaan naan · mûeai mâak loei khráp",
-      exCn: "坐著工作很久，非常痠。",
+      exCn: "坐著工作很久，超痠。",
     },
     {
       th: "นวดไทย",
@@ -93,7 +93,7 @@ const MASSAGE_VOCAB = [
       cn: "草藥熱敷球按摩",
       exTh: "ประคบสมุนไพรอุ่นๆ ดีมากเลยครับ",
       exRom: "prà-khóp sà-mǔn-phrai ùn-ùn dee mâak loei khráp",
-      exCn: "溫熱的草藥球熱敷非常棒。",
+      exCn: "溫熱的草藥球熱敷超讚。",
     },
   ];
 
@@ -227,7 +227,7 @@ const MASSAGE_VOCAB = [
       cn: "腳、足部",
       exTh: "เมื่อยเท้ามากครับ ขอนวดเท้าหน่อย",
       exRom: "mûeai tháao mâak khráp · khǎw nûat tháao nòi",
-      exCn: "腳非常痠，請幫我按腳。",
+      exCn: "腳超痠，幫我按一下腳。",
     },
     {
       th: "หัวใจ",
@@ -313,7 +313,7 @@ const MASSAGE_VOCAB = [
       cn: "無論如何、儘管如此",
       exTh: "ยังไงก็ขอบคุณมากครับ",
       exRom: "yang-ngai kɔ̂ɔ khɔ̀ɔp-khun mâak khráp",
-      exCn: "不管怎樣，非常感謝。",
+      exCn: "不管怎樣，真的很謝謝。",
     },
     {
       th: "กลับกัน",
@@ -445,7 +445,7 @@ const MASSAGE_VOCAB = [
         cn: "謝謝",
         exTh: "ขอบคุณมากเลยนะครับที่ช่วย",
         exRom: "khàwp-khun mâak loei ná khráp thîi chûai",
-        exCn: "非常感謝你的幫忙。",
+        exCn: "真的很謝謝你幫忙。",
       },
       {
         th: "ขอโทษ",
@@ -615,7 +615,7 @@ const MASSAGE_VOCAB = [
         cn: "今天",
         exTh: "วันนี้อากาศดีมากเลย",
         exRom: "wan née aa-gàat dee mâak loei",
-        exCn: "今天天氣非常好。",
+        exCn: "今天天氣超好。",
       },
       {
         th: "พรุ่งนี้",
@@ -1361,7 +1361,7 @@ const MASSAGE_VOCAB = [
         cn: "好吃、美味",
         exTh: "อาหารร้านนี้อร่อยมากเลย",
         exRom: "aa-hǎan ráan née à-ràwy mâak loei",
-        exCn: "這家店的菜非常好吃。",
+        exCn: "這家店的菜超好吃。",
       },
       {
         th: "เผ็ด",
@@ -1425,7 +1425,7 @@ const MASSAGE_VOCAB = [
         cn: "吃飽了",
         exTh: "อิ่มแล้วครับ อร่อยมากเลย",
         exRom: "ìm láew khráp · à-ràwy mâak loei",
-        exCn: "吃飽了，非常好吃。",
+        exCn: "吃飽了，超好吃。",
       },
       {
         th: "กลับบ้าน",
@@ -1649,7 +1649,7 @@ const MASSAGE_VOCAB = [
         cn: "西瓜汁",
         exTh: "หน้าร้อนดื่มน้ำแตงโมปั่นอร่อยมาก",
         exRom: "nâa ráawn dùem náam dtaeng-moo pàn à-ràwy mâak",
-        exCn: "夏天喝西瓜冰沙非常好喝。",
+        exCn: "夏天喝西瓜冰沙超好喝。",
       },
       {
         th: "น้ำมะนาว",
@@ -1770,7 +1770,7 @@ const MASSAGE_VOCAB = [
         cn: "溏心蛋",
         exTh: "ไข่ยางมะตูมเยิ้มๆ อร่อยมากเลย",
         exRom: "khài yaang-má-dtoom yóem-yóem à-ràwy mâak loei",
-        exCn: "蛋黃牽絲的溏心蛋非常好吃。",
+        exCn: "蛋黃牽絲的溏心蛋超好吃。",
       },
       {
         th: "ไข่คน",
@@ -2030,7 +2030,7 @@ const MASSAGE_VOCAB = [
         cn: "芒果",
         exTh: "มะม่วงสุกหวานมากเลยครับ",
         exRom: "má-mûang sùk wǎan mâak loei khráp",
-        exCn: "熟芒果非常甜。",
+        exCn: "熟芒果超甜。",
       },
       {
         th: "แตงโม",
@@ -2517,7 +2517,7 @@ const MASSAGE_VOCAB = [
         cn: "值得信賴",
         exTh: "เขาเป็นคนที่ไว้ใจได้มาก",
         exRom: "khǎo pen khon thîi wái-jai dâi mâak",
-        exCn: "他是個非常值得信賴的人。",
+        exCn: "他這個人很值得信賴。",
       },
       {
         th: "ขอไลน์หน่อยได้ไหม",
@@ -2573,7 +2573,7 @@ const MASSAGE_VOCAB = [
         cn: "親切自然、隨和",
         exTh: "คนแถวนี้เป็นกันเองมากเลย",
         exRom: "khon thǎew née pen gan-eeng mâak loei",
-        exCn: "這附近的人非常親切隨和。",
+        exCn: "這附近的人都很親切隨和。",
       },
       {
         th: "คอยเป็นกำลังใจ",
@@ -2589,7 +2589,7 @@ const MASSAGE_VOCAB = [
         cn: "好厲害、很棒",
         exTh: "พูดไทยเก่งมากเลยครับ",
         exRom: "phûut thai gèng mâak loei khráp",
-        exCn: "泰語說得非常厲害。",
+        exCn: "泰語說得超厲害。",
       },
       {
         th: "ยินดีด้วยนะ",
@@ -2719,7 +2719,7 @@ const MASSAGE_VOCAB = [
         cn: "印象深刻、感動",
         exTh: "ประทับใจการบริการที่นี่มาก",
         exRom: "prà-tháp-jai gaan baw-rí-gaan thîi née mâak",
-        exCn: "對這裡的服務印象非常深刻。",
+        exCn: "對這裡的服務印象超深刻。",
       },
       {
         th: "โล่งใจ",
@@ -3093,7 +3093,7 @@ const MASSAGE_VOCAB = [
         cn: "好",
         exTh: "ไอเดียนี้ดีมากเลยครับ",
         exRom: "ai-dia née dee mâak loei khráp",
-        exCn: "這個點子非常好。",
+        exCn: "這個點子超好。",
       },
       {
         th: "สวย",
@@ -3125,7 +3125,7 @@ const MASSAGE_VOCAB = [
         cn: "方便、便利",
         exTh: "เดินทางสะดวกมากเลยครับ",
         exRom: "doen-thaang sà-dùak mâak loei khráp",
-        exCn: "交通移動非常方便。",
+        exCn: "交通移動超方便。",
       },
       {
         th: "เงียบ",
@@ -3149,7 +3149,7 @@ const MASSAGE_VOCAB = [
         cn: "快、迅速",
         exTh: "รถไฟขบวนนี้เร็วมากครับ",
         exRom: "rót-fai khà-buan née reo mâak khráp",
-        exCn: "這班火車非常快。",
+        exCn: "這班火車超快。",
       },
       {
         th: "ช้า",
@@ -3165,7 +3165,7 @@ const MASSAGE_VOCAB = [
         cn: "非常多、很多",
         exTh: "วันนี้คนเยอะมากเลยครับ",
         exRom: "wan née khon yá mâak loei khráp",
-        exCn: "今天人非常多。",
+        exCn: "今天人超多。",
       },
       {
         th: "น้อยมาก",
@@ -3173,7 +3173,7 @@ const MASSAGE_VOCAB = [
         cn: "很少、極少",
         exTh: "วันนี้คนน้อยมากเลยครับ",
         exRom: "wan née khon náwy mâak loei khráp",
-        exCn: "今天人非常少。",
+        exCn: "今天人超少。",
       },
     ],
     按摩用語: [...MASSAGE_VOCAB],
@@ -4069,7 +4069,7 @@ const MASSAGE_VOCAB = [
         cn: "夏季",
         exTh: "ฤดูร้อนอากาศร้อนมาก",
         exRom: "rʉ́-duu ráawn aa-gàat ráawn mâak",
-        exCn: "夏季非常熱。",
+        exCn: "夏天超熱。",
       },
       {
         th: "ฤดูฝน",

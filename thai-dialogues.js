@@ -51,7 +51,7 @@ const SITUATIONAL_DIALOGUES = [
           speaker: "A（旅客）",
           th: "ขอบคุณมากครับ ยังไม่ค่อยคุ้นทางแถวนี้เลย",
           rom: "khàwp-khun mâak khráp · yang mâi khôi khún thaang thǎew née loei",
-          cn: "非常謝謝，我對這附近的路還不太熟。",
+          cn: "真的很謝謝，我對這附近的路還不太熟。",
         },
         {
           speaker: "B（司機／路人）",
@@ -162,7 +162,7 @@ const SITUATIONAL_DIALOGUES = [
           speaker: "B（司機）",
           th: "ถ้ารถไม่ติดประมาณยี่สิบนาทีครับ",
           rom: "thâa rót mâi tìt prà-maan yîi-sìp naa-thee khráp",
-          cn: "如果不塞車大約二十分鐘。",
+          cn: "不塞車的話大概二十分鐘。",
         },
         {
           speaker: "A（乘客）",
@@ -675,7 +675,7 @@ const SITUATIONAL_DIALOGUES = [
           speaker: "B（行員）",
           th: "ประมาณยี่สิบนาทีครับ",
           rom: "prà-maan yîi-sìp naa-thee khráp",
-          cn: "大約二十分鐘。",
+          cn: "大概二十分鐘。",
         },
       ],
     },

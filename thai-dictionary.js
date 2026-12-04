@@ -1617,5 +1617,6 @@ Object.assign(THAI_DICTIONARY, {
   แสดงว่า: { rom: "sà-dɛɛng wâa", cn: "表示、代表" },
   เผื่อ: { rom: "pʉ̀ea", cn: "為了、預留、萬一" },
   แย่: { rom: "yɛ̂ɛ", cn: "糟、差" },
+  ไซซ์: { rom: "sai", cn: "尺寸（外來語）" },
 });
 export { THAI_DICTIONARY };
