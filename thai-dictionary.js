@@ -1564,4 +1564,12 @@ Object.assign(THAI_DICTIONARY, {
   โอกาส: { rom: "oo-gàat", cn: "機會" },
   พระ: { rom: "phrá", cn: "佛、僧人" },
 });
+Object.assign(THAI_DICTIONARY, {
+  ก็ได้: { rom: "gôr dâi", cn: "也可以、都行" },
+  ร้านอาหาร: { rom: "ráan aa-hǎan", cn: "餐廳" },
+  เฉยๆ: { rom: "chəəi-chəəi", cn: "就這樣、普通" },
+  บะหมี่เหลือง: { rom: "bà-mìi lʉ̌ang", cn: "黃麵、蛋麵" },
+  ขนมจีน: { rom: "khà-nǒm jiin", cn: "米線、發酵米線" },
+  เหลือง: { rom: "lʉ̌ang", cn: "黃色" },
+});
 export { THAI_DICTIONARY };

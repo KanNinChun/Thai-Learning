@@ -2113,6 +2113,30 @@ const MASSAGE_VOCAB = [
         exRom: "yam wún-sên khǎw phèt náwy khráp",
         exCn: "涼拌冬粉請少辣。",
       },
+      {
+        th: "บะหมี่เหลือง",
+        rom: "bà-mìi lʉ̌ang",
+        cn: "黃麵、蛋麵",
+        exTh: "บะหมี่เหลืองหนึ่งชาม",
+        exRom: "bà-mìi lʉ̌ang nùeng chaam",
+        exCn: "一碗黃麵。",
+      },
+      {
+        th: "ขนมจีน",
+        rom: "khà-nǒm jiin",
+        cn: "米線、發酵米線",
+        exTh: "ขนมจีนหนึ่งจาน",
+        exRom: "khà-nǒm jiin nùeng jaan",
+        exCn: "一盤米線。",
+      },
+      {
+        th: "เฉยๆ",
+        rom: "chəəi-chəəi",
+        cn: "就這樣、普通、沒特別",
+        exTh: "อยู่เฉยๆ ก็ดี",
+        exRom: "yùu chəəi-chəəi gôr dee",
+        exCn: "就這樣待著也好。",
+      },
     ],
     交通旅遊: [
       {
