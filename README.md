@@ -84,8 +84,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 頁面 | 網址 |
 | :--- | :--- |
 | 主程式 | `http://127.0.0.1:5500/index.html` |
-| 新手課程 | `http://127.0.0.1:5500/course.html?v=19` |
-| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=19#colloquial-resource` |
+| 新手課程 | `http://127.0.0.1:5500/course.html?v=20` |
+| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=20#colloquial-resource` |
 | 更新記錄 | `http://127.0.0.1:5500/updates.html` |
 | 資料驗證 | `http://127.0.0.1:5500/tools/validate.html` |
 | 無障礙檢查 | `http://127.0.0.1:5500/tools/a11y-check.html` |
@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=44`、課程連結 `course.html?v=19`、CSS `assets/tailwind.css?v=8`。
+- 確認主程式版本：`index.html` 的 `app.js?v=44`、課程連結 `course.html?v=20`、CSS `assets/tailwind.css?v=8`。
 
 ---
 
@@ -761,10 +761,10 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 
 每次變更完成前：
 
-- [ ] 更新 `index.html` 的 `app.js?v=N`（目前 20）。
+- [ ] 更新 `index.html` 的 `app.js?v=N`（目前 44）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
-- [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 3）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v36`）。
+- [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 8）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v37`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -917,9 +917,9 @@ courseCoreWords=60 missingCourseWords=0
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
 | 主程式模組 | `app.js?v=44` | `index.html` |
-| 課程頁（含口語實戰附錄） | `course.html?v=19` | `index.html` 連結、`course.html` 頁首 |
+| 課程頁（含口語實戰附錄） | `course.html?v=20` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=8` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v36` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v37` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 

@@ -259,6 +259,11 @@ const CHANGELOG_ENTRIES = [
       summary:
         "新增首次造訪啟動畫面（splash），載入完成後淡出且同一分頁不再重複顯示；效能改善：待補詞段掃描延後至瀏覽器閒置、resize 改用 requestAnimationFrame 節流、加入 app.js modulepreload。",
     },
+    {
+      date: "2026-12-04",
+      summary:
+        "課程頁新增回到頂部按鈕；同步更新紀錄頁目前總數（961 卡／1,585 詞段／40 分類）與文件版本（app 44、課程 20、CSS 8、快取 36）。",
+    },
   ];
 
   const CATEGORIES = [

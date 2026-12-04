@@ -52,7 +52,7 @@ $course = Get-Dom "$BaseUrl/course.html"
 $courseChecks = @(
   @{ Name = "course title"; Pattern = "泰語 0 → 日常交流 新手完整課程" },
   @{ Name = "course quiz"; Pattern = "新手測驗" },
-  @{ Name = "course version v19"; Pattern = "v19（2026-12-04）" }
+  @{ Name = "course version v20"; Pattern = "v20（2026-12-04）" }
 )
 foreach ($check in $courseChecks) {
   if ($course -notmatch [regex]::Escape($check.Pattern)) { $failures += $check.Name }

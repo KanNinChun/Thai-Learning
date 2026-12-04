@@ -49,6 +49,10 @@
       box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
       flex: 0 0 auto;
     }
+    .changelog-date:focus-visible {
+      outline: 2px solid #14b8a6;
+      outline-offset: 2px;
+    }
     .changelog-entries {
       display: flex;
       flex-direction: column;
@@ -98,7 +102,7 @@
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
       <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-teal-400 transition">← 回主程式</a>
-      <a href="course.html?v=19" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
+      <a href="course.html?v=20" class="px-3 py-2 rounded-xl text-xs font-semibold border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950 transition">🎓 新手課程</a>
       <div class="min-w-0">
         <h1 class="text-base sm:text-lg font-bold">更新記錄</h1>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">新增、改寫與移除內容一覽 · 2026-12-04</p>
@@ -119,12 +123,12 @@
         </div>
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
           <p class="text-[11px] text-slate-500 dark:text-slate-400">詞典詞段</p>
-          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">1,507</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">v6 前 1,329 → +178</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">1,585</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">v6 前 1,329 → +256</p>
         </div>
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
           <p class="text-[11px] text-slate-500 dark:text-slate-400">主分類</p>
-          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">39</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">40</p>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">含「全部」；v6 前 36</p>
         </div>
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
@@ -163,6 +167,7 @@
         <li>新增首次造訪的全螢幕啟動畫面（splash），載入完成後淡出；同一分頁再次載入不會重複顯示，並支援減少動態效果。</li>
         <li>待補詞段掃描延後到瀏覽器閒置時執行，避免拖慢首次互動與 INP。</li>
         <li>視窗尺寸變化改用 <code>requestAnimationFrame</code> 節流；加入 <code>app.js</code> modulepreload，加快模組載入。</li>
+        <li>課程頁新增「回到頂部」按鈕；更新紀錄頁目前總數同步為 961 卡／1,585 詞段／40 分類。</li>
       </ul>
     </section>
 
@@ -486,7 +491,7 @@
     <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
       <a href="index.html" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">主程式</a>
       <span class="mx-2">·</span>
-      <a href="course.html?v=19" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
+      <a href="course.html?v=20" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">新手課程</a>
       <span class="mx-2">·</span>
       <a href="README.md" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">README</a>
     </div>
