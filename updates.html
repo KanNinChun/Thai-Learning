@@ -88,6 +88,19 @@
       <p id="updatesFilterSummary" class="text-xs text-slate-500 dark:text-slate-400"></p>
     </section>
 
+    <section data-update-entry data-update-type="changed" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-tts">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
+        <h2 id="update-2026-12-04-tts" class="text-lg sm:text-xl font-bold">2026-12-04・朗讀語速全面套用</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>主程式、課程、口語實戰附錄與歌詞改用共用的 <code>speakThai</code> 朗讀流程，每次播放都重新讀取目前語速，不再沿用舊值。</li>
+        <li>修正備援語音（Google 朗讀）在部分瀏覽器載入後把語速重設為 1 的問題，載入與播放時都會重新套用所選語速。</li>
+        <li>修正主程式備援計時器可能與裝置語音重疊播放、以及無痕模式無法記住語速的問題。</li>
+        <li>新增更慢的語速選項：<code>0.5x → 0.6x → 0.7x → 0.8x</code>，預設改為適合初學者的 <b>0.6x</b>。</li>
+      </ul>
+    </section>
+
     <section data-update-entry data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-lyrics">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>

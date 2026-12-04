@@ -189,6 +189,11 @@ const CHANGELOG_ENTRIES = [
       summary:
         "歌詞新增 PORZAX〈ยิ้มอันตราย (Dangerous Smile)〉（41 行，含泰文、羅馬拼音與中文翻譯），並補齊歌詞用詞的詞典詞段。",
     },
+    {
+      date: "2026-12-04",
+      summary:
+        "朗讀語速修正：主程式、課程、口語附錄與歌詞改用共用 speakThai 流程，確保每次都套用所選語速；修正備援音訊重疊與無痕模式無法記住語速的問題。",
+    },
   ];
 
   const CATEGORIES = [
