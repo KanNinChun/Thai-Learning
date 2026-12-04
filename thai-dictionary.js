@@ -1631,5 +1631,9 @@ Object.assign(THAI_DICTIONARY, {
   กลีบ: { rom: "glìip", cn: "瓣" },
   ซองจดหมาย: { rom: "sawng jòt-mǎai", cn: "信封" },
   จดหมาย: { rom: "jòt-mǎai", cn: "信件" },
+  ฟรี: { rom: "frii", cn: "免費" },
+  ไฟ: { rom: "fai", cn: "電、燈、火" },
+  ขวา: { rom: "khwǎa", cn: "右、右邊" },
+  หยุด: { rom: "yùt", cn: "停、停止" },
 });
 export { THAI_DICTIONARY };
