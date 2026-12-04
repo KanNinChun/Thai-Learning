@@ -254,6 +254,11 @@ const CHANGELOG_ENTRIES = [
       summary:
         "把「語言」分類移到「生活日常」群組；篩選切換改為先更新篩選列、延後單字卡渲染，降低 Interaction to Next Paint（INP）。",
     },
+    {
+      date: "2026-12-04",
+      summary:
+        "新增首次造訪啟動畫面（splash），載入完成後淡出且同一分頁不再重複顯示；效能改善：待補詞段掃描延後至瀏覽器閒置、resize 改用 requestAnimationFrame 節流、加入 app.js modulepreload。",
+    },
   ];
 
   const CATEGORIES = [

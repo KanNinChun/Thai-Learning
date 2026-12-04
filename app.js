@@ -29,7 +29,7 @@ import {
   populateSelfIntroSelects,
   generateSelfIntro,
 } from "./js/self-intro.js";
-import { ensureMissingDetectorButton, collectMissingSegments } from "./js/dictionary.js";
+import { ensureMissingDetectorButton } from "./js/dictionary.js";
 import { bindEvents } from "./js/events.js";
 import { applyActiveTab } from "./js/tabs.js";
 
@@ -40,6 +40,31 @@ function syncHeaderHeight() {
     "--app-header-h",
     header.offsetHeight + "px",
   );
+}
+
+let headerHeightFrame = 0;
+function scheduleHeaderHeight() {
+  if (headerHeightFrame) return;
+  headerHeightFrame = window.requestAnimationFrame(() => {
+    headerHeightFrame = 0;
+    syncHeaderHeight();
+  });
+}
+
+function runWhenIdle(fn, timeout = 2000) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(fn, { timeout });
+  } else {
+    window.setTimeout(fn, 600);
+  }
+}
+
+function revealApp() {
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      if (typeof window.hideAppSplash === "function") window.hideAppSplash();
+    });
+  });
 }
 
 function init() {
@@ -66,16 +91,22 @@ function init() {
     showToast("已離線：閱讀與測驗可用，TTS 需裝置泰語語音"),
   );
   applyActiveTab();
-  ensureMissingDetectorButton();
   syncHeaderHeight();
-  window.addEventListener("resize", syncHeaderHeight, { passive: true });
+  window.addEventListener("resize", scheduleHeaderHeight, { passive: true });
   window.addEventListener("load", syncHeaderHeight);
+
+  // 待補詞段檢查會掃描全部內容，延後到瀏覽器閒置時再做，避免拖慢首次互動。
+  runWhenIdle(() => {
+    ensureMissingDetectorButton();
+    syncHeaderHeight();
+  });
+
+  revealApp();
   dbgLog("init() 完成", {
     vocabCount: VOCAB_CARDS.length,
     sentenceCount: PRACTICAL_SENTENCES.length,
     dialogueCount: SITUATIONAL_DIALOGUES.length,
     slangCount: SLANG_ENTRIES.length,
-    missingSegments: collectMissingSegments().length,
     changelogCount: CHANGELOG_ENTRIES.length,
   });
 }
