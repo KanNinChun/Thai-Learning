@@ -1619,5 +1619,17 @@ Object.assign(THAI_DICTIONARY, {
   แย่: { rom: "yɛ̂ɛ", cn: "糟、差" },
   ไซซ์: { rom: "sai", cn: "尺寸（外來語）" },
   มุม: { rom: "mum", cn: "角落、角度" },
+  ถ้วย: { rom: "thûai", cn: "碗、杯" },
+  ไอศกรีม: { rom: "ai-sà-griim", cn: "冰淇淋" },
+  ผล: { rom: "phǒn", cn: "果實、結果" },
+  ม้วน: { rom: "mûan", cn: "卷、捲" },
+  นักท่องเที่ยว: { rom: "nák-thâwng-thîao", cn: "旅客、觀光客" },
+  แท่ง: { rom: "thɛ̂ɛng", cn: "條、支（條狀物）" },
+  ดินสอ: { rom: "din-sǎw", cn: "鉛筆" },
+  ซอง: { rom: "sawng", cn: "信封、小包" },
+  ส้ม: { rom: "sôm", cn: "橘子、橙" },
+  กลีบ: { rom: "glìip", cn: "瓣" },
+  ซองจดหมาย: { rom: "sawng jòt-mǎai", cn: "信封" },
+  จดหมาย: { rom: "jòt-mǎai", cn: "信件" },
 });
 export { THAI_DICTIONARY };
