@@ -1,5 +1,4 @@
-const EXTRA_PRACTICAL_SENTENCES = [];
-
+﻿const EXTRA_PRACTICAL_SENTENCES = [];
   const PRACTICAL_SENTENCES = [
     // ── 點餐飲食（25 句）──
     {
@@ -1262,6 +1261,48 @@ const EXTRA_PRACTICAL_SENTENCES = [];
       th: "หนังสือเดินทางหาย ต้องไปสถานทูตไหมครับ",
       rom: "nǎng-sǔe doen-thaang hǎai · tâwng pai sà-thǎan-thûut mǎi khráp",
       cn: "護照丟了，要去大使館嗎？",
+    },
+    {
+      id: "sen-food-1",
+      topic: "飲食",
+      th: "คุณหิวไหม",
+      rom: "kun hiw mǎi",
+      cn: "你餓嗎？",
+    },
+    {
+      id: "sen-food-2",
+      topic: "飲食",
+      th: "อยากกินอะไร",
+      rom: "yàak gin à-rai",
+      cn: "想吃什麼？",
+    },
+    {
+      id: "sen-food-3",
+      topic: "飲食",
+      th: "กินอะไรก็ได้",
+      rom: "gin à-rai gôr dâi",
+      cn: "吃什麼都可以。",
+    },
+    {
+      id: "sen-food-4",
+      topic: "飲食",
+      th: "ไปร้านอาหารกัน",
+      rom: "pai ráan aa-hǎan gan",
+      cn: "一起去餐廳吧。",
+    },
+    {
+      id: "sen-food-5",
+      topic: "飲食",
+      th: "อยู่เฉยๆ ก็น่ารัก",
+      rom: "yùu chəəi-chəəi gôr nâa-rák",
+      cn: "就這樣待著也很可愛。",
+    },
+    {
+      id: "sen-food-6",
+      topic: "飲食",
+      th: "ไม่สวยแต่ดูเฉยๆ",
+      rom: "mâi sǔai dtàe duu chəəi-chəəi",
+      cn: "不漂亮但看起來還可以。",
     },
   ];
 

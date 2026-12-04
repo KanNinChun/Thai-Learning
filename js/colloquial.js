@@ -4,7 +4,7 @@ import { SITUATIONAL_DIALOGUES } from "../thai-dialogues.js";
 import { SLANG_ENTRIES } from "../thai-slang.js";
 import { SONG_LYRICS } from "../thai-lyrics.js";
 import { COLLOQUIAL_RESOURCE_SECTIONS } from "./colloquial-data.js";
-import { getSpeechRate } from "./tts.js";
+import { speakThai } from "./tts.js";
 
 const THAI_RANGE = /[\u0E00-\u0E7F]/;
 const THAI_RUN = /[\u0E00-\u0E7F][\u0E00-\u0E7F\s/]*[\u0E00-\u0E7F]?/g;
@@ -482,33 +482,12 @@ function bindFilters(rows, tables, sections, searchEl, countEl) {
 }
 
 function bindTts() {
-  let thaiVoice = null;
-  const pickVoice = () => {
-    if (!("speechSynthesis" in window)) return;
-    const voices = window.speechSynthesis.getVoices() || [];
-    thaiVoice =
-      voices.find((voice) => voice.lang && voice.lang.toLowerCase().startsWith("th")) ||
-      null;
-  };
-  pickVoice();
-  if (
-    "speechSynthesis" in window &&
-    typeof window.speechSynthesis.addEventListener === "function"
-  ) {
-    window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
-  }
-
   document.addEventListener("click", (event) => {
     const button = event.target.closest(".speak");
-    if (!button || !("speechSynthesis" in window)) return;
+    if (!button) return;
     const text = button.dataset.text || "";
     if (!text) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "th-TH";
-    if (thaiVoice) utterance.voice = thaiVoice;
-    utterance.rate = getSpeechRate();
-    window.speechSynthesis.speak(utterance);
+    speakThai(text);
   });
 }
 

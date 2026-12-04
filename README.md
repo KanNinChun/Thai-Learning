@@ -1,6 +1,6 @@
 # 泰語單字與會話學習工坊（Thai Learning Workshop）
 
-> 最後更新：2026-12-02  
+> 最後更新：2026-12-04  
 > **線上試用（Live Demo）：** <https://learnthai.ccwu.cc/>  
 > 純前端泰語學習專案：主程式是單頁式學習工坊，另附 12 單元 0 基礎課程。所有資料、UI、驗證工具都在這個資料夾內，不需要後端、不需要 npm、不需要 bundler 就能執行。
 
@@ -84,8 +84,8 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 頁面 | 網址 |
 | :--- | :--- |
 | 主程式 | `http://127.0.0.1:5500/index.html` |
-| 新手課程 | `http://127.0.0.1:5500/course.html?v=18` |
-| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=18#colloquial-resource` |
+| 新手課程 | `http://127.0.0.1:5500/course.html?v=19` |
+| 口語實戰（課程附錄 B） | `http://127.0.0.1:5500/course.html?v=19#colloquial-resource` |
 | 更新記錄 | `http://127.0.0.1:5500/updates.html` |
 | 資料驗證 | `http://127.0.0.1:5500/tools/validate.html` |
 | 無障礙檢查 | `http://127.0.0.1:5500/tools/a11y-check.html` |
@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=28`、課程連結 `course.html?v=18`、CSS `assets/tailwind.css?v=8`。
+- 確認主程式版本：`index.html` 的 `app.js?v=31`、課程連結 `course.html?v=19`、CSS `assets/tailwind.css?v=8`。
 
 ---
 
@@ -122,12 +122,12 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 | 內容 | 數量 | 說明 |
 | :--- | ---: | :--- |
-| 單字卡 | 852 張 | 39 個主分類（含「全部」）、零重複 |
-| 詞典詞段 | 1,501 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源補充詞） |
-| 實用句型 | 179 句 | 12 個主題，含情侶細分 |
+| 單字卡 | 855 張 | 39 個主分類（含「全部」）、零重複 |
+| 詞典詞段 | 1,507 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源補充詞） |
+| 實用句型 | 185 句 | 13 個主題，含情侶細分 |
 | 情景對話 | 25 篇 | 每篇 4–6 輪 |
 | 俚語／粗口 | 45 則 | 俚語 25、粗口 20 |
-| 歌曲歌詞 | 1 首 / 49 行 | 〈ดอกไม้ที่รอฝน (spring)〉 |
+| 歌曲歌詞 | 2 首 / 90 行 | 〈ดอกไม้ที่รอฝน (spring)〉、〈ยิ้มอันตราย (Dangerous Smile)〉 |
 | 新手課程 | 12 單元 | 0 基礎到日常交流 |
 | 課程核心詞 | 60 個 | 由 `js/course-data.js` 產生 |
 | 救命句型 | 30 句 | 由 `js/course-data.js` 產生 |
@@ -188,7 +188,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 #### 實用句型（`#panel-sentences`）
 
-- 179 句，依主題與細分面向篩選。
+- 185 句，依主題與細分面向篩選。
 - 情侶互動另有細分：讚美外貌、晚安好夢、關心照顧、親親撒嬌、溝通磨合、約會互動、甜言蜜語。
 - 每句含泰文、拼音、中文、整句朗讀、收藏、逐詞拆解。
 - 語尾切換會套用到句型。
@@ -211,7 +211,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 #### 歌曲歌詞（`#panel-lyrics`）
 
-- 目前 1 首、49 行；預設收合，點曲名展開。
+- 目前 2 首、90 行；預設收合，點曲名展開。
 - 逐句朗讀、收藏、逐詞拆解。
 - 底部有「收合歌詞」並捲回曲名。
 - 重複副歌保留，符合實際歌曲結構。
@@ -399,7 +399,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=28">
+  └─ <script type="module" src="app.js?v=31">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -763,7 +763,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 20）。
 - [ ] 更新課程連結與課程頁版本（目前 16）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 3）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v20`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v23`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -881,7 +881,7 @@ courseCoreWords=60 missingCourseWords=0
 - index 頁尾統計、8 個分類群組、自我介紹、課程入口。
 - course 標題、TTS 數量（>=300）、10 題測驗、版本。
 - course 口語實戰附錄：分類數、表格列數、TTS 數量、重複標記。
-- `updates.html`：標題、更新區塊數量、總數 852。
+- `updates.html`：標題、更新區塊數量、總數 855。
 - `tools/colloquial-check.html`：口語資源搜尋與重複略過。
 - `tools/ui-check.html`：五分頁、搜尋、分類群組、收藏、載入更多、開關、聲調指南。
 - `tools/css-check.html`：編譯版 CSS 實際套用。
@@ -914,10 +914,10 @@ courseCoreWords=60 missingCourseWords=0
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=28` | `index.html` |
-| 課程頁（含口語實戰附錄） | `course.html?v=18` | `index.html` 連結、`course.html` 頁首 |
+| 主程式模組 | `app.js?v=31` | `index.html` |
+| 課程頁（含口語實戰附錄） | `course.html?v=19` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=8` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v20` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v23` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 
