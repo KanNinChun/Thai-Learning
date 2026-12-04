@@ -1057,7 +1057,7 @@ const EXTRA_PRACTICAL_SENTENCES = [];
       topic: "情侶互動",
       th: "ขอบคุณที่เป็นเธอนะ",
       rom: "khàwp-khun thîi pen thoer ná",
-      cn: "謝謝你是你。",
+      cn: "謝謝你，一直做你自己。",
     },
     {
       id: "sen-love-54",
