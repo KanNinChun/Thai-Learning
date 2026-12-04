@@ -302,9 +302,9 @@ const SITUATIONAL_DIALOGUES = [
         },
         {
           speaker: "B（藥劑師）",
-          th: "ได้ครับ แต่ถ้าไม่ดีขึ้นไปหาหมอนะครับ",
-          rom: "dâi khráp · tàe thâa mâi dee khûen pai hǎa mǎw ná khráp",
-          cn: "可以，但如果沒好轉，要去看醫生喔。",
+          th: "ได้ครับ แต่ถ้าไม่ดีขึ้นลองไปหาหมอดูนะครับ",
+          rom: "dâi khráp · tàe thâa mâi dee khûen lawng pai hǎa mǎw duu ná khráp",
+          cn: "可以，但如果沒好轉，去看看醫生吧。",
         },
       ],
     },

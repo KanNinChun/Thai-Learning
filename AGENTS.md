@@ -21,17 +21,17 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=37` |
+| 主程式入口 | `app.js?v=39` |
 | 課程頁（含口語實戰附錄） | `course.html?v=19` |
 | Tailwind CSS | `assets/tailwind.css?v=8` |
-| Service Worker 快取 | `thai-workshop-v29` |
+| Service Worker 快取 | `thai-workshop-v31` |
 | PWA 預快取 | 38 個檔案 |
 
 ### 目前規模
 
-- 912 張單字卡、41 個主分類（含全部）、8 個分類群組。
-- 1,564 個詞典詞段、待補詞段 0。
-- 225 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、2 首歌詞（90 行）。
+- 962 張單字卡、42 個主分類（含全部）、8 個分類群組。
+- 1,585 個詞典詞段、待補詞段 0。
+- 265 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、2 首歌詞（90 行）。
 - 課程 12 單元、60 核心詞、300+ TTS；30 救命句型分散在 UNIT 2–11，不再重複列表。
 - 口語資源 23 個分類、214 筆表格列；已自動略過 94 筆重複。
 
@@ -136,15 +136,17 @@
 6. 所有泰文旁要有羅馬拼音；課程對話要有中文翻譯。
 7. 課程測驗選項只顯示泰文＋拼音，不顯示中文翻譯。
 8. **中文翻譯要自然口語、意思對得上**：先理解泰文原意，再用台灣／香港人日常會講的中文改寫，不要逐字直譯或課本腔。名詞、動作、語氣（禮貌／撒嬌／抱怨）都要與原文一致。例如 `非常好吃`→`超好吃`、`您是否要一起前往`→`要不要一起去`；避免「非常、十分、您、是否、因此、然而、予以、進行」等書面腔，除非情境真的需要正式語氣。
-9. **句子要完整可學**：實用句型以當地人真的會說的完整句為主（可含 `ครับ/ค่ะ/นะ`），不要只寫關鍵詞或半句；新增後要能同時學到單詞與整句用法。
-10. **交付前全量檢查**：不只看新加的句型，單字例句、對話、俚語、歌詞與口語附錄的中文也要用同一標準掃一遍；發現直譯、死板或意思對不上就改。
+9. **不可重複**：新增句型前，先確認不是既有句型或單字例句的翻版；驗證會檢查 `dupeSentences=0`、`sentenceVocabOverlap=0`。要表達同一個意思時，改用不同的自然說法，不要複製貼上。
+10. **以短期旅遊／日常聊天為主**：優先能直接用於點餐、問路、購物、住宿、求助、寒暄的句子；不要加入長期定居、辦公、開戶、繳費等對旅客用處低的內容。
+11. **句子要完整可學**：實用句型以當地人真的會說的完整句為主（可含 `ครับ/ค่ะ/นะ`），不要只寫關鍵詞或半句；新增後要能同時學到單詞與整句用法。
+12. **交付前全量檢查**：不只看新加的句型，單字例句、對話、俚語、歌詞與口語附錄的中文也要用同一標準掃一遍；發現直譯、死板、重複或意思對不上就改。
 
 ### 2.5 版本、快取與 PWA
 
 - 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 20）。
 - 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 16）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v29`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v31`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -165,7 +167,7 @@
 ### 2.7 口語資源
 
 - 口語資源集中於 `js/colloquial-data.js`（`COLLOQUIAL_RESOURCE_SECTIONS` 結構化資料，ES Module），是 `course.html` 附錄 B 的單一來源；不要把整份資源複製進 `thai-vocab.js` 或 `thai-sentences.js`。網站執行期不抓取、也不解析任何 `.md` 檔。
-- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,564 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
+- 資源中的單詞已補進 `THAI_DICTIONARY`（目前 1,585 詞段）；新增詞語仍先補詞典，完整句子留在附錄。
 - `tools/colloquial-audit.html` 只剩非詞殘段（聲調／元音符號）；不要把它們加入詞典。
 - 與主程式重複的資料列由附錄自動略過；不要因此新增重複卡片／句型。
 - 若要把個別口語條目升級成正式卡片或句型，先確認 `th` 不存在，再走第 3 節的資料流程與詞典覆蓋檢查。
@@ -400,6 +402,7 @@ powershell -ExecutionPolicy Bypass -File "tools\run-validation.ps1"
 PASS
 dupeCards=0
 duplicateIds=0
+dupeSentences=0 sentenceVocabOverlap=0
 badCards=0 badSentences=0 badDialogues=0 badSlang=0
 missingDictionaryCount=0
 slangSeverities=俚語 / 粗口
@@ -557,10 +560,10 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - tools/run-validation.ps1：PASS / missing 0 / missingCourseWords 0
 - tools/validate-pwa.ps1：PWA PASS precache=...
 - tools/run-e2e.ps1：PASS（UI、CSS、a11y、PWA、更新記錄、視覺）
-- 頁尾：912 卡 / 225 句 / 25 對話 / 45 俚語
+- 頁尾：962 卡 / 265 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=37；course ?v=18；assets/tailwind.css?v=8；CACHE_NAME=thai-workshop-v29
+- index app.js?v=39；course ?v=18；assets/tailwind.css?v=8；CACHE_NAME=thai-workshop-v31
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

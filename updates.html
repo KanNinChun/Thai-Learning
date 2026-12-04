@@ -14,6 +14,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/tailwind.css?v=8" />
+  <style>
+    .changelog-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .changelog-date {
+      position: sticky;
+      top: 4.5rem;
+      z-index: 10;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(13, 148, 136, 0.1);
+      color: #0f766e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(6px);
+    }
+    .dark .changelog-date {
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+    }
+    .changelog-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+      flex: 0 0 auto;
+    }
+    .changelog-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  </style>
   <script>
     try {
       const saved = localStorage.getItem("thai_workshop_theme_v1") || "dark";
@@ -57,8 +98,8 @@
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
           <p class="text-[11px] text-slate-500 dark:text-slate-400">單字卡</p>
-          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">912</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">v6 前 654 → +258</p>
+          <p class="text-2xl font-bold text-teal-700 dark:text-teal-300">962</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">v6 前 654 → +308</p>
         </div>
         <div class="rounded-2xl border border-teal-200/70 dark:border-teal-900 bg-white dark:bg-slate-900 p-4">
           <p class="text-[11px] text-slate-500 dark:text-slate-400">詞典詞段</p>
@@ -88,7 +129,34 @@
       <p id="updatesFilterSummary" class="text-xs text-slate-500 dark:text-slate-400"></p>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-survival">
+    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-daily-sentences">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
+        <h2 id="update-2026-12-04-daily-sentences" class="text-lg sm:text-xl font-bold">2026-12-04・新增 40 句日常實用句型＋更新紀錄頁改版</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>新增 40 句日常句型：問候關心、購物、交通問路、點餐、身體不適、緊急求助、飯店入住與網路問題。</li>
+        <li>例句皆為當地人日常會說的完整句，例如「ขอลองอันนี้ได้ไหม／可以試這個嗎？」「ขอเปลี่ยนห้องได้ไหม／可以換房間嗎？」</li>
+        <li>已檢查並移除與其他句型／單字例句重複的內容，並新增自動檢查（<code>dupeSentences</code>、<code>sentenceVocabOverlap</code>），之後不會再重複。</li>
+        <li>題材以短期旅遊與日常聊天為主（點餐、問路、購物、住宿、求助、寒暄），不收長期定居或辦公類句子。</li>
+        <li>更新紀錄頁改為依真實日期分組的時間軸卡片；同一天依「新增 → 修改 → 移除」排序，篩選時會自動隱藏沒有內容的日期。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-daily">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
+        <h2 id="update-2026-12-04-daily" class="text-lg sm:text-xl font-bold">2026-12-04・新增「日常必備」分類（50 張）</h2>
+      </div>
+      <ul class="space-y-2 text-sm leading-6">
+        <li>高頻動詞：ทำ（做）、นอน（睡）、เรียน（學）、เล่น（玩）、ขาย（賣）、จ่าย（付）、รับ（收）、อ่าน（讀）、เขียน（寫）、จำ（記得）、ลืม（忘記）、เริ่ม（開始）等。</li>
+        <li>常用形容詞：แพง（貴）、ถูก（便宜）、ใหม่（新）、เก่า（舊）、ยาว／สั้น（長／短）、สูง／เตี้ย（高／矮）、อุ่น／เย็น（溫／冷）、สกปรก（髒）。</li>
+        <li>家居與隨身物：บ้าน、ประตู、หน้าต่าง、โต๊ะ、เก้าอี้、เตียง、หมอน、ผ้าห่ม、แปรงสีฟัน、ยาสีฟัน、สบู่、แชมพู、ผ้าเช็ดตัว、ถังขยะ、พัดลม、แอร์、ตู้เย็น、โทรศัพท์、กุญแจ、ถนน。</li>
+        <li>每張卡都有完整例句；同時修正「หมอน／หมอ」斷詞衝突的對話句。</li>
+      </ul>
+    </section>
+
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-survival">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-04-survival" class="text-lg sm:text-xl font-bold">2026-12-04・新增「旅遊生存」分類（22 張）</h2>
@@ -101,7 +169,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-classifiers">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-classifiers">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-04-classifiers" class="text-lg sm:text-xl font-bold">2026-12-04・新增「量詞與單位」分類（35 張）</h2>
@@ -113,7 +181,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="changed" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-context">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-context">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
         <h2 id="update-2026-12-04-context" class="text-lg sm:text-xl font-bold">2026-12-04・中文例句完整情境檢查</h2>
@@ -125,7 +193,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-more-sentences">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-more-sentences">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-04-more-sentences" class="text-lg sm:text-xl font-bold">2026-12-04・再加 18 句實用句型＋翻譯口語化</h2>
@@ -137,7 +205,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-sentences">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-sentences">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-04-sentences" class="text-lg sm:text-xl font-bold">2026-12-04・實用句型歸位與在地加句</h2>
@@ -149,7 +217,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="changed" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-rom-unify">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-rom-unify">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
         <h2 id="update-2026-12-04-rom-unify" class="text-lg sm:text-xl font-bold">2026-12-04・歌詞拼音與逐詞拆解統一</h2>
@@ -161,7 +229,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="changed" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-tts">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-tts">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
         <h2 id="update-2026-12-04-tts" class="text-lg sm:text-xl font-bold">2026-12-04・朗讀語速全面套用</h2>
@@ -174,7 +242,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-lyrics">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-lyrics">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-04-lyrics" class="text-lg sm:text-xl font-bold">2026-12-04・新增歌詞〈ยิ้มอันตราย (Dangerous Smile)〉</h2>
@@ -186,7 +254,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-04" data-update-type="added" data-update-date="2026-12-04" aria-labelledby="update-2026-12-04-food">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-04" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-04-food">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-04-food" class="text-lg sm:text-xl font-bold">2026-12-04・飲食句型與麵食詞彙</h2>
@@ -198,7 +266,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="changed" data-update-date="2026-12-02" aria-labelledby="update-vocab-filters">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-vocab-filters">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-900">改進</span>
         <h2 id="update-vocab-filters" class="text-lg sm:text-xl font-bold">2026-12-02・單字卡篩選與收藏體驗</h2>
@@ -210,7 +278,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="changed" data-update-date="2026-12-02" aria-labelledby="update-tts-rate">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-tts-rate">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">修正</span>
         <h2 id="update-tts-rate" class="text-lg sm:text-xl font-bold">朗讀語速可調整、預設放慢</h2>
@@ -222,7 +290,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="changed" data-update-date="2026-12-02" aria-labelledby="update-colloquial-refactor">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-colloquial-refactor">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-950 dark:text-teal-300 dark:border-teal-900">重構</span>
         <h2 id="update-colloquial-refactor" class="text-lg sm:text-xl font-bold">口語資源改為 JS 資料模組</h2>
@@ -234,7 +302,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="added" data-update-date="2026-12-02" aria-labelledby="update-2026-12-02-c">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-02-c">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-02-c" class="text-lg sm:text-xl font-bold">2026-12-02・口語進階補充（第三批）</h2>
@@ -250,7 +318,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="added" data-update-date="2026-12-02" aria-labelledby="update-2026-12-02-b">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-02-b">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-02-b" class="text-lg sm:text-xl font-bold">2026-12-02・口語高頻補充（第二批）</h2>
@@ -265,7 +333,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="added" data-update-date="2026-12-02" aria-labelledby="update-2026-12-02-a">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-2026-12-02-a">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">新增</span>
         <h2 id="update-2026-12-02-a" class="text-lg sm:text-xl font-bold">2026-12-02・口語實戰第一批</h2>
@@ -280,7 +348,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-02" data-update-type="changed" data-update-date="2026-12-02" aria-labelledby="update-examples">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-02" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-examples">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900">改寫</span>
         <h2 id="update-examples" class="text-lg sm:text-xl font-bold">例句口語化</h2>
@@ -293,7 +361,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-01" data-update-type="added" data-update-date="2026-12-01" aria-labelledby="update-v6">
+    <section data-update-entry data-update-type="added" data-update-date="2026-12-01" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-v6">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900">v6</span>
         <h2 id="update-v6" class="text-lg sm:text-xl font-bold">2026-12-01・口語資源與第一批口語卡</h2>
@@ -308,7 +376,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-01" data-update-type="changed" data-update-date="2026-12-01" aria-labelledby="update-cleanup">
+    <section data-update-entry data-update-type="changed" data-update-date="2026-12-01" class="update-entry rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-cleanup">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-900">清理</span>
         <h2 id="update-cleanup" class="text-lg sm:text-xl font-bold">分類與課程去重</h2>
@@ -321,7 +389,7 @@
       </ul>
     </section>
 
-    <section data-update-entry data-update-date="2026-12-01" data-update-type="removed" data-update-date="2026-12-01" aria-labelledby="update-removed">
+    <section data-update-entry data-update-type="removed" data-update-date="2026-12-01" class="update-entry rounded-3xl border border-rose-200/80 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/30 p-6 sm:p-8 shadow-sm space-y-4" aria-labelledby="update-removed">
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-900">移除</span>
         <h2 id="update-removed" class="text-lg sm:text-xl font-bold">移除與合併</h2>
@@ -371,27 +439,29 @@
       });
 
       if (container && footnote) {
-        container.querySelectorAll("[data-update-date-header]").forEach((n) => n.remove());
-        let lastDate = null;
+        container.querySelectorAll("[data-update-date-group]").forEach((n) => n.remove());
+        const groups = new Map();
         sorted.forEach((el) => {
           const date = dateOf(el);
-          if (date !== lastDate) {
-            lastDate = date;
-            const header = document.createElement("div");
-            header.dataset.updateDateHeader = date;
-            header.className =
-              "flex items-center gap-3 pt-1 text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400";
-            const line =
-              '<span class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>';
-            header.innerHTML =
-              line +
-              '<span class="shrink-0">' +
-              (date || "未標日期") +
-              "</span>" +
-              line;
-            container.insertBefore(header, footnote);
-          }
-          container.insertBefore(el, footnote);
+          if (!groups.has(date)) groups.set(date, []);
+          groups.get(date).push(el);
+        });
+        groups.forEach((items, date) => {
+          const group = document.createElement("section");
+          group.dataset.updateDateGroup = date;
+          group.className = "changelog-group";
+          const head = document.createElement("div");
+          head.className = "changelog-date";
+          head.dataset.updateDateHeader = date;
+          head.innerHTML =
+            '<span class="changelog-dot" aria-hidden="true"></span><span>' +
+            (date || "未標日期") +
+            "</span>";
+          const wrap = document.createElement("div");
+          wrap.className = "changelog-entries";
+          group.append(head, wrap);
+          items.forEach((el) => wrap.appendChild(el));
+          container.insertBefore(group, footnote);
         });
       }
 
@@ -408,17 +478,11 @@
           el.hidden = !visible;
           if (visible) shown += 1;
         });
-        container.querySelectorAll("[data-update-date-header]").forEach((header) => {
-          let node = header.nextElementSibling;
-          let hasVisible = false;
-          while (node && !node.matches("[data-update-date-header]")) {
-            if (node.matches("[data-update-entry]") && !node.hidden) {
-              hasVisible = true;
-              break;
-            }
-            node = node.nextElementSibling;
-          }
-          header.hidden = !hasVisible;
+        container.querySelectorAll("[data-update-date-group]").forEach((group) => {
+          const hasVisible = Array.from(
+            group.querySelectorAll("[data-update-entry]"),
+          ).some((el) => !el.hidden);
+          group.hidden = !hasVisible;
         });
         pills.forEach((pill) => {
           const on = pill.dataset.updateFilter === active;
