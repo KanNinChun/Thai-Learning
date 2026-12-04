@@ -103,7 +103,7 @@ const THAI_DICTIONARY = {
     เดิน: { rom: "doen", cn: "走" },
     ไป: { rom: "pai", cn: "去" },
     ห้า: { rom: "hâa", cn: "五" },
-    ก็: { rom: "gâw", cn: "就" },
+    ก็: { rom: "gôr", cn: "就、也" },
     ถึง: { rom: "thǔeng", cn: "到、抵達" },
     เปิด: { rom: "pòet", cn: "開、營業" },
     บริการ: { rom: "baw-rí-gaan", cn: "服務" },

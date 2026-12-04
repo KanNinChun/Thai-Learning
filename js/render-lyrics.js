@@ -1,11 +1,25 @@
 import { SONG_LYRICS } from "./derived.js";
 import { state, els, escapeHtml, escapeAttr } from "./dom.js";
-import { renderWordBreakdownHtml } from "./dictionary.js";
+import { renderWordBreakdownHtml, segmentThaiText } from "./dictionary.js";
 import { getFilteredLyrics } from "./filters.js";
 import { renderLoadMoreControls } from "./controls.js";
   /**
    * 渲染歌曲歌詞清單區塊，包含展開收合、逐句朗讀、收藏功能，以及顯示目前篩選結果統計。
    */
+
+  /**
+   * 由逐詞拆解結果組成整句羅馬拼音，確保歌詞上方的拼音與下方詞卡完全一致。
+   */
+  function buildLineRom(thaiText, fallbackRom) {
+    const segments = segmentThaiText(thaiText);
+    if (!segments.length) return fallbackRom || "";
+    const parts = segments
+      .map((seg) =>
+        seg.rom && seg.rom.trim() && seg.rom !== "（疊字號）" ? seg.rom : seg.th,
+      )
+      .filter(Boolean);
+    return parts.length ? parts.join(" ") : fallbackRom || "";
+  }
 
   function renderLyricsSection() {
     const lyricsListEl =
@@ -63,7 +77,7 @@ import { renderLoadMoreControls } from "./controls.js";
                   </div>
                 </div>
                 <div lang="th" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(line.th)}</div>
-                <div class="text-xs font-mono text-teal-600 dark:text-teal-300">${escapeHtml(line.rom)}</div>
+                <div class="text-xs font-mono text-teal-600 dark:text-teal-300">${escapeHtml(buildLineRom(line.th, line.rom))}</div>
                 <div class="cn-text text-sm text-slate-700 dark:text-slate-200">${escapeHtml(line.cn)}</div>
                 ${renderWordBreakdownHtml(line.th)}
               </div>

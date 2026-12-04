@@ -383,6 +383,18 @@ import { els, escapeHtml, escapeAttr, showToast } from "./dom.js";
 
         if (matchedKey) {
           flushUnknown();
+          // 疊字號 ๆ 併入前一個詞，讓「วันๆ」顯示為 wan-wan，而不是獨立詞段。
+          if (matchedKey === "ๆ" && result.length) {
+            const prev = result[result.length - 1];
+            prev.th += "ๆ";
+            if (prev.rom && prev.rom !== "（疊字號）") {
+              prev.rom = prev.rom + "-" + prev.rom;
+            } else {
+              prev.rom = " ๆ";
+            }
+            idx += matchedKey.length;
+            continue;
+          }
           const info = THAI_DICTIONARY[matchedKey] || {};
           result.push({
             th: matchedKey,
