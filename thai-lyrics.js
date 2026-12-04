@@ -252,6 +252,219 @@ const SONG_LYRICS = [
         },
       ],
     },
+    {
+      id: "song-yim-antarai-porzax",
+      title: "ยิ้มอันตราย (Dangerous Smile)",
+      artist: "PORZAX",
+      url: "https://www.youtube.com/watch?v=DWobDpsgQUc",
+      lines: [
+        {
+          th: "วันๆ ก็วุ่นวายอยู่กับเรื่องของเธอ",
+          rom: "wan-wan gôr wûn-waai yùu gàp rʉ̂ang khǎwng thəə",
+          cn: "每天都被你的事情搞得團團轉。",
+        },
+        {
+          th: "เธอฟังเพลงอะไรฉันก็ฟังเหมือนเธอ",
+          rom: "thəə fang phleeng à-rai chǎn gôr fang mʉ̌an thəə",
+          cn: "你聽什麼歌，我也跟著聽一樣的。",
+        },
+        {
+          th: "ดูดีแบบมี style ไม่รู้ว่าลูกใคร",
+          rom: "duu dii bɛ̀ɛp mii style mâi rúu wâa lûuk khrai",
+          cn: "好看又有型，不知道是誰家的孩子。",
+        },
+        {
+          th: "หนูแทบไม่รู้ตัวหนูเลยด้วยซ้ำว่าทำพี่กลุ้มใจ",
+          rom: "nǔu thɛ̂ɛp mâi rúu tua nǔu loei dûai sám wâa tham phîi glûm jai",
+          cn: "我幾乎沒察覺，甚至不知道自己讓你煩心。",
+        },
+        {
+          th: "เธอฟังเพลงนอกแต่ผมชอบเพลงไทย",
+          rom: "thəə fang phleeng nâwk tɛ̀ɛ phǒm châawp phleeng thai",
+          cn: "你聽外國歌，但我喜歡泰文歌。",
+        },
+        {
+          th: "ที่ไม่ยอมให้เธอ Kiss เพราะพี่ติดเกรงใจ",
+          rom: "thîi mâi yawm hâi thəə Kiss phráw phîi dtìt greeng jai",
+          cn: "不讓你 Kiss，因為我怕不好意思、顧慮太多。",
+        },
+        {
+          th: "บางทีผมไม่รู้ว่ามันเป็นที่เพราะรักหรือประเพณี",
+          rom: "baang-thii phǒm mâi rúu wâa man pen thîi phráw rák rʉ̌ʉ bprà-phee-nii",
+          cn: "有時我不知道那是因為愛，還是因為傳統。",
+        },
+        {
+          th: "ชุดเธอรัดรูป Oh crazy",
+          rom: "chút thəə rát rûup Oh crazy",
+          cn: "你的衣服很貼身，Oh crazy。",
+        },
+        {
+          th: "เธอรู้ใช่ไหม เธอสัมผัสมันได้ใช่ไหม",
+          rom: "thəə rúu châi mǎi thəə sǎm-phàt man dâai châi mǎi",
+          cn: "你知道吧？你感受得到吧？",
+        },
+        {
+          th: "เธออยู่เฉยๆ แต่ฉันไปพลาดรักเธอเอง ช่วยไม่ได้",
+          rom: "thəə yùu chəəi-chəəi tɛ̀ɛ chǎn pai phlâat rák thəə eeng chûai mâi dâai",
+          cn: "你就這樣待著，我卻自己不小心愛上你，沒辦法。",
+        },
+        {
+          th: "เธอมีรอยยิ้มอันตรายที่ได้มาจากกรรมพันธุ์",
+          rom: "thəə mii raawy yím an-dtà-raai thîi dâai maa jàak gam-má-phan",
+          cn: "你有危險的笑容，是遺傳來的。",
+        },
+        {
+          th: "ยิ้มทีโลกละลาย ไอ้ฉันก็ดันไม่ทันระวัง",
+          rom: "yím thii lôok lá-laai âi chǎn gôr dan mâi than rá-wang",
+          cn: "一笑就讓世界融化，而我偏偏沒來得及提防。",
+        },
+        {
+          th: "ฉันพลาดไปหลงรักเธอกลางคืนก็นอนละเมอ",
+          rom: "chǎn phlâat pai lǒng rák thəə glaang khuʉn gôr naawn lá-məə",
+          cn: "我不小心愛上你，夜裡睡覺也夢囈。",
+        },
+        {
+          th: "ถึงคราวซวยแล้วสิเรา",
+          rom: "thʉ̌ng khraao suai lɛ́ɛw sì rao",
+          cn: "這下輪到我們倒楣了。",
+        },
+        {
+          th: "ถ้าสำหรับพี่หนูยังเด็ก ไม่รู้เข้าใจในรักหรือยัง",
+          rom: "thâa sǎm-ràp phîi nǔu yang dék mâi rúu khâo-jai nai rák rʉ̌ʉ yang",
+          cn: "如果對你來說我還小，不知道懂不懂愛。",
+        },
+        {
+          th: "กลัวว่ารักแล้วจะเจ็บ ไม่อยากให้ความสัมพันธ์เราพัง",
+          rom: "glua wâa rák lɛ́ɛw jà jèp mâi yàak hâi khwaam-sǎm-phan rao phang",
+          cn: "怕愛了會痛，不想讓我們的關係破裂。",
+        },
+        {
+          th: "เธอทำให้วุ่นวายหมดทั้งตัวและหัวใจ",
+          rom: "thəə tham hâi wûn-waai mòt tháng tua lɛ́ hǔa-jai",
+          cn: "你讓我全身和心都亂了。",
+        },
+        {
+          th: "ฉันไม่เคยเป็นแบบนี้เลย",
+          rom: "chǎn mâi khoei pen bɛ̀ɛp níi loei",
+          cn: "我從來沒有這樣過。",
+        },
+        {
+          th: "เรื่องความรักผมไม่ถนัดเลยจริงๆ",
+          rom: "rʉ̂ang khwaam-rák phǒm mâi thà-nàt loei jing-jing",
+          cn: "感情的事我真的不擅長。",
+        },
+        {
+          th: "เธอกับผมพอเทียบกันคนละระดับเลยจริงๆ",
+          rom: "thəə gàp phǒm phaw thîap gan khon-lá rá-dàp loei jing-jing",
+          cn: "你和我一比，真的差了一個等級。",
+        },
+        {
+          th: "หนูชอบหนุ่มตี๋ พี่เลยไม่กล้าด้านจีบ",
+          rom: "nǔu châawp nùm dtǐi phîi loei mâi glâa dâan jìip",
+          cn: "你喜歡華裔男生，所以我不敢太主動搭訕。",
+        },
+        {
+          th: "เอาตรงๆผมก็ตี๋แต่ว่าเป็นตี๋หน้าหิด",
+          rom: "ao dtrong-dtrong phǒm gôr dtǐi tɛ̀ɛ wâa pen dtǐi nâa hìt",
+          cn: "說真的我也是華裔，只是長得普通的華裔。",
+        },
+        {
+          th: "บางคนบอกรักสักพักดันไป",
+          rom: "baang khon bàwk rák sàk phák dan pai",
+          cn: "有些人說愛了一陣子就走了。",
+        },
+        {
+          th: "คนที่รักกันนานๆเขาบอกรักกันยังไง",
+          rom: "khon thîi rák gan naan-naan khǎo bàwk rák gan yang ngai",
+          cn: "相愛很久的人，是怎麼說愛的呢？",
+        },
+        {
+          th: "2000 ต้นหยอด 2000 ปลาย",
+          rom: "2000 dtôn yàwt 2000 bplaai",
+          cn: "兩千開頭存、兩千收尾存（理財梗）。",
+        },
+        {
+          th: "จะไม่พูดว่าตลอดแต่ให้กอดยันตาย",
+          rom: "jà mâi phûut wâa dtà-làwt tɛ̀ɛ hâi gâwt yan dtaai",
+          cn: "不會說「永遠」，但會抱到死。",
+        },
+        {
+          th: "สรุปว่าเธอจะรักไม่รัก หรือจะทักไม่ทัก",
+          rom: "sà-rùp wâa thəə jà rák mâi rák rʉ̌ʉ jà thák mâi thák",
+          cn: "總之你要愛不愛，或要不要打招呼。",
+        },
+        {
+          th: "หรือจะพักไม่พัก ก็ตาม Feel",
+          rom: "rʉ̌ʉ jà phák mâi phák gôr dtaam Feel",
+          cn: "還是要不要休息，都隨你感覺。",
+        },
+        {
+          th: "แต่ถ้าเกิดว่าเธอนั้นไม่ได้รัก",
+          rom: "tɛ̀ɛ thâa gə̀ət wâa thəə nán mâi dâai rák",
+          cn: "但如果你並不愛。",
+        },
+        {
+          th: "ก็อย่ามา Touch มา Touch",
+          rom: "gôr yàa maa Touch maa Touch",
+          cn: "就別來 Touch 來 Touch。",
+        },
+        {
+          th: "ถ้าเกิดว่า Touch ว่า Touch ฉันตาม Kill",
+          rom: "thâa gə̀ət wâa Touch wâa Touch chǎn dtaam Kill",
+          cn: "要是 Touch 又 Touch，我就跟著 Kill。",
+        },
+        {
+          th: "เธอจะกลัวไปทำไมเราไม่ใช่ดาราเราขายเพลงไม่ได้ขายดราม่า",
+          rom: "thəə jà glua pai tham-mai rao mâi châi daa-raa rao khǎai phleeng mâi dâai khǎai draa-mâa",
+          cn: "你怕什麼，我們不是明星，賣歌不賣戲。",
+        },
+        {
+          th: "เธออยู่เฉยๆ แต่ฉันไปพลาดรักเธอเอง ช่วยไม่ได้",
+          rom: "thəə yùu chəəi-chəəi tɛ̀ɛ chǎn pai phlâat rák thəə eeng chûai mâi dâai",
+          cn: "你就這樣待著，我卻自己不小心愛上你，沒辦法。",
+        },
+        {
+          th: "เธอมีรอยยิ้มอันตรายที่ได้มาจากกรรมพันธุ์",
+          rom: "thəə mii raawy yím an-dtà-raai thîi dâai maa jàak gam-má-phan",
+          cn: "你有危險的笑容，是遺傳來的。",
+        },
+        {
+          th: "ยิ้มทีโลกละลาย ไอ้ฉันก็ดันไม่ทันระวัง",
+          rom: "yím thii lôok lá-laai âi chǎn gôr dan mâi than rá-wang",
+          cn: "一笑就讓世界融化，而我偏偏沒來得及提防。",
+        },
+        {
+          th: "ฉันพลาดไปหลงรักเธอกลางคืนก็นอนละเมอ",
+          rom: "chǎn phlâat pai lǒng rák thəə glaang khuʉn gôr naawn lá-məə",
+          cn: "我不小心愛上你，夜裡睡覺也夢囈。",
+        },
+        {
+          th: "ถึงคราวซวยแล้วสิเรา",
+          rom: "thʉ̌ng khraao suai lɛ́ɛw sì rao",
+          cn: "這下輪到我們倒楣了。",
+        },
+        {
+          th: "ถ้าสำหรับพี่หนูยังเด็ก ไม่รู้เข้าใจในรักหรือยัง",
+          rom: "thâa sǎm-ràp phîi nǔu yang dék mâi rúu khâo-jai nai rák rʉ̌ʉ yang",
+          cn: "如果對你來說我還小，不知道懂不懂愛。",
+        },
+        {
+          th: "กลัวว่ารักแล้วจะเจ็บ ไม่อยากให้ความสัมพันธ์เราพัง",
+          rom: "glua wâa rák lɛ́ɛw jà jèp mâi yàak hâi khwaam-sǎm-phan rao phang",
+          cn: "怕愛了會痛，不想讓我們的關係破裂。",
+        },
+        {
+          th: "เธอทำให้วุ่นวายหมดทั้งตัวและหัวใจ",
+          rom: "thəə tham hâi wûn-waai mòt tháng tua lɛ́ hǔa-jai",
+          cn: "你讓我全身和心都亂了。",
+        },
+        {
+          th: "ฉันไม่เคยเป็นแบบนี้เลย",
+          rom: "chǎn mâi khoei pen bɛ̀ɛp níi loei",
+          cn: "我從來沒有這樣過。",
+        },
+      ],
+    },
   ];
 
 
