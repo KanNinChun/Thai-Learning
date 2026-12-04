@@ -21,15 +21,15 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=41` |
+| 主程式入口 | `app.js?v=42` |
 | 課程頁（含口語實戰附錄） | `course.html?v=19` |
 | Tailwind CSS | `assets/tailwind.css?v=8` |
-| Service Worker 快取 | `thai-workshop-v33` |
+| Service Worker 快取 | `thai-workshop-v34` |
 | PWA 預快取 | 38 個檔案 |
 
 ### 目前規模
 
-- 962 張單字卡、42 個主分類（含全部）、8 個分類群組。
+- 961 張單字卡、40 個主分類（含全部）、8 個分類群組。
 - 1,585 個詞典詞段、待補詞段 0。
 - 265 句句型、25 篇對話、45 則俚語（25 俚語／20 粗口）、2 首歌詞（90 行）。
 - 課程 12 單元、60 核心詞、300+ TTS；30 救命句型分散在 UNIT 2–11，不再重複列表。
@@ -148,7 +148,7 @@
 - 改 `app.js`、`js/*.js` 或任何 `thai-*.js`：升 `index.html` 的 `app.js?v=N`（目前 20）。
 - 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 16）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 3）。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v33`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v34`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；用 Live Server 時請 `Ctrl+F5` 或停用快取（ES Module 子檔沒有逐一加 `?v=`）。
@@ -562,10 +562,10 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - tools/run-validation.ps1：PASS / missing 0 / missingCourseWords 0
 - tools/validate-pwa.ps1：PWA PASS precache=...
 - tools/run-e2e.ps1：PASS（UI、CSS、a11y、PWA、更新記錄、視覺）
-- 頁尾：962 卡 / 265 句 / 25 對話 / 45 俚語
+- 頁尾：961 卡 / 265 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=41；course ?v=18；assets/tailwind.css?v=8；CACHE_NAME=thai-workshop-v33
+- index app.js?v=42；course ?v=18；assets/tailwind.css?v=8；CACHE_NAME=thai-workshop-v34
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

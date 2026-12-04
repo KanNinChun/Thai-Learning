@@ -27,7 +27,7 @@
           lines.push((ok ? "OK " : "FAIL ") + name + (extra ? " :: " + extra : ""));
         };
 
-        assert("footer stats", /962 張單字卡/.test(doc.getElementById("footerStatsText").textContent));
+        assert("footer stats", /961 張單字卡/.test(doc.getElementById("footerStatsText").textContent));
         assert("8 category groups", doc.querySelectorAll("[data-category-group]").length === 8);
         assert("vocab cards", doc.querySelectorAll("#vocabGrid article").length > 0, String(doc.querySelectorAll("#vocabGrid article").length));
         assert("self intro lines", doc.querySelectorAll("#selfIntroOutput > div").length === 6);
