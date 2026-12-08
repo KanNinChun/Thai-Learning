@@ -29,10 +29,10 @@
 
 | 項目 | 目前值 |
 | :--- | :--- |
-| 主程式入口 | `app.js?v=48` |
+| 主程式入口 | `app.js?v=49` |
 | 課程頁（含口語實戰附錄） | `course.html?v=22` |
 | Tailwind CSS | `assets/tailwind.css?v=9` |
-| Service Worker 快取 | `thai-workshop-v43` |
+| Service Worker 快取 | `thai-workshop-v44` |
 | PWA 預快取 | 38 個檔案 |
 
 ### 目前規模
@@ -161,7 +161,7 @@
 - 改 `course.html` 或 `js/course-data.js`：升課程連結與頁首版本（目前 22）。
 - 改任何 Tailwind class：執行 `tools/build-css.ps1`，升 `assets/tailwind.css?v=N`（目前 9）。
 - `index.html` 有首次造訪 splash；無頭瀏覽器（`navigator.webdriver` 或 `HeadlessChrome`）會自動跳過，不要把它算進視覺基準。
-- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v43`）。
+- 改任何列在 `sw.js` `PRECACHE` 的檔案：升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v44`）。
 - 改版面：確認畫面正確後執行 `tools/visual-check.ps1 -UpdateBaselines`，再跑一次不含 `-UpdateBaselines` 的比對。
 - 全站 CSS 已設平滑捲動與隱藏捲軸；改版面時不要移除，並保留 `prefers-reduced-motion` 的 `scroll-behavior: auto` 覆寫。
 - 資料模組由 import graph 載入；不要在 `index.html` 手動加七個資料 script。
@@ -653,7 +653,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1" -UpdateBaselin
 - 頁尾：961 卡 / 265 句 / 25 對話 / 45 俚語
 
 版本：
-- index app.js?v=48；course ?v=22；assets/tailwind.css?v=9；CACHE_NAME=thai-workshop-v43
+- index app.js?v=49；course ?v=22；assets/tailwind.css?v=9；CACHE_NAME=thai-workshop-v44
 
 限制：
 - 未執行的部分要明確說（例如 NVDA／VoiceOver 尚未實測）。

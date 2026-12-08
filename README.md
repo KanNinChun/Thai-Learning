@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=48`、課程連結 `course.html?v=22`、CSS `assets/tailwind.css?v=9`。
+- 確認主程式版本：`index.html` 的 `app.js?v=49`、課程連結 `course.html?v=22`、CSS `assets/tailwind.css?v=9`。
 
 ---
 
@@ -399,7 +399,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=48">
+  └─ <script type="module" src="app.js?v=49">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -765,7 +765,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 45；modulepreload 也要同步）。
 - [ ] 更新課程連結與課程頁版本（目前 22）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 9）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v43`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v44`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -917,10 +917,10 @@ courseCoreWords=60 missingCourseWords=0
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=48` | `index.html` |
+| 主程式模組 | `app.js?v=49` | `index.html` |
 | 課程頁（含口語實戰附錄） | `course.html?v=22` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=9` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v43` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v44` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 
@@ -1062,7 +1062,7 @@ courseCoreWords=60 missingCourseWords=0
 
 - 歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉，根據 Genius 補齊完整 62 行歌詞；每行含泰文、羅馬拼音與優化後的詩意中文翻譯。歌詞總計 3 首 / 152 行。
 - 詞典補齊歌詞用詞（1,585 → 1,626 詞段），待補詞段維持 0；另補 `ปีก่อน` 以維持既有歌詞與詞彙的長詞優先拆解。
-- 版本：`app.js?v=48`、Service Worker 快取 `thai-workshop-v43`。
+- 版本：`app.js?v=49`、Service Worker 快取 `thai-workshop-v44`。
 
 ### 2026-12-01
 

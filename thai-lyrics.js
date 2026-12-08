@@ -469,7 +469,7 @@ const SONG_LYRICS = [
       id: "song-hak-chan-pen-nok-part",
       title: "หากฉันเป็นนก (Bird Hymns)",
       artist: "Par-T",
-      url: "https://genius.com/Par-t-bird-hymns-lyrics",
+      url: "https://www.youtube.com/watch?v=oqel4bUUV6M",
       lines: [
         {
           th: "หากฉันมีปีกเพื่อจะบินขึ้นไป",
