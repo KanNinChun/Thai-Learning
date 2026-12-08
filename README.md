@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 實用句型 | 265 句 | 13 個主題，含情侶細分 |
 | 情景對話 | 25 篇 | 每篇 4–6 輪 |
 | 俚語／粗口 | 45 則 | 俚語 25、粗口 20 |
-| 歌曲歌詞 | 3 首 / 136 行 | 〈ดอกไม้ที่รอฝน (spring)〉、〈ยิ้มอันตราย (Dangerous Smile)〉、〈หากฉันเป็นนก (Bird Hymns)〉 |
+| 歌曲歌詞 | 3 首 / 152 行 | 〈ดอกไม้ที่รอฝน (spring)〉、〈ยิ้มอันตราย (Dangerous Smile)〉、〈หากฉันเป็นนก (Bird Hymns)〉 |
 | 新手課程 | 12 單元 | 0 基礎到日常交流 |
 | 課程核心詞 | 60 個 | 由 `js/course-data.js` 產生 |
 | 救命句型 | 30 句 | 由 `js/course-data.js` 產生 |
@@ -211,7 +211,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 #### 歌曲歌詞（`#panel-lyrics`）
 
-- 目前 3 首、136 行；預設收合，點曲名展開。
+- 目前 3 首、152 行；預設收合，點曲名展開。
 - 逐句朗讀、收藏、逐詞拆解。
 - 底部有「收合歌詞」並捲回曲名。
 - 重複副歌保留，符合實際歌曲結構。
@@ -1060,9 +1060,9 @@ courseCoreWords=60 missingCourseWords=0
 
 ### 2026-12-08
 
-- 歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉46 行；每行含泰文、羅馬拼音與自然中文翻譯，保留重複副歌。歌詞總計 3 首 / 136 行。
+- 歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉，根據 Genius 補齊完整 62 行歌詞；每行含泰文、羅馬拼音與優化後的詩意中文翻譯。歌詞總計 3 首 / 152 行。
 - 詞典補齊歌詞用詞（1,585 → 1,626 詞段），待補詞段維持 0；另補 `ปีก่อน` 以維持既有歌詞與詞彙的長詞優先拆解。
-- 版本：`app.js?v=46`、Service Worker 快取 `thai-workshop-v41`。
+- 版本：`app.js?v=47`、Service Worker 快取 `thai-workshop-v42`。
 
 ### 2026-12-01
 
