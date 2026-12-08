@@ -277,7 +277,7 @@ const CHANGELOG_ENTRIES = [
     {
       date: "2026-12-08",
       summary:
-        "歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉62 行（總計 3 首 / 152 行），優化中文翻譯意境，補齊詞典詞段（1,626 個），並更新 app 47／Service Worker 快取 v42。",
+        "歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉62 行（總計 3 首 / 152 行），重新潤飾中文翻譯，補齊詞典詞段（1,626 個），並更新 app 48／Service Worker 快取 v43。",
     },
   ];
 
