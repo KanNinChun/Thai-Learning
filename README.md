@@ -1,6 +1,6 @@
 # 泰語單字與會話學習工坊（Thai Learning Workshop）
 
-> 最後更新：2026-12-04  
+> 最後更新：2026-12-08  
 > **線上試用（Live Demo）：** <https://learnthai.ccwu.cc/>  
 > 純前端泰語學習專案：主程式是單頁式學習工坊，另附 12 單元 0 基礎課程。所有資料、UI、驗證工具都在這個資料夾內，不需要後端、不需要 npm、不需要 bundler 就能執行。
 
@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 - DevTools → Network 勾選 Disable cache。
 - `tools/serve.ps1` 會送 `Cache-Control: no-store`；ES Module 子檔沒有逐一加 `?v=`，用 Live Server 時務必停用快取。
 - 若使用 PWA，修改任何預快取檔案後要把 `sw.js` 的 `CACHE_NAME` 升版，否則可能拿到舊快取。
-- 確認主程式版本：`index.html` 的 `app.js?v=45`、課程連結 `course.html?v=22`、CSS `assets/tailwind.css?v=9`。
+- 確認主程式版本：`index.html` 的 `app.js?v=46`、課程連結 `course.html?v=22`、CSS `assets/tailwind.css?v=9`。
 
 ---
 
@@ -123,11 +123,11 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 | 內容 | 數量 | 說明 |
 | :--- | ---: | :--- |
 | 單字卡 | 961 張 | 40 個主分類（含「全部」）、零重複 |
-| 詞典詞段 | 1,585 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源補充詞） |
+| 詞典詞段 | 1,626 個 | `THAI_DICTIONARY`，待補詞段 0（含口語資源與歌詞補充詞） |
 | 實用句型 | 265 句 | 13 個主題，含情侶細分 |
 | 情景對話 | 25 篇 | 每篇 4–6 輪 |
 | 俚語／粗口 | 45 則 | 俚語 25、粗口 20 |
-| 歌曲歌詞 | 2 首 / 90 行 | 〈ดอกไม้ที่รอฝน (spring)〉、〈ยิ้มอันตราย (Dangerous Smile)〉 |
+| 歌曲歌詞 | 3 首 / 136 行 | 〈ดอกไม้ที่รอฝน (spring)〉、〈ยิ้มอันตราย (Dangerous Smile)〉、〈หากฉันเป็นนก (Bird Hymns)〉 |
 | 新手課程 | 12 單元 | 0 基礎到日常交流 |
 | 課程核心詞 | 60 個 | 由 `js/course-data.js` 產生 |
 | 救命句型 | 30 句 | 由 `js/course-data.js` 產生 |
@@ -211,7 +211,7 @@ powershell -ExecutionPolicy Bypass -File "tools\serve.ps1"
 
 #### 歌曲歌詞（`#panel-lyrics`）
 
-- 目前 2 首、90 行；預設收合，點曲名展開。
+- 目前 3 首、136 行；預設收合，點曲名展開。
 - 逐句朗讀、收藏、逐詞拆解。
 - 底部有「收合歌詞」並捲回曲名。
 - 重複副歌保留，符合實際歌曲結構。
@@ -399,7 +399,7 @@ test/
 
 ```text
 index.html
-  └─ <script type="module" src="app.js?v=45">
+  └─ <script type="module" src="app.js?v=46">
        └─ app.js
             ├─ import js/derived.js
             │    └─ import thai-data.js
@@ -765,7 +765,7 @@ powershell -ExecutionPolicy Bypass -File "tools\visual-check.ps1"
 - [ ] 更新 `index.html` 的 `app.js?v=N`（目前 45；modulepreload 也要同步）。
 - [ ] 更新課程連結與課程頁版本（目前 22）。
 - [ ] 若改 Tailwind class，重新編譯並升 `assets/tailwind.css?v=N`（目前 9）。
-- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v40`）。
+- [ ] 若改預快取檔案，升 `sw.js` 的 `CACHE_NAME`（目前 `thai-workshop-v41`）。
 - [ ] 更新 README 統計與日期。
 - [ ] 資料變更時更新 `CHANGELOG_ENTRIES`（`thai-core.js`）。
 - [ ] 跑 `tools/run-all.ps1`。
@@ -913,14 +913,14 @@ courseCoreWords=60 missingCourseWords=0
 
 ## 12. 版本與快取規則
 
-### 12.1 目前版本（2026-12-01）
+### 12.1 目前版本（2026-12-08）
 
 | 項目 | 目前值 | 位置 |
 | :--- | :--- | :--- |
-| 主程式模組 | `app.js?v=45` | `index.html` |
+| 主程式模組 | `app.js?v=46` | `index.html` |
 | 課程頁（含口語實戰附錄） | `course.html?v=22` | `index.html` 連結、`course.html` 頁首 |
 | Tailwind CSS | `assets/tailwind.css?v=9` | `index.html`、`course.html` |
-| Service Worker 快取 | `thai-workshop-v40` | `sw.js` |
+| Service Worker 快取 | `thai-workshop-v41` | `sw.js` |
 
 ### 12.2 什麼時候要升版？
 
@@ -1057,6 +1057,12 @@ courseCoreWords=60 missingCourseWords=0
 ---
 
 ## 16. 近期變更
+
+### 2026-12-08
+
+- 歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉46 行；每行含泰文、羅馬拼音與自然中文翻譯，保留重複副歌。歌詞總計 3 首 / 136 行。
+- 詞典補齊歌詞用詞（1,585 → 1,626 詞段），待補詞段維持 0；另補 `ปีก่อน` 以維持既有歌詞與詞彙的長詞優先拆解。
+- 版本：`app.js?v=46`、Service Worker 快取 `thai-workshop-v41`。
 
 ### 2026-12-01
 

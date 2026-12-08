@@ -465,6 +465,244 @@ const SONG_LYRICS = [
         },
       ],
     },
+    {
+      id: "song-hak-chan-pen-nok-part",
+      title: "หากฉันเป็นนก (Bird Hymns)",
+      artist: "Par-T",
+      url: "https://www.youtube.com/watch?v=oqel4bUUV6M",
+      lines: [
+        {
+          th: "หากฉันมีปีกเพื่อจะบินขึ้นไป",
+          rom: "hàak chǎn mii pìik phʉ̂ʉa jà bin khʉ̂n pai",
+          cn: "如果我有翅膀可以飛上天。",
+        },
+        {
+          th: "ต้องรอลมใดบอกเป็นสัญญาณ",
+          rom: "tâwng raw lom dai bàwk pen sǎn-yaan",
+          cn: "得等一陣風來給我訊號。",
+        },
+        {
+          th: "กี่ฤดูกาลกว่าดอกไม้จะบาน",
+          rom: "gìi rʉ́-duu-gaan gwàa dàwk-máai jà baan",
+          cn: "要經歷幾個季節，花才會開。",
+        },
+        {
+          th: "โปรดตะวันส่องทางยามเมื่อถึงเวลา",
+          rom: "pròot dtà-wan sàwng thaang yaam mʉ̂ʉa thʉ̌ng wee-laa",
+          cn: "請太陽在時候到來時照亮前方的路。",
+        },
+        {
+          th: "ไม่รู้ว่าเมื่อไรกว่าจะถึงเส้นชัย",
+          rom: "mâi rúu wâa mʉ̂ʉa-rài gwàa jà thʉ̌ng sên-chai",
+          cn: "不知道還要多久才能到終點。",
+        },
+        {
+          th: "กี่บันดาลใจก่อเป็นเชื้อไฟ",
+          rom: "gìi ban-daan-jai gàw pen chʉ́ʉa-fai",
+          cn: "要多少靈感才能燃成一把火。",
+        },
+        {
+          th: "เก็บวันและคืนที่ทนฝืนยืนใหม่",
+          rom: "gèp wan lɛ́ khuʉn thîi thon fʉ̌ʉn yʉʉn mài",
+          cn: "把那些咬牙撐住、重新站起的日夜收藏起來。",
+        },
+        {
+          th: "ให้เป็นความหมายยามเมื่อได้มันมา",
+          rom: "hâi pen khwaam-mǎai yaam mʉ̂ʉa dâai man maa",
+          cn: "讓它在真正得到的那一刻變得有意義。",
+        },
+        {
+          th: "เมื่อฝนโปรยปรายปกคลุมหนทาง",
+          rom: "mʉ̂ʉa fǒn prooi-praai bpòk-khlum hǒn-thaang",
+          cn: "當細雨灑下、籠罩了前路。",
+        },
+        {
+          th: "เมื่อฟ้าสว่าง ฉันเห็นหนทาง",
+          rom: "mʉ̂ʉa fáa sà-wàang chǎn hěn hǒn-thaang",
+          cn: "當天空放晴，我就看得見方向。",
+        },
+        {
+          th: "จะรอให้พายุพัดผ่านไป",
+          rom: "jà raw hâi phaa-yú phát phàan pai",
+          cn: "我會等暴風雨吹過去。",
+        },
+        {
+          th: "จะรอดวงใจเราได้โบยบินไป",
+          rom: "jà raw duang-jai rao dâai booi-bin pai",
+          cn: "等到我們的心能展翅高飛。",
+        },
+        {
+          th: "เมื่อวันของเรามาถึงเมื่อไหร่",
+          rom: "mʉ̂ʉa wan khǎwng rao maa thʉ̌ng mʉ̂ʉa-rài",
+          cn: "等到屬於我們的那一天來臨。",
+        },
+        {
+          th: "โปรดตะวันส่องทางให้ที",
+          rom: "pròot dtà-wan sàwng thaang hâi thii",
+          cn: "請太陽為我們照亮前路吧。",
+        },
+        {
+          th: "หากฉันเป็นนกก็รอวันบิน",
+          rom: "hàak chǎn pen nók gôr raw wan bin",
+          cn: "如果我是一隻鳥，也會等著飛翔的那天。",
+        },
+        {
+          th: "เป็นดอกไม้ก็รอวันบาน",
+          rom: "pen dàwk-máai gôr raw wan baan",
+          cn: "如果是一朵花，也會等著綻放的那天。",
+        },
+        {
+          th: "รอเพียงฤดูกาล",
+          rom: "raw phiiang rʉ́-duu-gaan",
+          cn: "只等一個季節到來。",
+        },
+        {
+          th: "สักวันจะเป็นของเรา",
+          rom: "sàk wan jà pen khǎwng rao",
+          cn: "總有一天會屬於我們。",
+        },
+        {
+          th: "วอนดวงดาวดวงที่ร่วงลงมา",
+          rom: "wawn duang-daao duang thîi rûang long maa",
+          cn: "向那顆墜落的星星祈願。",
+        },
+        {
+          th: "จะดลบันดาลฝนจนหมดฟ้า",
+          rom: "jà don-ban-daan fǒn jon mòt fáa",
+          cn: "請它讓雨下滿整片天空。",
+        },
+        {
+          th: "เปิดทางเราเดินคืนชีวิตชีวา ให้ฟ้าสว่าง ให้เห็นหนทาง",
+          rom: "bpòet thaang rao dəən khʉʉn chii-wít chii-waa hâi fáa sà-wàang hâi hěn hǒn-thaang",
+          cn: "為我們開路，讓生活重新充滿活力；讓天空放晴，讓我看到方向。",
+        },
+        {
+          th: "ก็เพราะว่ามันยาวไกล จะหลงทางไปก็ไม่เป็นไร",
+          rom: "gôr prɔ́ wâa man yaao glai jà lǒng thaang pai gôr mâi pen rai",
+          cn: "因為這條路又長又遠，就算迷路了也沒關係。",
+        },
+        {
+          th: "ยังคงมีเจ้าดวงดาว จะคอยบอกเราให้ไปทางไหน",
+          rom: "yang khong mii jâo duang-daao jà koi bàwk rao hâi pai thaang nǎi",
+          cn: "還有那顆星星，會一直告訴我該往哪個方向走。",
+        },
+        {
+          th: "และแม้ไม่รู้ว่ามันจะยากเท่าไหร่ เจอพายุลูกใหญ่เราจะผ่านพ้นไป",
+          rom: "lɛ́ mɛ́ɛ mâi rúu wâa man jà yâak thâo-rài jəə phaa-yú lûuk yài rao jà phàan phón pai",
+          cn: "就算不知道會有多難，遇到大風暴我們也會一起撐過去。",
+        },
+        {
+          th: "จะรอให้พายุพัดผ่านไป",
+          rom: "jà raw hâi phaa-yú phát phàan pai",
+          cn: "我會等暴風雨吹過去。",
+        },
+        {
+          th: "จะรอดวงใจเราได้โบยบินไป",
+          rom: "jà raw duang-jai rao dâai booi-bin pai",
+          cn: "等到我們的心能展翅高飛。",
+        },
+        {
+          th: "เมื่อวันของเรามาถึงเมื่อไหร่",
+          rom: "mʉ̂ʉa wan khǎwng rao maa thʉ̌ng mʉ̂ʉa-rài",
+          cn: "等到屬於我們的那一天來臨。",
+        },
+        {
+          th: "โปรดตะวันส่องทางให้ที",
+          rom: "pròot dtà-wan sàwng thaang hâi thii",
+          cn: "請太陽為我們照亮前路吧。",
+        },
+        {
+          th: "หากฉันเป็นนกก็รอวันบิน",
+          rom: "hàak chǎn pen nók gôr raw wan bin",
+          cn: "如果我是一隻鳥，也會等著飛翔的那天。",
+        },
+        {
+          th: "เป็นดอกไม้ก็รอวันบาน",
+          rom: "pen dàwk-máai gôr raw wan baan",
+          cn: "如果是一朵花，也會等著綻放的那天。",
+        },
+        {
+          th: "รอเพียงฤดูกาล",
+          rom: "raw phiiang rʉ́-duu-gaan",
+          cn: "只等一個季節到來。",
+        },
+        {
+          th: "สักวันจะเป็นของเรา",
+          rom: "sàk wan jà pen khǎwng rao",
+          cn: "總有一天會屬於我們。",
+        },
+        {
+          th: "จะรอให้พายุพัดผ่านไป",
+          rom: "jà raw hâi phaa-yú phát phàan pai",
+          cn: "我會等暴風雨吹過去。",
+        },
+        {
+          th: "จะรอดวงใจเราได้โบยบินไป",
+          rom: "jà raw duang-jai rao dâai booi-bin pai",
+          cn: "等到我們的心能展翅高飛。",
+        },
+        {
+          th: "เมื่อวันของเรามาถึงเมื่อไหร่",
+          rom: "mʉ̂ʉa wan khǎwng rao maa thʉ̌ng mʉ̂ʉa-rài",
+          cn: "等到屬於我們的那一天來臨。",
+        },
+        {
+          th: "โปรดตะวันส่องมายามเมื่อถึงเวลา",
+          rom: "pròot dtà-wan sàwng maa yaam mʉ̂ʉa thʉ̌ng wee-laa",
+          cn: "請太陽在時候到了照過來。",
+        },
+        {
+          th: "แม้มันยากเพียงใดเราจะไม่เป็นไร",
+          rom: "mɛ́ɛ man yâak phiiang dai rao jà mâi pen rai",
+          cn: "不管有多難，我們都會沒事。",
+        },
+        {
+          th: "จะถนอมดวงใจไม่ว่านานเท่าไร",
+          rom: "jà thà-nɔ̌ɔm duang-jai mâi wâa naan thâo-rài",
+          cn: "我會好好守護這顆心，不管要多久。",
+        },
+        {
+          th: "ให้ช่วงเวลาที่จะได้มันมา",
+          rom: "hâi chûang wee-laa thîi jà dâai man maa",
+          cn: "讓得到它的那段時光，",
+        },
+        {
+          th: "จะเป็นวันที่เราคู่ควร",
+          rom: "jà pen wan thîi rao khûu-khuan",
+          cn: "會是我們值得擁有的那一天。",
+        },
+        {
+          th: "หากฉันเป็นนกก็รอวันบิน",
+          rom: "hàak chǎn pen nók gôr raw wan bin",
+          cn: "如果我是一隻鳥，也會等著飛翔的那天。",
+        },
+        {
+          th: "เป็นดอกไม้ก็รอวันบาน",
+          rom: "pen dàwk-máai gôr raw wan baan",
+          cn: "如果是一朵花，也會等著綻放的那天。",
+        },
+        {
+          th: "รอเพียงฤดูกาล",
+          rom: "raw phiiang rʉ́-duu-gaan",
+          cn: "只等一個季節到來。",
+        },
+        {
+          th: "สักวันจะเป็นของเรา",
+          rom: "sàk wan jà pen khǎwng rao",
+          cn: "總有一天會屬於我們。",
+        },
+        {
+          th: "รอเพียงฤดูกาล",
+          rom: "raw phiiang rʉ́-duu-gaan",
+          cn: "只等一個季節到來。",
+        },
+        {
+          th: "สักวันจะเป็นของเรา",
+          rom: "sàk wan jà pen khǎwng rao",
+          cn: "總有一天會屬於我們。",
+        },
+      ],
+    },
   ];
 
 

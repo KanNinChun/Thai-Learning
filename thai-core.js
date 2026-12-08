@@ -274,6 +274,11 @@ const CHANGELOG_ENTRIES = [
       summary:
         "全站加入平滑捲動並隱藏頁面與橫向篩選列捲軸（仍可正常捲動，支援減少動態效果）；主分頁列改為置中且可自動換行。",
     },
+    {
+      date: "2026-12-08",
+      summary:
+        "歌曲歌詞新增 Par-T 的〈หากฉันเป็นนก (Bird Hymns)〉46 行（總計 3 首 / 136 行），補齊歌詞用詞的詞典詞段（1,626 個），並更新 app 46／Service Worker 快取 v41。",
+    },
   ];
 
   const CATEGORIES = [
